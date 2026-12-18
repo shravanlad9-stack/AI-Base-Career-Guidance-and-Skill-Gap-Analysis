@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block title %}System Audit Logs — Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.25rem;">
+        Security Audit Trail & System Activity
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">
+        Immutable audit log capturing administrative actions, user lifecycle events, and security access telemetry.
+      </p>
+    </div>
+    <div style="font-size: 0.88rem; color: var(--text-muted); background: var(--surface-alt); padding: 0.4rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+      Total Audit Records: <strong>{{ total_items }}</strong>
+    </div>
+  </div>
+
+  <!-- Search & Filter Form -->
+  <div class="card" style="padding: 1.25rem; margin-bottom: 1.5rem;">
+    <form method="GET" action="{{ url_for('admin.activity') }}" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <input
+        type="text"
+        name="search"
+        value="{{ search }}"
+        placeholder="Search activity description, actor name, or email..."
+        class="form-control"
+        style="flex: 2; min-width: 250px;"
+      />
+
+      <select name="type" class="form-control" style="flex: 1; min-width: 180px;">
+        <option value="" {% if not activity_type %}selected{% endif %}>All Activity Types</option>
+        <option value="ADMIN_LOGIN" {% if activity_type == 'ADMIN_LOGIN' %}selected{% endif %}>Admin Login</option>
+        <option value="USER_REGISTERED" {% if activity_type == 'USER_REGISTERED' %}selected{% endif %}>User Registration</option>
+        <option value="USER_ACTIVATED" {% if activity_type == 'USER_ACTIVATED' %}selected{% endif %}>User Activated</option>
+        <option value="USER_DEACTIVATED" {% if activity_type == 'USER_DEACTIVATED' %}selected{% endif %}>User Deactivated</option>
+        <option value="USER_DELETED" {% if activity_type == 'USER_DELETED' %}selected{% endif %}>User Deleted</option>
+        <option value="CAREER_CREATED" {% if activity_type == 'CAREER_CREATED' %}selected{% endif %}>Career Created</option>
+        <option value="CAREER_UPDATED" {% if activity_type == 'CAREER_UPDATED' %}selected{% endif %}>Career Updated</option>
+        <option value="SKILL_CREATED" {% if activity_type == 'SKILL_CREATED' %}selected{% endif %}>Skill Created</option>
+        <option value="RESUME_ANALYZED" {% if activity_type == 'RESUME_ANALYZED' %}selected{% endif %}>Resume Analyzed</option>
+      </select>
+
+      <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Filter</button>
+      {% if search or activity_type %}
+        <a href="{{ url_for('admin.activity') }}" class="btn btn-secondary">Reset</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Activities Table -->
+  {% if activities %}
+  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 1.5rem;">
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+        <thead>
+          <tr style="background-color: var(--surface-alt); border-bottom: 2px solid var(--border);">
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">ID</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Timestamp</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Actor</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Event Type</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Event Title</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Details / Audit Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in activities %}
+          <tr style="border-bottom: 1px solid var(--border); transition: background 0.15s ease;"
+              onmouseover="this.style.backgroundColor='var(--surface-alt)'"
+              onmouseout="this.style.backgroundColor=''">
+            
+            <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--text-muted);">
+              #{{ a.id }}
+            </td>
+
+            <td style="padding: 0.75rem 1rem; color: var(--text-muted); font-size: 0.82rem; white-space: nowrap;">
+              {{ a.created_at.strftime('%d %b %Y, %H:%M:%S') if a.created_at else '—' }}
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <a href="{{ url_for('admin.user_detail', user_id=a.user_id) }}" style="text-decoration: none; color: var(--secondary); font-weight: 600;">
+                {{ a.full_name or a.username }}
+              </a>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">{{ a.email }}</div>
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <span class="badge {% if 'LOGIN' in a.activity_type %}badge-info{% elif 'DELETED' in a.activity_type or 'DEACTIVATED' in a.activity_type %}badge-danger{% elif 'ACTIVATED' in a.activity_type or 'CREATED' in a.activity_type %}badge-success{% else %}badge-secondary{% endif %}" style="font-size: 0.72rem;">
+                {{ a.activity_type }}
+              </span>
+            </td>
+
+            <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--secondary);">
+              {{ a.title }}
+            </td>
+
+            <td style="padding: 0.75rem 1rem; color: var(--text-muted); font-size: 0.85rem; max-width: 400px;">
+              {{ a.description or '—' }}
+            </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  {% if total_pages > 1 %}
+  <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+    {% if page > 1 %}
+      <a href="{{ url_for('admin.activity', page=page-1, search=search, type=activity_type) }}" class="btn btn-secondary btn-sm">
+        &larr; Previous
+      </a>
+    {% endif %}
+
+    <span style="font-size: 0.88rem; color: var(--text-muted); padding: 0 0.5rem;">
+      Page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong>
+    </span>
+
+    {% if page < total_pages %}
+      <a href="{{ url_for('admin.activity', page=page+1, search=search, type=activity_type) }}" class="btn btn-secondary btn-sm">
+        Next &rarr;
+      </a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="card" style="text-align: center; padding: 4rem 2rem; margin-bottom: 2rem;">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">📜</div>
+    <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">No activity records found</h3>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">System activity and audit logs will record automatically during operations.</p>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Side-by-Side Career Comparison — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1100px;">
+
+  <!-- HERO BANNER -->
+  <div class="card" style="background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); color: white; margin-bottom: 2rem; padding: 2.25rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="badge badge-info" style="margin-bottom: 0.5rem; background: rgba(129, 140, 248, 0.2); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3);">
+          Multi-Role Requirement Matrix
+        </span>
+        <h1 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.4rem; color: white;">
+          Side-by-Side Career Comparison
+        </h1>
+        <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 650px;">
+          Compare requirement criteria, match scores, skill coverage, and salary expectations for up to 3 target careers.
+        </p>
+      </div>
+
+      <!-- CAREER SELECTION FORM -->
+      <form action="{{ url_for('career.compare_careers') }}" method="GET" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <select name="id" class="form-control" style="width: 150px; font-size: 0.85rem;">
+          {% for c in all_careers %}
+            <option value="{{ c.id }}" {% if selected_ids and selected_ids[0] == c.id %}selected{% endif %}>{{ c.career_name }}</option>
+          {% endfor %}
+        </select>
+        <select name="id" class="form-control" style="width: 150px; font-size: 0.85rem;">
+          {% for c in all_careers %}
+            <option value="{{ c.id }}" {% if selected_ids and selected_ids|length > 1 and selected_ids[1] == c.id %}selected{% endif %}>{{ c.career_name }}</option>
+          {% endfor %}
+        </select>
+        <select name="id" class="form-control" style="width: 150px; font-size: 0.85rem;">
+          {% for c in all_careers %}
+            <option value="{{ c.id }}" {% if selected_ids and selected_ids|length > 2 and selected_ids[2] == c.id %}selected{% endif %}>{{ c.career_name }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">Compare</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CAREER COMPARISON MATRIX GRID -->
+  {% if compared %}
+    <div class="grid grid-3" style="margin-bottom: 2.5rem;">
+      {% for item in compared %}
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid {% if loop.index == 1 %}var(--primary){% elif loop.index == 2 %}var(--success){% else %}var(--secondary){% endif %};">
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Option #{{ loop.index }}</div>
+            <h2 class="card-title" style="font-size: 1.35rem; color: var(--secondary); margin: 0.2rem 0 0.5rem 0;">
+              {{ item.career.career_name }}
+            </h2>
+            <span class="badge badge-info" style="margin-bottom: 1rem; display: inline-block;">{{ item.career.category }}</span>
+
+            <!-- STATS METERS -->
+            <div style="background: var(--surface-alt); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 1.25rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">AI Match Score</span>
+                <strong style="font-size: 1.2rem; color: var(--primary);">{{ item.match_score }}%</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Skill Coverage</span>
+                <strong style="font-size: 1.2rem; color: var(--success);">{{ item.skill_coverage }}%</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Skill Gaps</span>
+                <strong style="font-size: 1rem; color: var(--danger);">{{ item.missing_count }} Missing</strong>
+              </div>
+            </div>
+
+            <!-- REQUIREMENTS DETAILS -->
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.88rem; margin-bottom: 1.5rem;">
+              <div>
+                <strong style="color: var(--secondary);">Education Requirement:</strong>
+                <div style="color: var(--text-muted);">{{ item.career.education_requirement or 'Degree in CS/IT' }}</div>
+              </div>
+              <div>
+                <strong style="color: var(--secondary);">Experience Needed:</strong>
+                <div style="color: var(--text-muted);">{{ item.career.experience_requirement or '0-2 Years' }}</div>
+              </div>
+              <div>
+                <strong style="color: var(--secondary);">Salary Range:</strong>
+                <div style="color: var(--success); font-weight: 700;">${{ item.career.min_salary|round(0) }} - ${{ item.career.max_salary|round(0) }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIONS -->
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <a href="{{ url_for('skill_gap.analyze_career_skill_gap', career_id=item.career.id) }}" class="btn btn-primary btn-sm" style="text-align: center;">Analyze Skill Gap</a>
+            <a href="{{ url_for('career.career_detail', career_id=item.career.id) }}" class="btn btn-secondary btn-sm" style="text-align: center;">View Specification</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- CAREER INSIGHTS SUMMARY CARD -->
+    <div class="card" style="background: var(--surface-alt); border: 1px solid var(--border);">
+      <h3 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        Analytical Career Insights
+      </h3>
+
+      <div class="grid grid-3">
+        {% if best_match %}
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--success); text-transform: uppercase;">Best Overall Match</div>
+            <div style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-top: 0.2rem;">
+              {{ best_match.career.career_name }} ({{ best_match.match_score }}%)
+            </div>
+          </div>
+        {% endif %}
+
+        {% if strongest_alignment %}
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">Strongest Skill Alignment</div>
+            <div style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-top: 0.2rem;">
+              {{ strongest_alignment.career.career_name }} ({{ strongest_alignment.skill_coverage }}%)
+            </div>
+          </div>
+        {% endif %}
+
+        {% if largest_gap %}
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--danger); text-transform: uppercase;">Largest Skill Gap</div>
+            <div style="font-size: 1.15rem; font-weight: 800; color: var(--secondary); margin-top: 0.2rem;">
+              {{ largest_gap.career.career_name }} ({{ largest_gap.missing_count }} Gaps)
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}

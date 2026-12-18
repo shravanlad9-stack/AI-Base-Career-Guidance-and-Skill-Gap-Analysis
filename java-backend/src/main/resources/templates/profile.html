@@ -1,0 +1,685 @@
+{% extends 'base.html' %}
+
+{% block title %}My Professional Profile — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1050px;">
+
+  <!-- HEADER -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 class="card-title" style="font-size: 1.85rem; margin-bottom: 0.25rem;">Candidate Profile</h1>
+        <p class="card-subtitle" style="font-size: 1rem;">Build your professional profile to improve career recommendations.</p>
+      </div>
+      <div>
+        <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-secondary">&larr; Return to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE COMPLETION PROGRESS INDICATOR -->
+  <div class="card" style="margin-bottom: 2rem; background: linear-gradient(135deg, var(--surface) 0%, #f1f5f9 100%);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span style="font-weight: 700; font-size: 1.1rem; color: var(--secondary);">Profile Completion Rate</span>
+      </div>
+      <span class="badge {% if completion_percentage >= 80 %}badge-success{% elif completion_percentage >= 40 %}badge-warning{% else %}badge-danger{% endif %}" style="font-size: 1rem; padding: 0.4rem 0.85rem;">
+        {{ completion_percentage }}%
+      </span>
+    </div>
+
+    <!-- Progress Bar -->
+    <div style="width: 100%; background: var(--border); border-radius: var(--radius-full); height: 16px; overflow: hidden; margin-bottom: 0.5rem;">
+      <div style="width: {{ [completion_percentage, 100] | min }}%; background: linear-gradient(90deg, var(--primary) 0%, #818cf8 100%); height: 100%; border-radius: var(--radius-full); transition: width 0.8s ease;"></div>
+    </div>
+    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">
+      <span>Basic Registration</span>
+      <span>
+        {% if completion_percentage == 100 %}
+          ✅ Profile Complete
+        {% elif completion_percentage >= 90 %}
+          🔵 Nearly Complete
+        {% elif completion_percentage >= 70 %}
+          🟡 Almost Complete
+        {% elif completion_percentage >= 40 %}
+          🟠 Profile in Progress
+        {% else %}
+          🔴 Getting Started
+        {% endif %}
+      </span>
+    </div>
+  </div>
+
+  <!-- SECTION: RESUME & DOCUMENT -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary);">Resume & Document</h2>
+        <p class="card-subtitle">Uploaded resume document and text extraction status</p>
+      </div>
+      <div>
+        <a href="{{ url_for('resume.upload_resume_page') }}" class="btn btn-primary btn-sm">
+          {% if latest_resume %}+ Upload New Resume{% else %}+ Upload Resume{% endif %}
+        </a>
+      </div>
+    </div>
+
+    {% if latest_resume and latest_resume is mapping and latest_resume.get('original_filename') %}
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.25rem; background: var(--surface-alt); border-radius: var(--radius-md); border: 1px solid var(--border);">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div style="width: 48px; height: 48px; background: var(--primary-light); color: var(--primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+            📄
+          </div>
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.2rem;">
+              {{ latest_resume.original_filename }}
+            </h3>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+              Format: <strong style="text-transform: uppercase;">{{ latest_resume.file_type or 'PDF' }}</strong> &bull; Size: {{ ((latest_resume.file_size or 0) / 1024)|round(1) }} KB &bull; Uploaded: {{ latest_resume.uploaded_at or 'Recently' }}
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          {% if latest_resume.processing_status == 'completed' %}
+            <span class="badge badge-success">✓ Text Extracted</span>
+            <a href="{{ url_for('resume.resume_result', resume_id=latest_resume.id) }}" class="btn btn-secondary btn-sm">View Extracted Text</a>
+          {% elif latest_resume.processing_status == 'failed' %}
+            <span class="badge badge-danger">Extraction Failed</span>
+            <a href="{{ url_for('resume.upload_resume_page') }}" class="btn btn-secondary btn-sm">Re-upload</a>
+          {% else %}
+            <span class="badge badge-warning">Processing</span>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); background: var(--surface-alt); border-radius: var(--radius-md);">
+        <p style="font-size: 0.95rem; margin-bottom: 0.75rem;">No resume uploaded yet. Upload a PDF or DOCX resume to extract plain text for your profile.</p>
+        <a href="{{ url_for('resume.upload_resume_page') }}" class="btn btn-secondary btn-sm">Upload Resume</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 1: PERSONAL INFORMATION -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary); margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      Personal Information
+    </h2>
+
+    <form action="{{ url_for('profile.update_profile') }}" method="POST">
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="full_name" class="form-label">Full Name *</label>
+          <input type="text" id="full_name" name="full_name" class="form-control" value="{{ profile.full_name or '' }}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address (Account ID)</label>
+          <input type="email" id="email" class="form-control" value="{{ profile.email or session.get('user_email', '') }}" readonly style="background-color: var(--surface-alt); cursor: not-allowed;">
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number</label>
+          <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (555) 000-0000" value="{{ profile.phone or '' }}">
+        </div>
+
+        <div class="form-group">
+          <label for="location" class="form-label">Current Location</label>
+          <input type="text" id="location" name="location" class="form-control" placeholder="City, Country" value="{{ profile.location or '' }}">
+        </div>
+
+        <div class="form-group">
+          <label for="preferred_location" class="form-label">Preferred Work Location</label>
+          <input type="text" id="preferred_location" name="preferred_location" class="form-control" placeholder="Remote / City" value="{{ profile.preferred_location or '' }}">
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="form-group">
+          <label for="gender" class="form-label">Gender</label>
+          <select id="gender" name="gender" class="form-control">
+            <option value="">-- Select Gender --</option>
+            <option value="Male" {% if profile.gender == 'Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if profile.gender == 'Female' %}selected{% endif %}>Female</option>
+            <option value="Non-binary" {% if profile.gender == 'Non-binary' %}selected{% endif %}>Non-binary</option>
+            <option value="Prefer not to say" {% if profile.gender == 'Prefer not to say' %}selected{% endif %}>Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date_of_birth" class="form-label">Date of Birth</label>
+          <input type="date" id="date_of_birth" name="date_of_birth" class="form-control" value="{{ profile.date_of_birth or '' }}">
+        </div>
+
+        <div class="form-group">
+          <label for="experience_years" class="form-label">Total Work Experience (Years)</label>
+          <input type="number" id="experience_years" name="experience_years" class="form-control" min="0" max="40" value="{{ profile.experience_years or 0 }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="career_goal" class="form-label">Career Goal & Target Role</label>
+        <input type="text" id="career_goal" name="career_goal" class="form-control" placeholder="e.g. Senior Machine Learning Engineer" value="{{ profile.career_goal or '' }}">
+      </div>
+
+      <div class="form-group">
+        <label for="bio" class="form-label">Professional Summary & Bio</label>
+        <textarea id="bio" name="bio" class="form-control" rows="3" placeholder="Brief statement summarizing your skills and career direction...">{{ profile.bio or '' }}</textarea>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+        <span style="font-size: 0.85rem; color: var(--text-muted);">* Required field</span>
+        <button type="submit" class="btn btn-primary" id="btn-save-personal">Save Personal Information</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- SECTION 2: TECHNICAL & SOFT SKILLS -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary);">Technical & Soft Skills</h2>
+        <p class="card-subtitle">Skills mapped to standard taxonomy tags used by the AI matcher</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('modal-skill')">+ Add Skill</button>
+    </div>
+
+    {% if skills %}
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        {% for s in skills %}
+          <div style="display: flex; align-items: center; gap: 0.5rem; background-color: var(--surface-alt); border: 1px solid var(--border); padding: 0.4rem 0.85rem; border-radius: var(--radius-md);">
+            <div>
+              <strong style="color: var(--secondary); font-size: 0.9rem;">{{ s.skill_name }}</strong>
+              <span class="badge badge-info" style="font-size: 0.7rem; margin-left: 0.3rem;">{{ s.skill_level }}</span>
+              {% if s.source == 'Resume' %}
+                <span class="badge badge-success" style="font-size: 0.65rem; margin-left: 0.2rem;" title="Extracted from Resume">📄 Resume</span>
+              {% endif %}
+              <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 0.2rem;">({{ s.years_experience }}y)</span>
+            </div>
+            <form action="{{ url_for('profile.delete_skill', user_skill_id=(s.user_skill_id if s.user_skill_id is defined else (s.id if s.id is defined else 1))) }}" method="POST" style="display: inline;">
+              <button type="submit" style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; padding: 0 0.2rem;" title="Remove Skill">&times;</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); background: var(--surface-alt); border-radius: var(--radius-md);">
+        <p style="font-size: 0.95rem; margin-bottom: 0.75rem;">Add your skills to improve career recommendations.</p>
+        <button class="btn btn-secondary btn-sm" onclick="openModal('modal-skill')">Add First Skill</button>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 3: EDUCATION -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary);">Education</h2>
+        <p class="card-subtitle">Academic degrees and qualifications</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('modal-education')">+ Add Education</button>
+    </div>
+
+    {% if education %}
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {% for edu in education %}
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 1rem; background: var(--surface-alt); border-radius: var(--radius-md); border: 1px solid var(--border);">
+            <div>
+              <h3 style="font-size: 1.1rem; color: var(--secondary); font-weight: 700;">{{ edu.degree }}</h3>
+              <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem;">{{ edu.institution }}</div>
+              {% if edu.field_of_study %}
+                <div style="font-size: 0.85rem; color: var(--text-muted);">Field: {{ edu.field_of_study }}</div>
+              {% endif %}
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                {{ edu.start_year or 'N/A' }} - {{ edu.end_year or 'Present' }} {% if edu.grade %}| Grade: {{ edu.grade }}{% endif %}
+              </div>
+            </div>
+            <form action="{{ url_for('profile.delete_education', edu_id=edu.id) }}" method="POST">
+              <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--danger); border-color: #fecaca;" onclick="return confirm('Delete this education entry?');">Delete</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); background: var(--surface-alt); border-radius: var(--radius-md);">
+        <p style="font-size: 0.95rem; margin-bottom: 0.75rem;">No education details added yet.</p>
+        <button class="btn btn-secondary btn-sm" onclick="openModal('modal-education')">Add Education</button>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 4: WORK EXPERIENCE -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary);">Work Experience</h2>
+        <p class="card-subtitle">Employment history and practical domain experience</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('modal-experience')">+ Add Experience</button>
+    </div>
+
+    {% if experience %}
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {% for exp in experience %}
+          <div style="padding: 1rem; background: var(--surface-alt); border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <h3 style="font-size: 1.1rem; color: var(--secondary); font-weight: 700;">{{ exp.job_title }}</h3>
+              <div style="font-weight: 600; color: var(--primary); font-size: 0.95rem;">{{ exp.company_name }} ({{ exp.employment_type }})</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
+                {{ exp.start_date or 'N/A' }} to {% if exp.currently_working %}<strong>Present (Current Job)</strong>{% else %}{{ exp.end_date or 'N/A' }}{% endif %}
+              </div>
+              {% if exp.description %}
+                <p style="font-size: 0.9rem; color: var(--text-main); margin-top: 0.5rem;">{{ exp.description }}</p>
+              {% endif %}
+            </div>
+            <form action="{{ url_for('profile.delete_experience', exp_id=exp.id) }}" method="POST">
+              <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--danger); border-color: #fecaca;" onclick="return confirm('Delete this experience entry?');">Delete</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); background: var(--surface-alt); border-radius: var(--radius-md);">
+        <p style="font-size: 0.95rem; margin-bottom: 0.75rem;">No professional experience added.</p>
+        <button class="btn btn-secondary btn-sm" onclick="openModal('modal-experience')">Add Experience</button>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 5: PROJECTS -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary);">Projects</h2>
+        <p class="card-subtitle">Academic, personal, or professional portfolio projects</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('modal-project')">+ Add Project</button>
+    </div>
+
+    {% if projects %}
+      <div class="grid grid-2">
+        {% for proj in projects %}
+          <div style="padding: 1rem; background: var(--surface-alt); border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="font-size: 1.1rem; color: var(--secondary); font-weight: 700; margin-bottom: 0.25rem;">{{ proj.project_name }}</h3>
+              {% if proj.technologies %}
+                <div style="font-size: 0.8rem; font-weight: 600; color: var(--primary); margin-bottom: 0.5rem;">Tech: {{ proj.technologies }}</div>
+              {% endif %}
+              <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.75rem;">{{ proj.description }}</p>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+              {% if proj.project_url %}
+                <a href="{{ proj.project_url }}" target="_blank" rel="noopener" style="font-size: 0.85rem; font-weight: 600;">View Project &rarr;</a>
+              {% else %}
+                <span></span>
+              {% endif %}
+              <form action="{{ url_for('profile.delete_project', proj_id=proj.id) }}" method="POST">
+                <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--danger); border-color: #fecaca;" onclick="return confirm('Delete this project?');">Delete</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); background: var(--surface-alt); border-radius: var(--radius-md);">
+        <p style="font-size: 0.95rem; margin-bottom: 0.75rem;">Add projects to showcase practical experience.</p>
+        <button class="btn btn-secondary btn-sm" onclick="openModal('modal-project')">Add Project</button>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 6: CERTIFICATIONS -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary);">Certifications</h2>
+        <p class="card-subtitle">Verified professional courses and credentials</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('modal-certification')">+ Add Certification</button>
+    </div>
+
+    {% if certifications %}
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {% for cert in certifications %}
+          <div style="padding: 1rem; background: var(--surface-alt); border-radius: var(--radius-md); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <h3 style="font-size: 1.05rem; color: var(--secondary); font-weight: 700;">{{ cert.certificate_name }}</h3>
+              <div style="font-weight: 600; color: var(--primary); font-size: 0.9rem;">Issued by {{ cert.issuing_organization }}</div>
+              {% if cert.issue_date %}
+                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Date: {{ cert.issue_date }}</div>
+              {% endif %}
+            </div>
+            <form action="{{ url_for('profile.delete_certification', cert_id=cert.id) }}" method="POST">
+              <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--danger); border-color: #fecaca;" onclick="return confirm('Delete this certification?');">Delete</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); background: var(--surface-alt); border-radius: var(--radius-md);">
+        <p style="font-size: 0.95rem; margin-bottom: 0.75rem;">No certifications added.</p>
+        <button class="btn btn-secondary btn-sm" onclick="openModal('modal-certification')">Add Certification</button>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 7: CAREER INTERESTS -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary); margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      Career Interests
+    </h2>
+
+    <form action="{{ url_for('profile.update_interests') }}" method="POST" style="margin-bottom: 1.5rem;">
+      <div class="grid grid-3">
+        <div class="form-group">
+          <label for="career_name" class="form-label">Career Goal / Role</label>
+          <select id="career_name" name="career_name" class="form-control" required>
+            <option value="AI/ML Engineer">AI/ML Engineer</option>
+            <option value="Full Stack Web Developer">Full Stack Web Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Data Scientist">Data Scientist</option>
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="DevOps Engineer">DevOps Engineer</option>
+            <option value="Cloud Architect">Cloud Architect</option>
+            <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="interest_level" class="form-label">Interest Level</label>
+          <select id="interest_level" name="interest_level" class="form-control">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: flex-end;">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Save Interest</button>
+        </div>
+      </div>
+    </form>
+
+    {% if interests %}
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        {% for int_item in interests %}
+          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: var(--radius-md); font-weight: 600; font-size: 0.9rem;">
+            {{ int_item.career_name }}
+            <span class="badge {% if int_item.interest_level == 'High' %}badge-success{% else %}badge-info{% endif %}" style="margin-left: 0.4rem;">
+              {{ int_item.interest_level }}
+            </span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+
+<!-- MODAL 1: ADD SKILL -->
+<div id="modal-skill" class="modal-overlay" style="display: none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Add Technical or Soft Skill</h3>
+      <button class="modal-close" onclick="closeModal('modal-skill')">&times;</button>
+    </div>
+    <form action="{{ url_for('profile.add_skill') }}" method="POST">
+      <div class="form-group">
+        <label for="skill_id" class="form-label">Select Skill from Database</label>
+        <select id="skill_id" name="skill_id" class="form-control">
+          <option value="">-- Choose Existing Skill --</option>
+          {% for sk in all_skills %}
+            <option value="{{ sk.id }}">{{ sk.name }} ({{ sk.category }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="custom_skill_name" class="form-label">Or Type Custom Skill Name</label>
+        <input type="text" id="custom_skill_name" name="custom_skill_name" class="form-control" placeholder="e.g. PyTorch, Kubernetes">
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="skill_level" class="form-label">Proficiency Level</label>
+          <select id="skill_level" name="skill_level" class="form-control">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate" selected>Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Expert">Expert</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="years_experience" class="form-label">Years of Experience</label>
+          <input type="number" id="years_experience" name="years_experience" class="form-control" value="1" min="0" max="30">
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-skill')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Skill</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- MODAL 2: ADD EDUCATION -->
+<div id="modal-education" class="modal-overlay" style="display: none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Add Education Record</h3>
+      <button class="modal-close" onclick="closeModal('modal-education')">&times;</button>
+    </div>
+    <form action="{{ url_for('profile.add_education') }}" method="POST">
+      <div class="form-group">
+        <label for="degree" class="form-label">Degree / Qualification *</label>
+        <input type="text" id="degree" name="degree" class="form-control" placeholder="e.g. Master of Computer Applications (MCA)" required>
+      </div>
+
+      <div class="form-group">
+        <label for="institution" class="form-label">Institution / College Name *</label>
+        <input type="text" id="institution" name="institution" class="form-control" placeholder="e.g. University of Science & Technology" required>
+      </div>
+
+      <div class="form-group">
+        <label for="field_of_study" class="form-label">Field of Study / Major</label>
+        <input type="text" id="field_of_study" name="field_of_study" class="form-control" placeholder="e.g. Computer Science, Artificial Intelligence">
+      </div>
+
+      <div class="grid grid-3">
+        <div class="form-group">
+          <label for="start_year" class="form-label">Start Year</label>
+          <input type="number" id="start_year" name="start_year" class="form-control" placeholder="2023">
+        </div>
+
+        <div class="form-group">
+          <label for="end_year" class="form-label">End Year</label>
+          <input type="number" id="end_year" name="end_year" class="form-control" placeholder="2025">
+        </div>
+
+        <div class="form-group">
+          <label for="grade" class="form-label">Grade / GPA</label>
+          <input type="text" id="grade" name="grade" class="form-control" placeholder="e.g. 3.8 / 4.0">
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-education')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Education</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- MODAL 3: ADD EXPERIENCE -->
+<div id="modal-experience" class="modal-overlay" style="display: none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Add Work Experience</h3>
+      <button class="modal-close" onclick="closeModal('modal-experience')">&times;</button>
+    </div>
+    <form action="{{ url_for('profile.add_experience') }}" method="POST">
+      <div class="form-group">
+        <label for="job_title" class="form-label">Job Title *</label>
+        <input type="text" id="job_title" name="job_title" class="form-control" placeholder="e.g. Software Engineer Intern" required>
+      </div>
+
+      <div class="form-group">
+        <label for="company_name" class="form-label">Company Name *</label>
+        <input type="text" id="company_name" name="company_name" class="form-control" placeholder="e.g. TechCorp Solutions" required>
+      </div>
+
+      <div class="form-group">
+        <label for="employment_type" class="form-label">Employment Type</label>
+        <select id="employment_type" name="employment_type" class="form-control">
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Internship">Internship</option>
+          <option value="Freelance">Freelance</option>
+          <option value="Contract">Contract</option>
+        </select>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="start_date" class="form-label">Start Date</label>
+          <input type="date" id="start_date" name="start_date" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="end_date" class="form-label">End Date</label>
+          <input type="date" id="end_date" name="end_date" class="form-control">
+        </div>
+      </div>
+
+      <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
+        <input type="checkbox" id="currently_working" name="currently_working" onchange="document.getElementById('end_date').disabled = this.checked;">
+        <label for="currently_working" style="font-size: 0.9rem; color: var(--secondary); cursor: pointer;">Currently working here</label>
+      </div>
+
+      <div class="form-group">
+        <label for="exp_description" class="form-label">Description & Responsibilities</label>
+        <textarea id="exp_description" name="description" class="form-control" rows="3" placeholder="Key achievements and technical responsibilities..."></textarea>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-experience')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Experience</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- MODAL 4: ADD PROJECT -->
+<div id="modal-project" class="modal-overlay" style="display: none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Add Project</h3>
+      <button class="modal-close" onclick="closeModal('modal-project')">&times;</button>
+    </div>
+    <form action="{{ url_for('profile.add_project') }}" method="POST">
+      <div class="form-group">
+        <label for="project_name" class="form-label">Project Name *</label>
+        <input type="text" id="project_name" name="project_name" class="form-control" placeholder="e.g. AI Career Guidance Engine" required>
+      </div>
+
+      <div class="form-group">
+        <label for="technologies" class="form-label">Technologies Used</label>
+        <input type="text" id="technologies" name="technologies" class="form-control" placeholder="e.g. Python, Flask, spaCy, MySQL">
+      </div>
+
+      <div class="form-group">
+        <label for="project_url" class="form-label">Project URL (GitHub / Demo)</label>
+        <input type="url" id="project_url" name="project_url" class="form-control" placeholder="https://github.com/username/project">
+      </div>
+
+      <div class="form-group">
+        <label for="proj_description" class="form-label">Project Summary</label>
+        <textarea id="proj_description" name="description" class="form-control" rows="3" placeholder="Overview of project functionality and your role..."></textarea>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-project')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<!-- MODAL 5: ADD CERTIFICATION -->
+<div id="modal-certification" class="modal-overlay" style="display: none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Add Certification</h3>
+      <button class="modal-close" onclick="closeModal('modal-certification')">&times;</button>
+    </div>
+    <form action="{{ url_for('profile.add_certification') }}" method="POST">
+      <div class="form-group">
+        <label for="certificate_name" class="form-label">Certificate Name *</label>
+        <input type="text" id="certificate_name" name="certificate_name" class="form-control" placeholder="e.g. AWS Certified Developer" required>
+      </div>
+
+      <div class="form-group">
+        <label for="issuing_organization" class="form-label">Issuing Organization *</label>
+        <input type="text" id="issuing_organization" name="issuing_organization" class="form-control" placeholder="e.g. Amazon Web Services, Coursera" required>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="issue_date" class="form-label">Issue Date</label>
+          <input type="date" id="issue_date" name="issue_date" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="credential_id" class="form-label">Credential ID</label>
+          <input type="text" id="credential_id" name="credential_id" class="form-control" placeholder="Optional ID">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="credential_url" class="form-label">Credential URL</label>
+        <input type="url" id="credential_url" name="credential_url" class="form-control" placeholder="https://coursera.org/verify/...">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-certification')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Certification</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Attach loading state to all forms in profile dashboard
+    const forms = document.querySelectorAll('form');
+    forms.forEach(function(form) {
+      form.addEventListener('submit', function(e) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn && !submitBtn.disabled) {
+          const originalText = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = 'Saving...';
+          // Re-enable after 6 seconds in case of slow connection/cancelled request
+          setTimeout(function() {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+          }, 6000);
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

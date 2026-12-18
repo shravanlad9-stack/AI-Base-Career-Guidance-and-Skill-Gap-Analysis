@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Skill Gap Analysis — {{ analysis.career_name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1050px;">
+  
+  <!-- HERO ANALYSIS BANNER -->
+  <div class="card" style="background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); color: white; margin-bottom: 2rem; padding: 2.25rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="badge badge-info" style="margin-bottom: 0.5rem; background: rgba(129, 140, 248, 0.2); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3);">
+          AI Skill Gap Engine (Proficiency & Importance Weighted)
+        </span>
+        <h1 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.4rem; color: white;">
+          Skill Gap Analysis: {{ analysis.career_name }}
+        </h1>
+        <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 650px;">
+          Understand your verified skills, proficiency gaps, and missing requirements for your target career.
+        </p>
+      </div>
+
+      <!-- CAREER SELECTOR DROPDOWN -->
+      <form action="{{ url_for('skill_gap.skill_gap_default') }}" method="GET" style="display: flex; gap: 0.5rem; align-items: center;">
+        <select name="career_id" onchange="this.form.submit()" class="form-control" style="padding: 0.65rem 1rem; border-radius: var(--radius-md); font-weight: 600;">
+          {% for c in careers %}
+            <option value="{{ c.id }}" {% if c.id == current_career_id %}selected{% endif %}>
+              {{ c.career_name }} ({{ c.category }})
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+  </div>
+
+  {% if not has_skills %}
+    <div class="card" style="background: #fffbebf5; border: 1px solid #fde68a; margin-bottom: 2rem; padding: 1.5rem;">
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <div style="width: 48px; height: 48px; background: #fef3c7; color: #d97706; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem;">!</div>
+        <div>
+          <h4 style="color: #92400e; font-size: 1.05rem; margin-bottom: 0.2rem;">Limited Skill Vector Detected</h4>
+          <p style="color: #b45309; font-size: 0.9rem; margin: 0;">
+            Add skills to your candidate profile or upload your resume to calculate high-precision proficiency gaps.
+          </p>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- VISUAL SKILL COVERAGE METER CARD -->
+  <div class="card" style="margin-bottom: 2.5rem;">
+    <div class="grid grid-2" style="align-items: center; gap: 2rem;">
+      
+      <!-- LEFT: VISUAL PROGRESS METER -->
+      <div style="text-align: center; padding: 1.5rem; background: var(--surface-alt); border-radius: var(--radius-lg); border: 1px solid var(--border);">
+        <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+          Weighted Skill Coverage
+        </div>
+
+        <div style="font-size: 3.5rem; font-weight: 900; color: {% if analysis.skill_coverage >= 70 %}var(--success){% elif analysis.skill_coverage >= 45 %}var(--primary){% else %}var(--warning){% endif %}; line-height: 1;">
+          {{ analysis.skill_coverage }}%
+        </div>
+
+        <div style="width: 100%; background: var(--border); border-radius: var(--radius-full); height: 12px; margin: 1.25rem 0; overflow: hidden;">
+          <div style="width: {{ analysis.skill_coverage }}%; background: {% if analysis.skill_coverage >= 70 %}var(--success){% elif analysis.skill_coverage >= 45 %}var(--primary){% else %}var(--warning){% endif %}; height: 100%;"></div>
+        </div>
+
+        <div style="font-size: 0.95rem; font-weight: 600; color: var(--text-muted);">
+          <strong style="color: var(--danger);">{{ analysis.gap_percentage }}%</strong> overall skill gap remaining
+        </div>
+      </div>
+
+      <!-- RIGHT: SUMMARY COUNTER CARDS -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface-alt); border: 1px solid var(--border); border-left: 5px solid var(--success); padding: 1rem 1.25rem; border-radius: var(--radius-md);">
+          <div>
+            <div style="font-weight: 700; color: var(--secondary); font-size: 1.05rem;">Matched Skills</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Fully meet or exceed required level</div>
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 800; color: var(--success);">{{ analysis.matched_count }}</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface-alt); border: 1px solid var(--border); border-left: 5px solid var(--warning); padding: 1rem 1.25rem; border-radius: var(--radius-md);">
+          <div>
+            <div style="font-weight: 700; color: var(--secondary); font-size: 1.05rem;">Partially Matched Skills</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Possessed but below required proficiency</div>
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 800; color: var(--warning);">{{ analysis.partial_count }}</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface-alt); border: 1px solid var(--border); border-left: 5px solid var(--danger); padding: 1rem 1.25rem; border-radius: var(--radius-md);">
+          <div>
+            <div style="font-weight: 700; color: var(--secondary); font-size: 1.05rem;">Missing Skills</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Required skills absent from candidate profile</div>
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 800; color: var(--danger);">{{ analysis.missing_count }}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PRIORITY SKILL GAP ACTION LIST -->
+  {% if analysis.priority_gaps %}
+    <div class="card" style="margin-bottom: 2.5rem; border-top: 4px solid var(--danger);">
+      <div style="margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+        <h2 class="card-title" style="font-size: 1.3rem; color: var(--secondary);">
+          Skill Development Priority List (Ranked by Impact)
+        </h2>
+        <p class="card-subtitle">Prioritized based on skill importance weight, proficiency gap, and severity</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        {% for gap in analysis.priority_gaps %}
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: var(--surface-alt); border: 1px solid var(--border); padding: 1.1rem; border-radius: var(--radius-md);">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: var(--secondary); color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.95rem;">
+                #{{ loop.index }}
+              </div>
+              <div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span style="font-size: 1.1rem; font-weight: 700; color: var(--secondary);">{{ gap.skill_name }}</span>
+                  <span class="badge {% if gap.severity == 'CRITICAL' %}badge-danger{% elif gap.severity == 'HIGH' %}badge-danger{% elif gap.severity == 'MEDIUM' %}badge-warning{% else %}badge-info{% endif %}" style="font-size: 0.75rem;">
+                    {{ gap.severity }}
+                  </span>
+                  <span class="badge badge-info" style="font-size: 0.75rem;">Importance: {{ gap.importance }}/5</span>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
+                  {{ gap.reason or gap.advice }}
+                </div>
+              </div>
+            </div>
+
+            <div style="text-align: right;">
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Required: <strong>{{ gap.required_level }}</strong></div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Your Level: <strong style="color: var(--primary);">{{ gap.user_level }}</strong></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- DETAILED TABLES: MATCHED, PARTIAL, MISSING -->
+  <div class="grid grid-2" style="margin-bottom: 2.5rem;">
+    
+    <!-- MATCHED SKILLS -->
+    <div class="card">
+      <h3 class="card-title" style="font-size: 1.15rem; color: var(--success); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        ✓ Matched Skills ({{ analysis.matched_count }})
+      </h3>
+
+      {% if analysis.matched_skills %}
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+            <thead>
+              <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+                <th style="padding: 0.6rem;">Skill</th>
+                <th style="padding: 0.6rem;">Your Level</th>
+                <th style="padding: 0.6rem;">Required</th>
+                <th style="padding: 0.6rem;">Importance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in analysis.matched_skills %}
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 0.65rem; font-weight: 700; color: var(--secondary);">{{ s.skill_name }}</td>
+                  <td style="padding: 0.65rem;"><span class="badge badge-success">{{ s.user_level }}</span></td>
+                  <td style="padding: 0.65rem; color: var(--text-muted);">{{ s.required_level }}</td>
+                  <td style="padding: 0.65rem; font-weight: 700; color: var(--primary);">{{ s.importance }}/5</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">No fully matched skills for this role.</p>
+      {% endif %}
+    </div>
+
+    <!-- PARTIAL & MISSING SKILLS -->
+    <div class="card">
+      <h3 class="card-title" style="font-size: 1.15rem; color: var(--danger); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        ! Missing Skills ({{ analysis.missing_count }})
+      </h3>
+
+      {% if analysis.missing_skills %}
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+            <thead>
+              <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+                <th style="padding: 0.6rem;">Skill</th>
+                <th style="padding: 0.6rem;">Required Level</th>
+                <th style="padding: 0.6rem;">Severity</th>
+                <th style="padding: 0.6rem;">Importance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in analysis.missing_skills %}
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 0.65rem; font-weight: 700; color: var(--secondary);">{{ s.skill_name }}</td>
+                  <td style="padding: 0.65rem; color: var(--text-muted);">{{ s.required_level }}</td>
+                  <td style="padding: 0.65rem;"><span class="badge badge-danger">{{ s.severity }}</span></td>
+                  <td style="padding: 0.65rem; font-weight: 700; color: var(--danger);">{{ s.importance }}/5</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="font-size: 0.85rem; color: var(--success); font-weight: 600;">No missing skills!</p>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- ACTION FOOTER: ROADMAP PREVIEW LINK -->
+  <div class="card" style="text-align: center; padding: 2.25rem;">
+    <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">Ready to close your skill gaps for {{ analysis.career_name }}?</h3>
+    <p style="color: var(--text-muted); margin-bottom: 1.5rem; max-width: 550px; margin-left: auto; margin-right: auto;">
+      Generate a customized step-by-step learning roadmap tailored to your missing skills and target level.
+    </p>
+    <a href="{{ url_for('roadmap.view_career_roadmap', career_id=analysis.career_id) }}" class="btn btn-primary" style="padding: 0.85rem 2.25rem; font-size: 1.05rem;">
+      Generate My Learning Roadmap &rarr;
+    </a>
+  </div>
+
+</div>
+{% endblock %}

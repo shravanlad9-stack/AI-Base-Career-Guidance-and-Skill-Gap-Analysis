@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results for "{{ query }}" — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1000px;">
+
+  <div class="card" style="margin-bottom: 2rem;">
+    <h1 class="card-title" style="font-size: 1.75rem;">
+      Search Results for "<span style="color: var(--primary);">{{ query }}</span>"
+    </h1>
+    <p class="card-subtitle">Showing matched career roles and skills taxonomy entries.</p>
+  </div>
+
+  <!-- CAREER MATCHES SECTION -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Matched Career Roles ({{ careers|length }})
+    </h2>
+
+    {% if careers %}
+      <div class="grid grid-2">
+        {% for c in careers %}
+          <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 1.1rem; border-radius: var(--radius-md); display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <span class="badge badge-info" style="margin-bottom: 0.3rem;">{{ c.category }}</span>
+              <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.3rem;">
+                {{ c.career_name }}
+              </h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 1rem;">
+                {{ c.short_description }}
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <a href="{{ url_for('skill_gap.analyze_career_skill_gap', career_id=c.id) }}" class="btn btn-primary btn-sm" style="width: 50%; text-align: center;">Analyze Gap</a>
+              <a href="{{ url_for('career.career_detail', career_id=c.id) }}" class="btn btn-secondary btn-sm" style="width: 50%; text-align: center;">Details</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="font-size: 0.9rem; color: var(--text-muted); font-style: italic;">No career roles found matching "{{ query }}".</p>
+    {% endif %}
+  </div>
+
+  <!-- MATCHED SKILLS TAXONOMY SECTION -->
+  <div class="card">
+    <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Matched Skills Taxonomy ({{ skills|length }})
+    </h2>
+
+    {% if skills %}
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {% for s in skills %}
+          <span class="skill-tag" style="background: var(--primary-light); color: var(--primary); border: 1px solid rgba(79,70,229,0.2); font-weight: 600;">
+            {{ s.name or s.skill_name }} ({{ s.category }})
+          </span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="font-size: 0.9rem; color: var(--text-muted); font-style: italic;">No taxonomy skills found matching "{{ query }}".</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

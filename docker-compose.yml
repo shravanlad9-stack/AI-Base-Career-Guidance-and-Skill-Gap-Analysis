@@ -1,0 +1,74 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    networks:
+      - careerai-net
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-career_guidance_db}
+      MYSQL_USER: ${DB_USER:?Set DB_USER in .env or environment}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env or environment}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env or environment}
+    volumes:
+      # Named volume preserves all database records across container restarts and updates
+      - mysql_data:/var/lib/mysql
+      # Runs only when mysql_data is initialized for the first time (never overwrites existing data)
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    networks:
+      - careerai-net
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      PORT: 8080
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-career_guidance_db}
+      DB_USER: ${DB_USER:?Set DB_USER in .env or environment}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env or environment}
+      DB_SSL_MODE: ${DB_SSL_MODE:-DISABLED}
+      UPLOAD_DIRECTORY: /app/uploads/resumes
+      MAX_RESUME_BYTES: ${MAX_RESUME_BYTES:-5242880}
+      SBERT_ENABLED: ${SBERT_ENABLED:-true}
+      SBERT_MODEL_PATH: /app/models/all-MiniLM-L6-v2/model.onnx
+      SBERT_VOCAB_PATH: /app/models/all-MiniLM-L6-v2/vocab.txt
+      RULE_MATCH_WEIGHT: ${RULE_MATCH_WEIGHT:-0.70}
+      SEMANTIC_MATCH_WEIGHT: ${SEMANTIC_MATCH_WEIGHT:-0.30}
+      CAREERAI_DATASET_SEEDER_ENABLED: ${CAREERAI_DATASET_SEEDER_ENABLED:-true}
+      ALLOW_LEGACY_PLAINTEXT: ${ALLOW_LEGACY_PLAINTEXT:-false}
+      # Set to true when serving behind an HTTPS reverse proxy in production
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+    volumes:
+      - uploads_data:/app/uploads/resumes
+      - ./models:/app/models:ro
+      - app_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+networks:
+  careerai-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  uploads_data:
+  app_logs:

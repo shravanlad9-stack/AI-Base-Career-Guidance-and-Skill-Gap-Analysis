@@ -1,0 +1,33 @@
+{
+    "experiment_id": "EXP-1786728928",
+    "timestamp": "2026-08-14 23:05:03",
+    "dataset_version": "1.0",
+    "candidates_count": 60,
+    "careers_count": 20,
+    "ground_truth_records": 1200,
+    "models": [
+        "TF-IDF",
+        "Word2Vec",
+        "SBERT",
+        "Hybrid"
+    ],
+    "configuration": {
+        "dataset_version": "1.0",
+        "random_seed": 42,
+        "top_k": 5,
+        "sbert_model_name": "all-MiniLM-L6-v2",
+        "tfidf_ngram_range": [
+            1,
+            2
+        ],
+        "tfidf_min_df": 1,
+        "hybrid_weights": {
+            "tfidf": 0.2,
+            "sbert": 0.45,
+            "skill_match": 0.35
+        },
+        "timestamp": "2026-08-14 23:05:03"
+    },
+    "results_file": "D:\\Project\\results\\model_comparison.csv",
+    "best_model": "Hybrid"
+}

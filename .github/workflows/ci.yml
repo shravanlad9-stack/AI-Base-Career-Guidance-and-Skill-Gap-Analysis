@@ -1,0 +1,140 @@
+name: Java Spring Boot CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      verify_sbert_model:
+        description: 'Download and verify pinned SBERT ONNX model for integration tests'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  MAVEN_OPTS: "-Xmx1536m"
+  SBERT_REVISION: "855bcf54d21334332f75db10bdd48970ff0ef547"
+  SBERT_SHA256: "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452"
+
+jobs:
+  build-and-test:
+    name: Build, Test, Coverage & Package
+    runs-on: ubuntu-latest
+
+    services:
+      mysql-test:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_ephemeral_root_pw
+          MYSQL_DATABASE: career_guidance_db
+          MYSQL_USER: ci_test_user
+          MYSQL_PASSWORD: ci_ephemeral_test_pw
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -u root -pci_ephemeral_root_pw"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Stage 1 - Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Stage 2 - Setup JDK 25 and Cache Maven Dependencies
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - name: Verify Java and Maven Versions
+        run: |
+          java -version
+          mvn -version
+
+      - name: Stage 3 - Compile Application and Tests
+        run: mvn -B compile test-compile
+
+      - name: Verify MySQL Test Schema Compatibility
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_ephemeral_root_pw -e "SHOW DATABASES;"
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_ephemeral_root_pw < database/schema.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_ephemeral_root_pw < database/migrations/001_add_notifications_read_at.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -pci_ephemeral_root_pw < database/migrations/002_performance_indexes.sql
+
+      - name: Cache Pinned SBERT ONNX Model
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.verify_sbert_model }}
+        id: cache-sbert
+        uses: actions/cache@v4
+        with:
+          path: models/all-MiniLM-L6-v2
+          key: sbert-all-MiniLM-L6-v2-${{ env.SBERT_REVISION }}
+
+      - name: Download and Verify Pinned SBERT ONNX Artifacts
+        if: ${{ (github.event_name != 'workflow_dispatch' || inputs.verify_sbert_model) && steps.cache-sbert.outputs.cache-hit != 'true' }}
+        run: |
+          mkdir -p models/all-MiniLM-L6-v2
+          curl -fsSL -o models/all-MiniLM-L6-v2/model.onnx \
+            "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/${SBERT_REVISION}/onnx/model.onnx"
+          echo "${SBERT_SHA256}  models/all-MiniLM-L6-v2/model.onnx" | sha256sum -c -
+          curl -fsSL -o models/all-MiniLM-L6-v2/vocab.txt \
+            "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/${SBERT_REVISION}/vocab.txt"
+          test -s models/all-MiniLM-L6-v2/vocab.txt
+
+      - name: Stage 4 & 5 - Run JUnit/Spring Tests and Generate JaCoCo Coverage
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_NAME: career_guidance_db
+          DB_USER: ${{ secrets.DB_USERNAME || 'ci_test_user' }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD || 'ci_ephemeral_test_pw' }}
+          SBERT_MODEL_PATH: ${{ secrets.MODEL_PATH || 'models/all-MiniLM-L6-v2/model.onnx' }}
+          SBERT_VOCAB_PATH: models/all-MiniLM-L6-v2/vocab.txt
+        run: mvn -B verify
+
+      - name: Stage 6 - Build Executable Spring Boot JAR
+        run: |
+          mvn -B -DskipTests package
+          test -s target/career-guidance-system-1.0.0.jar
+          ls -lh target/career-guidance-system-1.0.0.jar
+
+      - name: Upload Surefire Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-test-reports
+          path: target/surefire-reports/
+          retention-days: 14
+
+      - name: Upload JaCoCo Code Coverage Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: target/site/jacoco/
+          retention-days: 14
+
+      - name: Stage 7 - Upload Deployable JAR Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: career-guidance-jar
+          path: target/career-guidance-system-1.0.0.jar
+          retention-days: 14
+
+  docker-build-check:
+    name: Verify Docker Image Build
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build Production Docker Image (Verification Only)
+        run: docker build -t career-guidance-system:ci .

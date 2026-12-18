@@ -1,0 +1,5 @@
+Operation,Latency_ms,Status
+NLP Skill Extraction,139.26,PASS
+AI Career Recommendation,138825.08,PASS
+Skill Gap Analysis,65.51,PASS
+Learning Roadmap Generation,74.73,PASS

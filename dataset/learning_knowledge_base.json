@@ -1,0 +1,1269 @@
+{
+  "python": {
+    "skill_name": "Python",
+    "category": "Programming",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "High-level, versatile programming language known for readability, extensive standard libraries, and widespread use in web development, data science, and automation.",
+    "topics": [
+      "Variables, Data Types, and Operators",
+      "Control Flow: Conditionals and Loops",
+      "Functions, Arguments, and Return Values",
+      "Data Structures: Lists, Dictionaries, Sets, Tuples",
+      "File I/O and Context Managers",
+      "Exception Handling (try/except/finally)",
+      "Modules, Packages, and Virtual Environments",
+      "Object-Oriented Basics in Python"
+    ],
+    "practice": "Build a command-line expense tracker that parses JSON/CSV transaction files, calculates category totals, and handles input errors gracefully."
+  },
+  "java": {
+    "skill_name": "Java",
+    "category": "Programming",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "20–30 hours",
+    "estimated_hours": 25,
+    "description": "Strongly-typed, object-oriented programming language designed for platform independence, enterprise applications, and robust backend systems.",
+    "topics": [
+      "Java Syntax, Data Types, and JVM Architecture",
+      "Control Structures and Loops",
+      "Methods and Parameter Passing",
+      "Arrays and Java Collections Framework (List, Map, Set)",
+      "Exception Handling and Custom Exceptions",
+      "Java Generics and Streams API",
+      "File Handling and I/O Streams",
+      "Build Tools: Maven or Gradle Basics"
+    ],
+    "practice": "Build a console-based student management system in Java using Collections, custom exceptions, and file-based data persistence."
+  },
+  "c++": {
+    "skill_name": "C++",
+    "category": "Programming",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "25–35 hours",
+    "estimated_hours": 30,
+    "description": "High-performance systems programming language offering low-level memory control, object-oriented features, and generic template programming.",
+    "topics": [
+      "Pointers, References, and Memory Management",
+      "Classes, Constructors, and Destructors",
+      "Dynamic Memory (new/delete and Smart Pointers)",
+      "Standard Template Library (STL Containers & Algorithms)",
+      "Templates and Generic Programming",
+      "Operator Overloading",
+      "Move Semantics and RAII Pattern",
+      "Debugging with GDB and Memory Profiling"
+    ],
+    "practice": "Implement a custom memory-efficient dynamic array and hash map container class adhering to RAII and C++11 smart pointers."
+  },
+  "c#": {
+    "skill_name": "C#",
+    "category": "Programming",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "20–30 hours",
+    "estimated_hours": 25,
+    "description": "Modern, type-safe object-oriented language developed by Microsoft for .NET applications, cloud services, and enterprise software.",
+    "topics": [
+      "C# Syntax, Type System, and .NET Runtime",
+      "Classes, Interfaces, and Abstract Classes",
+      "LINQ (Language Integrated Query) for Collections",
+      "Asynchronous Programming with async/await",
+      "Delegates, Events, and Lambda Expressions",
+      "Exception Handling and Resource Disposal",
+      "Dependency Injection in .NET Core",
+      "Unit Testing with xUnit/NUnit"
+    ],
+    "practice": "Build a .NET Core console application that queries a public REST API asynchronously, processes records with LINQ, and logs outputs."
+  },
+  "javascript": {
+    "skill_name": "JavaScript",
+    "category": "Web Development",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "Dynamic scripting language powering modern web client interactions, asynchronous browser APIs, and full-stack runtime environments.",
+    "topics": [
+      "Variables (let/const), Scope, and Closures",
+      "Data Types, Arrays, and Object Manipulation",
+      "DOM Traversal and Event Handling",
+      "ES6+ Features: Arrow Functions, Destructuring, Spread",
+      "Asynchronous JS: Promises and async/await",
+      "Fetch API and AJAX HTTP Requests",
+      "Browser Storage (LocalStorage, SessionStorage)",
+      "Modular JavaScript (ES Modules)"
+    ],
+    "practice": "Develop an interactive weather dashboard using vanilla JavaScript that fetches real-time data from a public API and dynamically renders UI updates."
+  },
+  "typescript": {
+    "skill_name": "TypeScript",
+    "category": "Web Development",
+    "prerequisites": ["javascript"],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Typed superset of JavaScript that compiles to plain JavaScript, adding static type checking, interfaces, and enhanced developer tooling.",
+    "topics": [
+      "TypeScript Setup and Compiler Configuration (tsconfig.json)",
+      "Basic Types, Union Types, and Type Narrowing",
+      "Interfaces vs Type Aliases",
+      "Generics and Generic Constraints",
+      "Utility Types (Partial, Pick, Omit, Record)",
+      "Type Assertions and Type Guards",
+      "Modules and Namespace Management",
+      "Integrating TypeScript with React or Node.js"
+    ],
+    "practice": "Refactor a vanilla JavaScript utility library into strongly typed TypeScript with strict compiler settings and generic interfaces."
+  },
+  "html5/css3": {
+    "skill_name": "HTML5/CSS3",
+    "category": "Web Development",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Core web standards for structuring semantic page content and styling modern, responsive, and accessible user interfaces.",
+    "topics": [
+      "Semantic HTML5 Elements and Page Structure",
+      "CSS Box Model (Margin, Border, Padding, Content)",
+      "Flexbox Layout System and Alignment",
+      "CSS Grid Layout for Multi-column Designs",
+      "Responsive Web Design and Media Queries",
+      "CSS Variables and Modern Typography",
+      "Forms, Validation Attributes, and Input Types",
+      "Web Accessibility (ARIA & Color Contrast) Best Practices"
+    ],
+    "practice": "Build a responsive, mobile-first product landing page utilizing semantic HTML5, CSS Flexbox, CSS Grid, and custom CSS variables."
+  },
+  "bootstrap": {
+    "skill_name": "Bootstrap",
+    "category": "Web Development",
+    "prerequisites": ["html5/css3"],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "6–10 hours",
+    "estimated_hours": 8,
+    "description": "Popular CSS framework for building responsive, mobile-first web pages quickly with prebuilt components and grid utilities.",
+    "topics": [
+      "Bootstrap 5 Grid System and Breakpoints",
+      "Utility Classes (Spacing, Colors, Flex, Display)",
+      "Components: Navbars, Modals, Cards, and Alerts",
+      "Bootstrap Forms and Validation Styling",
+      "Customizing Bootstrap with Sass Variables",
+      "Responsive Tables and Typography Utilities"
+    ],
+    "practice": "Construct a responsive administrative dashboard UI prototype using Bootstrap 5 grid, cards, charts layout, and navigation components."
+  },
+  "tailwind css": {
+    "skill_name": "Tailwind CSS",
+    "category": "Web Development",
+    "prerequisites": ["html5/css3"],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Utility-first CSS framework for rapidly building custom user interfaces directly in markup without writing traditional CSS rules.",
+    "topics": [
+      "Utility-first Workflow and Configuration (tailwind.config.js)",
+      "Layout, Flexbox, and Grid Utilities",
+      "Spacing, Sizing, and Typography System",
+      "Hover, Focus, and Responsive Breakpoint Modifiers",
+      "Dark Mode Implementation with Tailwind",
+      "Customizing Colors, Themes, and Plugins",
+      "Purging and Production Optimization"
+    ],
+    "practice": "Build a modern SaaS pricing and checkout interface styled entirely with Tailwind CSS utilities, including a dark mode toggle."
+  },
+  "sql": {
+    "skill_name": "SQL",
+    "category": "Database",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "12–18 hours",
+    "estimated_hours": 15,
+    "description": "Standard relational database language for querying, manipulating, structuring, and maintaining relational databases.",
+    "topics": [
+      "Database Schema Design & Data Definition (CREATE, ALTER, DROP)",
+      "Data Manipulation Queries (SELECT, INSERT, UPDATE, DELETE)",
+      "Filtering, Sorting, and Pattern Matching (WHERE, ORDER BY, LIKE)",
+      "Multi-table Joins (INNER, LEFT, RIGHT, FULL OUTER)",
+      "Aggregation and Grouping (GROUP BY, HAVING, COUNT, SUM, AVG)",
+      "Subqueries, Nested Queries, and CTEs (Common Table Expressions)",
+      "Indexes and Query Execution Plan Optimization",
+      "Database Transactions and ACID Properties"
+    ],
+    "practice": "Design an online retail relational schema in SQL, write complex analytical queries with multi-table joins and window functions, and optimize queries with indexes."
+  },
+  "mysql": {
+    "skill_name": "MySQL",
+    "category": "Database",
+    "prerequisites": ["sql"],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Widely deployed open-source relational database management system powering web applications and enterprise data stores.",
+    "topics": [
+      "MySQL Server Architecture & Storage Engines (InnoDB)",
+      "Data Types, Auto-increment Keys, and Constraints",
+      "Stored Procedures, Triggers, and Views",
+      "User Permissions, Roles, and Security Hardening",
+      "Query Profiling with EXPLAIN and Index Optimization",
+      "Backup and Restore using mysqldump",
+      "Replication and Connection Pooling Basics"
+    ],
+    "practice": "Set up a MySQL database, implement normalized schemas with foreign key constraints, stored procedures, and audit triggers."
+  },
+  "postgresql": {
+    "skill_name": "PostgreSQL",
+    "category": "Database",
+    "prerequisites": ["sql"],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "12–18 hours",
+    "estimated_hours": 15,
+    "description": "Advanced, open-source object-relational database system emphasizing extensibility, data integrity, and complex queries.",
+    "topics": [
+      "PostgreSQL Data Types: JSONB, Arrays, and Enums",
+      "Advanced Indexing: B-Tree, GIN, and GiST Indexes",
+      "Window Functions, Common Table Expressions (CTEs), and Recursive Queries",
+      "Transactions, Isolation Levels, and MVCC Mechanism",
+      "Full-Text Search in PostgreSQL",
+      "Performance Tuning with EXPLAIN ANALYZE",
+      "PostgreSQL Extensions (e.g., pg_trgm, PostGIS basics)"
+    ],
+    "practice": "Develop a PostgreSQL database incorporating JSONB document querying, full-text search indexing, and recursive hierarchy queries."
+  },
+  "microsoft sql server": {
+    "skill_name": "Microsoft SQL Server",
+    "category": "Database",
+    "prerequisites": ["sql"],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "12–18 hours",
+    "estimated_hours": 15,
+    "description": "Enterprise relational database management system by Microsoft featuring Transact-SQL, enterprise security, and BI integration.",
+    "topics": [
+      "T-SQL Syntax, Variables, and Control-of-Flow",
+      "Stored Procedures, User-Defined Functions, and Triggers",
+      "Clustered and Non-Clustered Indexes",
+      "SQL Server Management Studio (SSMS) Profiling",
+      "Transactions, Locks, and Deadlock Handling",
+      "Backup Strategies and Maintenance Plans"
+    ],
+    "practice": "Create a multi-table database with T-SQL stored procedures, parameterized transactions, and error handling in SQL Server."
+  },
+  "mongodb": {
+    "skill_name": "MongoDB",
+    "category": "Database",
+    "prerequisites": [],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Leading NoSQL document database storing flexible, JSON-like BSON documents for scalable, high-throughput applications.",
+    "topics": [
+      "Document Model vs Relational Data Models",
+      "CRUD Operations via MongoDB Shell and Driver",
+      "Embedded Documents vs Referenced Relationships",
+      "MongoDB Aggregation Pipeline ($match, $group, $project)",
+      "Single and Compound Indexing Strategies",
+      "Mongoose ODM Integration in Node.js",
+      "Replica Sets and Sharding Concepts"
+    ],
+    "practice": "Build a content management system backend using MongoDB and Mongoose, featuring complex aggregation queries and compound indexes."
+  },
+  "redis": {
+    "skill_name": "Redis",
+    "category": "Database",
+    "prerequisites": [],
+    "stage": "Advanced Development & APIs",
+    "level": "Intermediate",
+    "estimated_effort": "6–10 hours",
+    "estimated_hours": 8,
+    "description": "In-memory data structure store used as a distributed cache, message broker, and fast key-value database.",
+    "topics": [
+      "In-Memory Caching Architecture and Key Expiration (TTL)",
+      "Data Structures: Strings, Hashes, Lists, Sets, Sorted Sets",
+      "Caching Strategies: Cache-Aside, Write-Through, Write-Back",
+      "Redis Pub/Sub Messaging Pattern",
+      "Session Store Implementation with Redis",
+      "Redis Persistence: RDB Snapshots vs AOF Logs"
+    ],
+    "practice": "Implement a high-performance caching layer and rate limiter in a backend API using Redis for session caching and API throttling."
+  },
+  "git": {
+    "skill_name": "Git",
+    "category": "Tools",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "6–10 hours",
+    "estimated_hours": 8,
+    "description": "Distributed version control system for tracking source code changes, branch management, and collaborative software development.",
+    "topics": [
+      "Version Control Fundamentals and Repository Setup",
+      "Staging, Committing, and Log Inspection",
+      "Branching Strategies and Feature Branches",
+      "Merging, Rebasing, and Resolving Merge Conflicts",
+      "Working with Remote Repositories (GitHub/GitLab: push, pull, fetch)",
+      "Git Stash, Tagging, and Cherry-picking",
+      ".gitignore Configuration and Clean History Management",
+      "Pull Requests and Code Review Workflows"
+    ],
+    "practice": "Set up a multi-branch Git workflow for a project, simulate merge conflicts between feature branches, and resolve them cleanly using rebase."
+  },
+  "linux": {
+    "skill_name": "Linux",
+    "category": "DevOps",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Open-source operating system standard for servers, cloud environments, container runtimes, and developer tooling.",
+    "topics": [
+      "Linux Filesystem Hierarchy and Navigation",
+      "Core CLI Commands (grep, find, sed, awk, tar, curl)",
+      "File Permissions, Ownership (chmod, chown), and sudo",
+      "Process Management (ps, top, kill, systemctl)",
+      "Package Management (apt, yum, dnf)",
+      "Bash Shell Scripting Basics and Automation",
+      "SSH Key Generation and Secure Remote Server Access",
+      "Environment Variables and PATH Management"
+    ],
+    "practice": "Write an automated Bash maintenance script on Linux that backs up application logs, compresses archives, and monitors system disk usage."
+  },
+  "oop": {
+    "skill_name": "OOP",
+    "category": "Core Programming",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Object-Oriented Programming paradigm principles including encapsulation, inheritance, polymorphism, abstraction, and software design patterns.",
+    "topics": [
+      "Classes, Objects, Attributes, and Constructors",
+      "Encapsulation and Data Hiding using Access Modifiers",
+      "Inheritance and Code Reusability",
+      "Polymorphism: Method Overloading and Method Overriding",
+      "Abstraction: Abstract Classes vs Interfaces",
+      "Composition vs Inheritance Principles",
+      "SOLID Object-Oriented Design Principles",
+      "Design Patterns: Singleton, Factory, and Strategy"
+    ],
+    "practice": "Design and implement a modular banking simulation model in your primary programming language implementing encapsulation, inheritance, polymorphism, and SOLID principles."
+  },
+  "problem solving": {
+    "skill_name": "Problem Solving",
+    "category": "Core Programming",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "15–20 hours",
+    "estimated_hours": 18,
+    "description": "Algorithmic thinking, decomposition, data structures, and systematic troubleshooting techniques for software challenges.",
+    "topics": [
+      "Algorithmic Thinking and Problem Decomposition",
+      "Time and Space Complexity Analysis (Big-O Notation)",
+      "Fundamental Data Structures (Arrays, Stacks, Queues, Hash Tables)",
+      "Searching and Sorting Algorithms",
+      "Two-Pointer Technique and Sliding Window",
+      "Recursion and Divide-and-Conquer Strategies",
+      "Debugging Techniques and Root Cause Analysis"
+    ],
+    "practice": "Solve 15 diverse algorithmic challenges covering array manipulation, hash map lookups, sliding window, and recursion with Big-O complexity analysis."
+  },
+  "spring boot": {
+    "skill_name": "Spring Boot",
+    "category": "Framework",
+    "prerequisites": ["java", "oop"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "20–30 hours",
+    "estimated_hours": 25,
+    "description": "Enterprise Java framework for building standalone, production-grade Spring-based microservices and REST APIs.",
+    "topics": [
+      "Spring Fundamentals, IoC Container, and Bean Lifecycle",
+      "Dependency Injection (@Autowired, @Component, @Service, @Repository)",
+      "Spring Boot Starter Modules and Auto-configuration",
+      "Developing RESTful Controllers (@RestController, @RequestMapping)",
+      "Service Layer Business Logic and Architecture",
+      "Spring Data JPA & Hibernate Repository Layer",
+      "Request Validation, Global Exception Handling (@ControllerAdvice)",
+      "Spring Boot Application Testing with JUnit 5 & Mockito"
+    ],
+    "practice": "Build a complete CRUD REST API backend for an inventory system in Spring Boot with MySQL, Spring Data JPA, validation, and unit tests."
+  },
+  "django": {
+    "skill_name": "Django",
+    "category": "Framework",
+    "prerequisites": ["python", "oop"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "18–25 hours",
+    "estimated_hours": 20,
+    "description": "High-level Python web framework that encourages rapid development and clean, pragmatic architectural design.",
+    "topics": [
+      "Django Architecture (Model-View-Template / MVT)",
+      "Django ORM, Models, and Migrations",
+      "URL Routing and Class-based vs Function-based Views",
+      "Django Forms, Validation, and CSRF Protection",
+      "Django Built-in Admin Interface Customization",
+      "Django REST Framework (DRF) Serializers and ViewSets",
+      "User Authentication, Permissions, and Sessions",
+      "Django Project Deployment and Static Files Management"
+    ],
+    "practice": "Build a blog and community web application using Django with user registration, an interactive admin portal, and a RESTful API using Django REST Framework."
+  },
+  "flask": {
+    "skill_name": "Flask",
+    "category": "Framework",
+    "prerequisites": ["python"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "12–18 hours",
+    "estimated_hours": 15,
+    "description": "Lightweight and extensible Python micro web framework ideal for small applications, microservices, and REST APIs.",
+    "topics": [
+      "Flask Application Setup and Routing (@app.route)",
+      "Request and Response Objects, Cookies, and Headers",
+      "Jinja2 Template Engine, Filters, and Template Inheritance",
+      "Flask Blueprints for Modular Architecture",
+      "Integrating SQLAlchemy ORM with Flask-SQLAlchemy",
+      "Session Management, Flash Messages, and Auth Flow",
+      "Building RESTful JSON Endpoints in Flask",
+      "Error Handling and Custom HTTP Error Pages"
+    ],
+    "practice": "Develop a lightweight task management web service in Flask using Blueprints, SQLite/SQLAlchemy, and JSON REST endpoints."
+  },
+  "fastapi": {
+    "skill_name": "FastAPI",
+    "category": "Framework",
+    "prerequisites": ["python"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "12–18 hours",
+    "estimated_hours": 15,
+    "description": "Modern, fast, high-performance web framework for building APIs with Python 3.8+ based on standard Python type hints.",
+    "topics": [
+      "FastAPI Fundamentals and ASGI Architecture with Uvicorn",
+      "Path and Query Parameters with Python Type Hints",
+      "Data Validation and Serialization with Pydantic Models",
+      "Dependency Injection System in FastAPI",
+      "Asynchronous Request Handling with async/await",
+      "Automatic OpenAPI (Swagger) and ReDoc Documentation",
+      "JWT Authentication and Security Utilities",
+      "SQLAlchemy / SQLModel Async Database Integration"
+    ],
+    "practice": "Build a high-throughput asynchronous REST API for an online booking service using FastAPI, Pydantic schemas, and automated Swagger docs."
+  },
+  "react": {
+    "skill_name": "React",
+    "category": "Framework",
+    "prerequisites": ["javascript", "html5/css3"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "20–30 hours",
+    "estimated_hours": 25,
+    "description": "Declarative, component-based JavaScript library for building interactive, single-page web user interfaces.",
+    "topics": [
+      "Component Architecture: Functional Components & JSX",
+      "Props, State, and Component Lifecycle",
+      "React Hooks: useState, useEffect, useContext",
+      "Advanced Hooks: useMemo, useCallback, useRef",
+      "Handling Forms and Controlled Components",
+      "Client-Side Routing with React Router v6",
+      "State Management (Redux Toolkit or Zustand)",
+      "Fetching Data with React Query or Axios"
+    ],
+    "practice": "Build a responsive Single Page Application (e-commerce catalog) in React featuring client-side routing, shopping cart state management, and API data fetching."
+  },
+  "react native": {
+    "skill_name": "React Native",
+    "category": "Mobile Development",
+    "prerequisites": ["react", "javascript"],
+    "stage": "Advanced Development & APIs",
+    "level": "Intermediate",
+    "estimated_effort": "20–30 hours",
+    "estimated_hours": 25,
+    "description": "Cross-platform framework for building native iOS and Android mobile applications using React and JavaScript.",
+    "topics": [
+      "React Native CLI vs Expo Tooling",
+      "Core Mobile Components (View, Text, Image, FlatList, ScrollView)",
+      "Styling and Flexbox Layout for Mobile Screens",
+      "Navigation with React Navigation (Stack & Tab Navigators)",
+      "Handling Touch Events, Gestures, and User Inputs",
+      "Accessing Device APIs (Camera, Location, AsyncStorage)",
+      "Managing Mobile App State and Network Requests",
+      "Building and Debugging for Android/iOS Simulators"
+    ],
+    "practice": "Develop a cross-platform mobile fitness tracker app in React Native / Expo with tab navigation, local storage, and workout logging."
+  },
+  "node.js": {
+    "skill_name": "Node.js",
+    "category": "Framework",
+    "prerequisites": ["javascript"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "15–22 hours",
+    "estimated_hours": 18,
+    "description": "Asynchronous event-driven JavaScript runtime environment built on Chrome's V8 engine for scalable network backends.",
+    "topics": [
+      "Node.js Architecture, Event Loop, and Non-blocking I/O",
+      "CommonJS and ES Module Systems",
+      "File System (fs) and Path Modules",
+      "Events and EventEmitter Pattern",
+      "HTTP Module and Creating Raw Web Servers",
+      "Express.js Framework Basics and Middleware Flow",
+      "npm Package Management and package.json Scripts",
+      "Error Handling and Process Signals in Node.js"
+    ],
+    "practice": "Build a custom file-processing Node.js command-line and HTTP server tool utilizing streams, buffers, and event listeners."
+  },
+  "rest api": {
+    "skill_name": "REST API",
+    "category": "API Development",
+    "prerequisites": ["oop"],
+    "stage": "Advanced Development & APIs",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Architectural standard for designing networked applications and scalable HTTP-based web application programming interfaces.",
+    "topics": [
+      "HTTP Protocol Fundamentals (Methods, Headers, Status Codes)",
+      "REST Architectural Principles and Statelessness",
+      "URI Resource Naming Conventions and URL Hierarchy",
+      "JSON Request and Response Serialization",
+      "CRUD Operations and Idempotency Standards",
+      "Pagination, Filtering, and Sorting Implementations",
+      "API Authentication (Bearer Tokens, API Keys, OAuth2)",
+      "API Documentation with OpenAPI / Swagger Specs"
+    ],
+    "practice": "Design and document a production-standard REST API schema with pagination, filtering, custom error responses, and Swagger documentation."
+  },
+  "microservices": {
+    "skill_name": "Microservices",
+    "category": "Architecture",
+    "prerequisites": ["rest api", "docker"],
+    "stage": "Advanced Development & APIs",
+    "level": "Advanced",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "Architectural approach where a single application is composed of small, independently deployable services communicating over APIs.",
+    "topics": [
+      "Monolith vs Microservices Architecture Tradeoffs",
+      "Domain-Driven Design (DDD) & Bounded Contexts",
+      "Service Discovery and API Gateway Patterns",
+      "Inter-service Communication: REST vs gRPC vs Message Queues",
+      "Distributed Data Management and Database per Service",
+      "Saga Pattern and Eventual Consistency",
+      "Distributed Tracing, Centralized Logging, and Health Checks",
+      "Fault Tolerance: Circuit Breakers and Retry Mechanisms"
+    ],
+    "practice": "Architect and deploy a 2-service microservices application (Order Service & Inventory Service) with an API Gateway and asynchronous message broker."
+  },
+  "docker": {
+    "skill_name": "Docker",
+    "category": "DevOps",
+    "prerequisites": ["linux", "git"],
+    "stage": "Deployment & DevOps",
+    "level": "Intermediate",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Containerization platform to package applications and all their dependencies into portable, isolated containers.",
+    "topics": [
+      "Containerization vs Virtual Machines",
+      "Docker Engine Architecture, Daemon, and Registries",
+      "Writing Clean, Multi-stage Dockerfiles",
+      "Building, Tagging, and Pushing Docker Images",
+      "Container Lifecycle, Port Mapping, and Environment Variables",
+      "Docker Volumes for Persistent Storage",
+      "Docker Compose for Multi-Container Orchestration",
+      "Docker Security Practices and Image Size Optimization"
+    ],
+    "practice": "Containerize a multi-container web application (web frontend, backend API service, and PostgreSQL database) using Docker Compose."
+  },
+  "kubernetes": {
+    "skill_name": "Kubernetes",
+    "category": "DevOps",
+    "prerequisites": ["docker", "linux"],
+    "stage": "Deployment & DevOps",
+    "level": "Advanced",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "Open-source container orchestration platform for automating deployment, scaling, and operations of application containers.",
+    "topics": [
+      "Kubernetes Architecture (Control Plane vs Worker Nodes)",
+      "Core Objects: Pods, ReplicaSets, and Deployments",
+      "Services (ClusterIP, NodePort, LoadBalancer) and Ingress",
+      "ConfigMaps and Secrets Management",
+      "Persistent Volumes (PV) and Persistent Volume Claims (PVC)",
+      "Horizontal Pod Autoscaling (HPA) and Rolling Updates",
+      "kubectl Command Line Mastery",
+      "Helm Package Manager Basics for Kubernetes"
+    ],
+    "practice": "Deploy a containerized web application on a local Kubernetes cluster (Minikube/k3s) with Ingress routing, rolling updates, and HPA."
+  },
+  "ci/cd": {
+    "skill_name": "CI/CD",
+    "category": "DevOps",
+    "prerequisites": ["git", "docker"],
+    "stage": "Deployment & DevOps",
+    "level": "Intermediate",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Continuous Integration and Continuous Deployment pipelines automating software testing, building, and production deployment.",
+    "topics": [
+      "CI/CD Pipeline Principles and Automation Benefits",
+      "GitHub Actions Workflows, Triggers, and Runners",
+      "Automated Testing and Linting Pipeline Steps",
+      "Building and Publishing Docker Images in CI",
+      "Environment Secrets and Secure Variable Management",
+      "Deployment Strategies (Blue-Green, Canary, Rolling)",
+      "GitOps and Automated Release Tagging",
+      "Pipeline Monitoring and Failure Notifications"
+    ],
+    "practice": "Create an automated GitHub Actions CI/CD pipeline that triggers on pull requests, runs automated unit tests, builds a Docker image, and tags a release."
+  },
+  "aws": {
+    "skill_name": "AWS",
+    "category": "Cloud Computing",
+    "prerequisites": ["linux"],
+    "stage": "Deployment & DevOps",
+    "level": "Intermediate",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "Comprehensive, widely used cloud platform offering compute, storage, networking, database, and machine learning infrastructure.",
+    "topics": [
+      "AWS Global Infrastructure (Regions, Availability Zones)",
+      "IAM (Identity and Access Management): Users, Roles, Policies",
+      "Compute: EC2 Instances, Security Groups, and Key Pairs",
+      "Storage: Amazon S3 Buckets, Lifecycle Rules, and Permissions",
+      "Networking: VPC (Virtual Private Cloud), Subnets, Route Tables",
+      "Managed Databases: Amazon RDS and DynamoDB Basics",
+      "Serverless Compute: AWS Lambda and API Gateway",
+      "Monitoring with Amazon CloudWatch and Cost Management"
+    ],
+    "practice": "Deploy a production-configured web service on AWS utilizing an EC2 instance, S3 asset bucket, RDS managed database, and secure IAM policies."
+  },
+  "microsoft azure": {
+    "skill_name": "Microsoft Azure",
+    "category": "Cloud Computing",
+    "prerequisites": ["linux"],
+    "stage": "Deployment & DevOps",
+    "level": "Intermediate",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "Enterprise cloud computing service created by Microsoft for building, testing, deploying, and managing cloud applications.",
+    "topics": [
+      "Azure Architecture, Resource Groups, and Subscriptions",
+      "Azure Virtual Machines and Virtual Networks (VNet)",
+      "Azure App Services for Web App Hosting",
+      "Azure Blob Storage and Storage Accounts",
+      "Azure SQL Database and Cosmos DB Basics",
+      "Azure Entra ID (Active Directory) and RBAC",
+      "Serverless with Azure Functions",
+      "Azure Monitor and Application Insights"
+    ],
+    "practice": "Deploy an API service to Azure App Services connected to Azure SQL Database and monitor traffic with Application Insights."
+  },
+  "terraform": {
+    "skill_name": "Terraform",
+    "category": "DevOps",
+    "prerequisites": ["aws", "linux"],
+    "stage": "Deployment & DevOps",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Infrastructure as Code (IaC) tool that lets you provision and manage cloud infrastructure using declarative configuration files.",
+    "topics": [
+      "Infrastructure as Code (IaC) Concepts and Benefits",
+      "HCL (HashiCorp Configuration Language) Syntax",
+      "Terraform Providers, Resources, and Data Sources",
+      "Terraform State Management (Local vs Remote State S3/DynamoDB)",
+      "Variables, Outputs, and Local Values",
+      "Terraform Modules for Reusable Infrastructure",
+      "Terraform Plan, Apply, and Destroy Workflows"
+    ],
+    "practice": "Write Terraform scripts to automatically provision an AWS VPC, EC2 instance, and S3 bucket with remote state locking."
+  },
+  "ansible": {
+    "skill_name": "Ansible",
+    "category": "DevOps",
+    "prerequisites": ["linux", "git"],
+    "stage": "Deployment & DevOps",
+    "level": "Intermediate",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Agentless automation tool for configuration management, application deployment, and task orchestration over SSH.",
+    "topics": [
+      "Agentless Architecture and Inventory Management",
+      "YAML Playbooks, Plays, and Tasks",
+      "Ansible Core Modules (apt, copy, template, service, user)",
+      "Variables, Facts, and Jinja2 Templating",
+      "Ansible Roles and Directory Structure",
+      "Ansible Vault for Encrypting Sensitive Passwords",
+      "Idempotency Principles in Configuration Management"
+    ],
+    "practice": "Create an Ansible playbook with reusable roles to automatically provision and configure Nginx, Python, and firewall rules on a remote server."
+  },
+  "machine learning": {
+    "skill_name": "Machine Learning",
+    "category": "AI & Data Science",
+    "prerequisites": ["python", "statistics", "mathematics"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "25–35 hours",
+    "estimated_hours": 30,
+    "description": "Field of artificial intelligence that builds statistical algorithms capable of learning patterns and making predictions from data.",
+    "topics": [
+      "Supervised vs Unsupervised vs Reinforcement Learning",
+      "Data Preprocessing, Imputation, and Feature Scaling",
+      "Regression Algorithms (Linear, Ridge, Lasso)",
+      "Classification Algorithms (Logistic Regression, Decision Trees, Random Forests, SVM)",
+      "Clustering Techniques (K-Means, Hierarchical, DBSCAN)",
+      "Model Evaluation Metrics (Accuracy, Precision, Recall, F1, ROC-AUC, RMSE)",
+      "Cross-Validation, Bias-Variance Tradeoff, and Overfitting",
+      "Hyperparameter Tuning (GridSearchCV, RandomizedSearchCV)"
+    ],
+    "practice": "Build an end-to-end classification pipeline predicting customer churn using Scikit-Learn with feature engineering, cross-validation, and hyperparameter tuning."
+  },
+  "deep learning": {
+    "skill_name": "Deep Learning",
+    "category": "AI & Data Science",
+    "prerequisites": ["machine learning", "python"],
+    "stage": "Advanced Development & APIs",
+    "level": "Advanced",
+    "estimated_effort": "30–40 hours",
+    "estimated_hours": 35,
+    "description": "Subset of machine learning based on multi-layered artificial neural networks capable of learning complex representations from unstructured data.",
+    "topics": [
+      "Artificial Neural Networks (ANN) & Perceptron Math",
+      "Activation Functions (ReLU, Sigmoid, Tanh, Softmax)",
+      "Forward Propagation, Loss Functions, and Backpropagation",
+      "Optimization Algorithms (SGD, Adam, RMSprop)",
+      "Regularization: Dropout, Batch Normalization, Weight Decay",
+      "Convolutional Neural Networks (CNN) for Computer Vision",
+      "Recurrent Neural Networks (RNN, LSTM, GRU) for Sequential Data",
+      "Attention Mechanism and Introduction to Transformers"
+    ],
+    "practice": "Construct and train a Convolutional Neural Network (CNN) in PyTorch or TensorFlow for multi-class image classification with data augmentation."
+  },
+  "pytorch": {
+    "skill_name": "PyTorch",
+    "category": "AI & Data Science",
+    "prerequisites": ["python", "deep learning"],
+    "stage": "Advanced Development & APIs",
+    "level": "Intermediate",
+    "estimated_effort": "20–30 hours",
+    "estimated_hours": 25,
+    "description": "Open-source deep learning framework providing flexible tensor computation with dynamic computational graphs and GPU acceleration.",
+    "topics": [
+      "PyTorch Tensors, Operations, and CUDA GPU Acceleration",
+      "Autograd Automatic Differentiation Engine",
+      "Building Custom Models with torch.nn.Module",
+      "Loss Functions (CrossEntropyLoss, MSELoss) and torch.optim",
+      "Custom Datasets and DataLoader with Batching",
+      "Training and Validation Loops with Learning Rate Schedulers",
+      "Saving, Loading, and Checkpointing Model Weights",
+      "Transfer Learning with Torchvision Pretrained Models"
+    ],
+    "practice": "Train a custom image classification model in PyTorch using fine-tuning / transfer learning on a pretrained ResNet architecture."
+  },
+  "tensorflow": {
+    "skill_name": "TensorFlow",
+    "category": "AI & Data Science",
+    "prerequisites": ["python", "deep learning"],
+    "stage": "Advanced Development & APIs",
+    "level": "Intermediate",
+    "estimated_effort": "20–30 hours",
+    "estimated_hours": 25,
+    "description": "Comprehensive open-source ecosystem for machine learning and deep learning developed by Google with high-level Keras APIs.",
+    "topics": [
+      "TensorFlow Tensors, Graphs, and Execution Modes",
+      "Building Neural Networks with tf.keras Sequential and Functional API",
+      "Custom Callbacks (EarlyStopping, ModelCheckpoint)",
+      "Data Pipelines with tf.data.Dataset",
+      "TensorFlow Hub and Pretrained Transfer Learning",
+      "TensorBoard for Visualizing Training Metrics",
+      "Exporting Models and TensorFlow Serving Basics"
+    ],
+    "practice": "Build and train a multi-layer neural network with TensorFlow/Keras incorporating EarlyStopping and TensorBoard metric logging."
+  },
+  "scikit-learn": {
+    "skill_name": "Scikit-learn",
+    "category": "AI & Data Science",
+    "prerequisites": ["python", "numpy", "pandas"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "15–20 hours",
+    "estimated_hours": 18,
+    "description": "Standard Python machine learning library featuring efficient tools for predictive data analysis, model evaluation, and pipelines.",
+    "topics": [
+      "Estimator, Transformer, and Predictor API Design",
+      "Data Preprocessing: StandardScaler, OneHotEncoder, SimpleImputer",
+      "Building Scikit-Learn Composite Pipelines (ColumnTransformer, Pipeline)",
+      "Supervised Models: Ensembles (RandomForest, GradientBoosting)",
+      "Model Evaluation with cross_val_score and classification_report",
+      "Dimensionality Reduction with PCA",
+      "Model Serialization using Joblib/Pickle"
+    ],
+    "practice": "Construct a complete, leak-free Scikit-Learn Pipeline combining heterogeneous feature preprocessing, Random Forest training, and grid search."
+  },
+  "pandas": {
+    "skill_name": "Pandas",
+    "category": "Data Science",
+    "prerequisites": ["python"],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Fast, powerful data manipulation and analysis library offering DataFrame data structures for tabular data.",
+    "topics": [
+      "Series and DataFrame Structures and Indexing",
+      "Data Loading and Exporting (CSV, Excel, SQL, JSON)",
+      "Data Filtering, Slicing, and Boolean Indexing",
+      "Handling Missing Data (fillna, dropna, interpolate)",
+      "Data Transformation: apply, map, and vectorization",
+      "Grouping and Aggregation with groupby and agg",
+      "Merging, Joining, and Concatenating DataFrames",
+      "Time Series Data Manipulation and Resampling"
+    ],
+    "practice": "Clean and analyze a real-world multi-source sales dataset in Pandas, handling null values, merging tables, and computing grouped summaries."
+  },
+  "numpy": {
+    "skill_name": "NumPy",
+    "category": "Data Science",
+    "prerequisites": ["python"],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Fundamental library for scientific computing in Python providing N-dimensional arrays and mathematical operations.",
+    "topics": [
+      "NumPy ndarray Creation, Shapes, and Data Types",
+      "Array Indexing, Slicing, and Masking",
+      "Vectorized Math Operations and Universal Functions (ufuncs)",
+      "Broadcasting Rules and Dimensionality Alignment",
+      "Linear Algebra with numpy.linalg (Matrix Multiplication, Inverses, Eigenvalues)",
+      "Random Number Generation and Statistical Distributions",
+      "Array Manipulation: Reshaping, Stacking, and Splitting"
+    ],
+    "practice": "Implement core matrix algebra algorithms (e.g., Euclidean distance matrix calculation and linear regression fit) from scratch using NumPy."
+  },
+  "natural language processing": {
+    "skill_name": "Natural Language Processing",
+    "category": "AI & Data Science",
+    "prerequisites": ["python", "machine learning"],
+    "stage": "Advanced Development & APIs",
+    "level": "Advanced",
+    "estimated_effort": "20–30 hours",
+    "estimated_hours": 25,
+    "description": "AI subfield focusing on enabling computers to understand, interpret, process, and generate human textual and speech data.",
+    "topics": [
+      "Text Preprocessing: Tokenization, Stemming, Lemmatization, Stopwords",
+      "Text Representation: Bag of Words, TF-IDF Vectorization",
+      "Word Embeddings: Word2Vec, GloVe, and FastText",
+      "Named Entity Recognition (NER) and Part-of-Speech (POS) Tagging with spaCy",
+      "Sentiment Analysis and Text Classification Pipelines",
+      "Transformer Models: BERT, DistilBERT, and Hugging Face Ecosystem",
+      "Semantic Text Similarity and Vector Embeddings",
+      "Fine-tuning Pretrained Transformer Models"
+    ],
+    "practice": "Build a domain-specific resume skill matcher and sentiment analysis tool using TF-IDF, spaCy NER, and Hugging Face transformer models."
+  },
+  "generative ai": {
+    "skill_name": "Generative AI",
+    "category": "AI & Data Science",
+    "prerequisites": ["python", "natural language processing"],
+    "stage": "Advanced Development & APIs",
+    "level": "Advanced",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "Artificial intelligence technologies capable of generating novel text, code, images, and content using Large Language Models.",
+    "topics": [
+      "Large Language Model (LLM) Foundations and Transformer Architecture",
+      "Prompt Engineering Techniques (Few-Shot, Chain-of-Thought)",
+      "Retrieval-Augmented Generation (RAG) Architecture",
+      "Vector Databases (ChromaDB, Pinecone, FAISS) for Semantic Search",
+      "Building LLM Applications with LangChain or LlamaIndex",
+      "Fine-tuning LLMs (LoRA, QLoRA Parameter-Efficient Fine-Tuning)",
+      "LLM Evaluation, Hallucination Mitigation, and Guardrails"
+    ],
+    "practice": "Build a Retrieval-Augmented Generation (RAG) question-answering assistant over custom documentation using vector embeddings and LangChain."
+  },
+  "data analysis": {
+    "skill_name": "Data Analysis",
+    "category": "Data Science",
+    "prerequisites": ["python", "sql"],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "15–20 hours",
+    "estimated_hours": 18,
+    "description": "Systematic process of inspecting, cleansing, transforming, and modeling data to discover useful insights and support business decisions.",
+    "topics": [
+      "Exploratory Data Analysis (EDA) Methodology",
+      "Data Profiling and Identifying Distributions",
+      "Handling Outliers and Missing Observations",
+      "Correlation and Hypothesis Testing Basics",
+      "Aggregations, Pivot Tables, and Cross-Tabulations",
+      "Business Metrics Calculation (KPIs, Conversion Rates, Cohort Analysis)",
+      "Synthesizing Insights and Executive Summary Storytelling"
+    ],
+    "practice": "Perform a comprehensive Exploratory Data Analysis (EDA) on an e-commerce customer behavior dataset and prepare an executive summary report."
+  },
+  "data visualization": {
+    "skill_name": "Data Visualization",
+    "category": "Data Science",
+    "prerequisites": ["python"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Visual representation of data and information using charts, graphs, and interactive dashboards to communicate insights.",
+    "topics": [
+      "Visual Encodings, Chart Selection, and Design Principles",
+      "Matplotlib: Subplots, Custom Styling, and Figure Layouts",
+      "Seaborn: Statistical Visualizations (Heatmaps, Pairplots, Boxplots)",
+      "Interactive Visualizations with Plotly",
+      "Color Theory and Accessibility in Data Visualization",
+      "Dashboard Storytelling and Interactive Filters"
+    ],
+    "practice": "Create an interactive analytical dashboard with Plotly/Seaborn visualizing multi-dimensional sales trends, correlations, and distribution metrics."
+  },
+  "power bi": {
+    "skill_name": "Power BI",
+    "category": "Business Intelligence",
+    "prerequisites": ["sql", "excel"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "15–20 hours",
+    "estimated_hours": 18,
+    "description": "Business analytics service by Microsoft delivering interactive visualizations and business intelligence capabilities.",
+    "topics": [
+      "Power BI Architecture and Desktop Workspace",
+      "Data Extraction and Transformation with Power Query",
+      "Data Modeling: Star Schema, Relationships, and Cardinality",
+      "DAX (Data Analysis Expressions): Calculated Columns and Measures",
+      "Building Interactive Visual Reports (Cards, Slicers, Matrices)",
+      "Publishing Reports, Workspaces, and Scheduled Refresh"
+    ],
+    "practice": "Build an executive sales performance dashboard in Power BI featuring star schema data modeling, custom DAX measures, and drill-through slicers."
+  },
+  "tableau": {
+    "skill_name": "Tableau",
+    "category": "Business Intelligence",
+    "prerequisites": ["sql", "excel"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "15–20 hours",
+    "estimated_hours": 18,
+    "description": "Visual analytics platform transforming the way people use data to solve problems through interactive charts and dashboards.",
+    "topics": [
+      "Connecting to Data Sources and Managing Data Joins/Blends",
+      "Dimensions vs Measures and Continuous vs Discrete Fields",
+      "Creating Basic to Advanced Charts (Dual Axis, Scatter, Geo Maps)",
+      "Calculated Fields, Table Calculations, and Level of Detail (LOD) Expressions",
+      "Building Interactive Dashboards with Actions and Filters",
+      "Story Points and Publishing to Tableau Server/Public"
+    ],
+    "practice": "Create an interactive multi-sheet Tableau dashboard analyzing regional profitability with parameters, LOD calculations, and dashboard actions."
+  },
+  "excel": {
+    "skill_name": "Excel",
+    "category": "Tools",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Industry-standard spreadsheet software for data entry, calculation, pivot table modeling, and rapid business analysis.",
+    "topics": [
+      "Core Formulas and Functions (SUMIFS, COUNTIFS, AVERAGEIFS)",
+      "Lookup Functions: XLOOKUP, VLOOKUP, and INDEX/MATCH",
+      "Data Cleaning: Text Functions, Flash Fill, and Remove Duplicates",
+      "Pivot Tables, Pivot Charts, and Slicers",
+      "Conditional Formatting and Data Validation",
+      "Financial Modeling Basics and What-If Analysis"
+    ],
+    "practice": "Build a financial budget model in Excel utilizing XLOOKUP, dynamic Pivot Tables, and automated conditional formatting rules."
+  },
+  "statistics": {
+    "skill_name": "Statistics",
+    "category": "Data Science",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "12–18 hours",
+    "estimated_hours": 15,
+    "description": "Mathematical science dealing with data collection, analysis, interpretation, hypothesis testing, and probability inference.",
+    "topics": [
+      "Descriptive Statistics: Mean, Median, Mode, Variance, Standard Deviation",
+      "Probability Distributions: Normal, Binomial, Poisson Distributions",
+      "Sampling Distributions and Central Limit Theorem",
+      "Hypothesis Testing: Z-test, T-test, and ANOVA",
+      "P-Values, Significance Levels, and Confidence Intervals",
+      "Correlation (Pearson, Spearman) vs Causation",
+      "A/B Testing Framework and Statistical Power"
+    ],
+    "practice": "Design and evaluate an A/B test experiment using Python/SciPy calculating sample size, t-test statistics, p-values, and confidence intervals."
+  },
+  "mathematics": {
+    "skill_name": "Mathematics",
+    "category": "Data Science",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "12–18 hours",
+    "estimated_hours": 15,
+    "description": "Foundational mathematical disciplines underpinning computer science, algorithms, machine learning, and cryptography.",
+    "topics": [
+      "Linear Algebra: Vectors, Matrices, Matrix Transformations",
+      "Multivariate Calculus: Derivatives, Partial Derivatives, Gradients",
+      "Optimization: Gradient Descent, Convex Functions, Local Minima",
+      "Discrete Mathematics: Sets, Logic, Combinatorics, Graph Theory"
+    ],
+    "practice": "Implement gradient descent optimization mathematically and computationally in Python to find the minimum of multivariate functions."
+  },
+  "cybersecurity": {
+    "skill_name": "Cybersecurity",
+    "category": "Security",
+    "prerequisites": ["networking", "linux"],
+    "stage": "Foundations",
+    "level": "Intermediate",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "Practice of protecting computer systems, networks, devices, and data from digital attacks, unauthorized access, and exploits.",
+    "topics": [
+      "CIA Triad (Confidentiality, Integrity, Availability)",
+      "Threat Vectors, Malware Types, and Phishing Analysis",
+      "Authentication Protocols, MFA, and Public Key Infrastructure (PKI)",
+      "Symmetric vs Asymmetric Cryptography and Hashing",
+      "Network Defenses: Firewalls, IDS/IPS, and VPNs",
+      "Security Auditing, Vulnerability Assessment, and Patch Management",
+      "Security Standards and Frameworks (NIST, ISO 27001, OWASP Top 10)"
+    ],
+    "practice": "Conduct a baseline security audit on a Linux virtual machine, configure UFW firewalls, fail2ban, SSH hardening, and analyze auth logs."
+  },
+  "network security": {
+    "skill_name": "Network Security",
+    "category": "Security",
+    "prerequisites": ["tcp/ip", "linux"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "12–18 hours",
+    "estimated_hours": 15,
+    "description": "Security measures and protocols designed to protect network infrastructure and data transmissions from unauthorized access.",
+    "topics": [
+      "Network Protocol Security: TLS/SSL, IPsec, SSH, HTTPS",
+      "Network Segmentation, DMZs, and Subnet Isolation",
+      "Firewall Architecture (Stateful vs Next-Gen Firewalls)",
+      "Intrusion Detection & Prevention Systems (Snort/Suricata)",
+      "Packet Analysis using Wireshark and tcpdump",
+      "Mitigating DoS/DDoS Attacks and ARP/DNS Spoofing"
+    ],
+    "practice": "Capture and analyze malicious network traffic traces in Wireshark to identify port scans, cleartext credentials, and DNS tunneling."
+  },
+  "tcp/ip": {
+    "skill_name": "TCP/IP",
+    "category": "Networking",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Suite of communication protocols that define how data is packetized, addressed, transmitted, routed, and received across the internet.",
+    "topics": [
+      "OSI 7-Layer Model vs TCP/IP 4-Layer Model",
+      "IP Addressing (IPv4, IPv6, Subnetting, CIDR Notation)",
+      "TCP vs UDP: Reliability, Three-Way Handshake, Port Numbers",
+      "DNS (Domain Name System) Resolution Hierarchy",
+      "DHCP, NAT, and Routing Principles",
+      "Network Troubleshooting Tools (ping, traceroute, netstat, nmap)"
+    ],
+    "practice": "Subnet a CIDR /24 network into 4 departmental subnets and trace packet routing hops using traceroute and nmap."
+  },
+  "software testing": {
+    "skill_name": "Software Testing",
+    "category": "Quality Assurance",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Methodologies and verification processes to ensure software reliability, functional correctness, and performance quality.",
+    "topics": [
+      "Software Testing Life Cycle (STLC) and Test Plans",
+      "Test Levels: Unit, Integration, System, Acceptance (UAT)",
+      "Black-Box vs White-Box Testing Techniques",
+      "Equivalence Partitioning and Boundary Value Analysis",
+      "Writing Effective Test Cases, Bug Reports, and Defect Tracking",
+      "Regression Testing and Test Coverage Metrics"
+    ],
+    "practice": "Write a formal Test Plan and execute 20 boundary-value test cases for an authentication and checkout subsystem, filing structured bug reports."
+  },
+  "unit testing": {
+    "skill_name": "Unit Testing",
+    "category": "Quality Assurance",
+    "prerequisites": ["oop"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Testing individual software components or functions in isolation to verify they work as expected using test frameworks.",
+    "topics": [
+      "Unit Testing Principles and Arrange-Act-Assert (AAA) Pattern",
+      "Test Fixtures, Setup, and Teardown",
+      "Mocking Dependencies and Stubs (unittest.mock, Mockito)",
+      "Parameterized and Data-Driven Tests",
+      "Code Coverage Measurement (coverage.py, JaCoCo)",
+      "Test-Driven Development (TDD) Red-Green-Refactor Cycle"
+    ],
+    "practice": "Implement a suite of isolated unit tests with mocks and stubs for a business service layer, achieving >90% branch code coverage."
+  },
+  "pytest": {
+    "skill_name": "PyTest",
+    "category": "Quality Assurance",
+    "prerequisites": ["python", "unit testing"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "8–12 hours",
+    "estimated_hours": 10,
+    "description": "Robust and expressive Python testing framework that simplifies writing small tests and scales to complex functional testing.",
+    "topics": [
+      "PyTest Test Discovery and Assertion Introspection",
+      "PyTest Fixtures and Fixture Scopes (function, module, session)",
+      "Parameterized Testing with @pytest.mark.parametrize",
+      "Mocking with pytest-mock and Monkeypatching",
+      "Custom Markers and Test Grouping",
+      "Testing Flask / FastAPI Endpoints with TestClient",
+      "PyTest Plugins and HTML Coverage Reports"
+    ],
+    "practice": "Write a comprehensive PyTest test suite for a REST API testing authentication, error conditions, and database interactions with fixtures."
+  },
+  "selenium": {
+    "skill_name": "Selenium",
+    "category": "Quality Assurance",
+    "prerequisites": ["python", "html5/css3"],
+    "stage": "Advanced Development & APIs",
+    "level": "Intermediate",
+    "estimated_effort": "10–15 hours",
+    "estimated_hours": 12,
+    "description": "Browser automation framework used for automating web applications for testing purposes across different browsers.",
+    "topics": [
+      "Selenium WebDriver Architecture and Browser Drivers",
+      "Locating Elements (ID, XPath, CSS Selectors)",
+      "Interacting with Web Elements (Click, Type, Dropdowns, Alerts)",
+      "Explicit vs Implicit Waits and Synchronization",
+      "Page Object Model (POM) Design Pattern",
+      "Taking Screenshots on Failure and Test Reporting"
+    ],
+    "practice": "Build an automated end-to-end regression test suite using Selenium WebDriver and Page Object Model for an e-commerce checkout flow."
+  },
+  "kotlin": {
+    "skill_name": "Kotlin",
+    "category": "Mobile Development",
+    "prerequisites": ["java", "oop"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "15–22 hours",
+    "estimated_hours": 18,
+    "description": "Modern, concise programming language running on the JVM, fully interoperable with Java and the preferred language for Android development.",
+    "topics": [
+      "Kotlin Syntax, Null Safety, and Smart Casts",
+      "Data Classes, Sealed Classes, and Enum Classes",
+      "Extension Functions and Higher-Order Functions",
+      "Kotlin Coroutines and Asynchronous Flows",
+      "Android Jetpack Compose Basics",
+      "Java-Kotlin Interoperability"
+    ],
+    "practice": "Build a native Android task reminder app in Kotlin utilizing Coroutines for background tasks and Jetpack Compose for UI."
+  },
+  "swift": {
+    "skill_name": "Swift",
+    "category": "Mobile Development",
+    "prerequisites": ["oop"],
+    "stage": "Core Technologies & Frameworks",
+    "level": "Intermediate",
+    "estimated_effort": "18–25 hours",
+    "estimated_hours": 20,
+    "description": "Powerful, intuitive programming language created by Apple for building iOS, iPadOS, macOS, and watchOS applications.",
+    "topics": [
+      "Swift Syntax, Optionals, and Optional Binding",
+      "Structs vs Classes and Value vs Reference Semantics",
+      "Protocols and Extensions",
+      "SwiftUI Declarative Interface Basics",
+      "Combine Framework and Asynchronous Swift (async/await)",
+      "App Architecture: MVVM Pattern in iOS"
+    ],
+    "practice": "Build a native iOS news aggregator app in Swift / SwiftUI following the MVVM architecture with async/await networking."
+  },
+  "big data": {
+    "skill_name": "Big Data",
+    "category": "Data Science",
+    "prerequisites": ["python", "sql"],
+    "stage": "Advanced Development & APIs",
+    "level": "Intermediate",
+    "estimated_effort": "15–25 hours",
+    "estimated_hours": 20,
+    "description": "Technologies and distributed computing architectures for storing, processing, and analyzing massive volumes of data.",
+    "topics": [
+      "Big Data 5 Vs (Volume, Velocity, Variety, Veracity, Value)",
+      "Distributed Computing Fundamentals and HDFS",
+      "Apache Spark Architecture and Resilient Distributed Datasets (RDDs)",
+      "PySpark DataFrames and Spark SQL",
+      "Data Ingestion with Apache Kafka Basics",
+      "Data Warehousing Concepts and ETL Pipeline Design"
+    ],
+    "practice": "Process and analyze a multi-gigabyte log dataset using PySpark to compute real-time aggregated session metrics."
+  },
+  "communication": {
+    "skill_name": "Communication",
+    "category": "Professional Skills",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "4–8 hours",
+    "estimated_hours": 6,
+    "description": "Verbal, written, and technical communication skills essential for collaborative engineering and cross-functional teams.",
+    "topics": [
+      "Clear Technical Documentation and README Writing",
+      "Writing Effective Code Comments and Pull Request Summaries",
+      "Communicating Technical Concepts to Non-Technical Stakeholders",
+      "Active Listening and Constructive Code Review Feedback",
+      "Agile Standup and Demo Presentation Techniques"
+    ],
+    "practice": "Draft a comprehensive technical architectural specification and user guide for a software project, tailored for both engineers and business stakeholders."
+  },
+  "creativity": {
+    "skill_name": "Creativity",
+    "category": "Professional Skills",
+    "prerequisites": [],
+    "stage": "Foundations",
+    "level": "Beginner",
+    "estimated_effort": "4–8 hours",
+    "estimated_hours": 6,
+    "description": "Innovative thinking, UI/UX ideation, design thinking, and creative problem-solving approaches in technology products.",
+    "topics": [
+      "Design Thinking Methodology (Empathize, Define, Ideate, Prototype, Test)",
+      "User-Centric Problem Formulation and Brainstorming",
+      "Wireframing, UI Prototyping, and Micro-interactions",
+      "Lateral Thinking and Out-of-the-Box Architectural Solutions"
+    ],
+    "practice": "Conduct a design thinking sprint to ideate, wireframe, and prototype a novel user onboarding experience for a web application."
+  }
+}

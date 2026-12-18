@@ -1,0 +1,383 @@
+{% extends 'base.html' %}
+
+{% block title %}Personalized Learning Roadmap — {{ roadmap.career_name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1100px; padding-bottom: 3rem;">
+
+  <!-- HERO ROADMAP HEADER BANNER -->
+  <div class="card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%); color: white; margin-bottom: 2rem; padding: 2.25rem; border-radius: var(--radius-lg); box-shadow: 0 10px 25px -5px rgba(49, 46, 129, 0.3);">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+      <div style="flex: 1; min-width: 300px;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+          <span class="badge" style="background: rgba(129, 140, 248, 0.25); color: #c7d2fe; border: 1px solid rgba(199, 210, 254, 0.35); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">
+            Personalized Learning Roadmap
+          </span>
+          <span class="badge" style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.3); font-size: 0.78rem;">
+            {{ roadmap.career_category or 'Career Track' }}
+          </span>
+        </div>
+        <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; color: #ffffff; letter-spacing: -0.02em;">
+          {{ roadmap.title }}
+        </h1>
+        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; margin: 0; max-width: 700px;">
+          Tailored learning milestones generated from your verified skill gaps, Required vs. Preferred priority, and prerequisite dependencies.
+        </p>
+      </div>
+
+      <!-- CAREER SWITCHER DROPDOWN -->
+      <div style="background: rgba(15, 23, 42, 0.4); padding: 1rem 1.25rem; border-radius: var(--radius-md); border: 1px solid rgba(255, 255, 255, 0.15);">
+        <label for="careerSelect" style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 0.4rem; letter-spacing: 0.05em;">
+          Select Target Career
+        </label>
+        <form action="{{ url_for('roadmap.roadmap_default') }}" method="GET" style="display: flex; gap: 0.5rem; align-items: center;">
+          <select id="careerSelect" name="career_id" onchange="this.form.submit()" class="form-control" style="padding: 0.55rem 0.85rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; min-width: 220px; background: #ffffff; color: #0f172a;">
+            {% for c in careers %}
+              <option value="{{ c.id }}" {% if c.id == current_career_id %}selected{% endif %}>
+                {{ c.career_name }} ({{ c.category }})
+              </option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERALL ROADMAP PROGRESS METER CARD -->
+  <div class="card" style="margin-bottom: 2rem; padding: 1.5rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem;">
+          Overall Roadmap Progress
+        </div>
+        <div id="progressPercentageText" style="font-size: 1.85rem; font-weight: 900; color: var(--secondary); line-height: 1.1;">
+          {{ roadmap.completion_percentage }}% Completed
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+        <div style="text-align: right;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Skills to Develop</div>
+          <div id="milestonesCounter" style="font-size: 1.15rem; font-weight: 800; color: var(--primary);">
+            {{ roadmap.completed_skills }} of {{ roadmap.total_skills }} Completed
+          </div>
+        </div>
+
+        <div style="text-align: right; border-left: 2px solid var(--border); padding-left: 1.25rem;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Estimated Effort</div>
+          <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-dark);">
+            ~{{ roadmap.estimated_duration_weeks }} Weeks
+          </div>
+        </div>
+
+        <form action="{{ url_for('roadmap.force_regenerate_roadmap', career_id=current_career_id) }}" method="POST" style="margin: 0;">
+          <button type="submit" class="btn btn-secondary btn-sm" style="font-weight: 600; display: flex; align-items: center; gap: 0.3rem;" title="Recalculate roadmap from updated profile/skills">
+            <span>&#x21bb;</span> Recalculate
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Progress Bar Track -->
+    <div style="width: 100%; background: var(--border); border-radius: var(--radius-full); height: 14px; overflow: hidden; position: relative;">
+      <div id="roadmapProgressBar" style="width: {{ roadmap.completion_percentage }}%; background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; transition: width 0.4s ease; border-radius: var(--radius-full);"></div>
+    </div>
+  </div>
+
+  <!-- NOTICE WHEN CANDIDATE HAS 100% COVERAGE -->
+  {% if roadmap.notice %}
+    <div class="card" style="text-align: center; padding: 3.5rem 2rem; border-top: 5px solid var(--success); margin-bottom: 2rem;">
+      <div style="width: 64px; height: 64px; background: #ecfdf5; color: #059669; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.25rem;">✓</div>
+      <h2 style="color: #065f46; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">All Skill Requirements Covered!</h2>
+      <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin: 0 auto 1.5rem;">{{ roadmap.notice }}</p>
+      <div style="display: flex; justify-content: center; gap: 1rem;">
+        <a href="{{ url_for('career.careers') }}" class="btn btn-primary" style="font-weight: 600;">Explore Other Careers</a>
+        <a href="{{ url_for('skill_gap.analyze_career_skill_gap', career_id=current_career_id) }}" class="btn btn-secondary" style="font-weight: 600;">View Skill Gap Analysis</a>
+      </div>
+    </div>
+  {% else %}
+
+    <!-- STAGES TIMELINE -->
+    {% set stages_list = roadmap.stages or roadmap.phases %}
+    {% if stages_list %}
+      {% for stage in stages_list %}
+        {% if stage.nodes %}
+          <div class="card" style="margin-bottom: 2.5rem; padding: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+            
+            <!-- STAGE HEADER -->
+            <div style="background: linear-gradient(90deg, var(--surface-alt) 0%, var(--surface) 100%); padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span class="badge" style="background: var(--secondary); color: white; font-weight: 700; font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: var(--radius-sm);">
+                  Stage {{ stage.stage_number or loop.index }}
+                </span>
+                <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--secondary); margin: 0;">
+                  {{ stage.stage_name }}
+                </h2>
+              </div>
+              <span class="badge badge-info" style="font-weight: 600; font-size: 0.8rem;">
+                {{ stage.nodes|length }} Learning Target{% if stage.nodes|length > 1 %}s{% endif %}
+              </span>
+            </div>
+
+            <!-- MILESTONES IN THIS STAGE -->
+            <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; background: var(--surface);">
+              {% for node in stage.nodes %}
+                <div id="node-card-{{ node.id or node.step_number }}" class="node-card" data-node-id="{{ node.id or '' }}" style="background: var(--surface-alt); border: 1px solid var(--border); border-left: 6px solid {% if node.status == 'Completed' %}#10b981{% elif node.status == 'In Progress' %}#f59e0b{% else %}#94a3b8{% endif %}; border-radius: var(--radius-md); padding: 1.35rem; transition: all 0.2s ease;">
+                  
+                  <!-- NODE HEADER: TITLE, PRIORITY BADGE, STATUS & ACTIONS -->
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.85rem;">
+                    <div>
+                      <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem;">
+                        <span style="font-size: 0.85rem; font-weight: 800; color: var(--text-muted);">#{{ node.step_number }}</span>
+                        <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--secondary); margin: 0;">
+                          {{ node.skill_name }}
+                        </h3>
+
+                        <!-- PRIORITY BADGE: REQUIRED (HIGH) vs PREFERRED (MEDIUM) -->
+                        {% if node.priority == 'HIGH' or node.is_required %}
+                          <span class="badge" style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.6rem;">
+                            HIGH PRIORITY &bull; Required
+                          </span>
+                        {% else %}
+                          <span class="badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.6rem;">
+                            MEDIUM PRIORITY &bull; Preferred
+                          </span>
+                        {% endif %}
+
+                        <!-- STATUS BADGE -->
+                        <span class="status-badge badge {% if node.status == 'Completed' %}badge-success{% elif node.status == 'In Progress' %}badge-warning{% else %}badge-info{% endif %}" style="font-weight: 700; font-size: 0.75rem;">
+                          {{ node.status }}
+                        </span>
+                      </div>
+
+                      <!-- METADATA SUB-BAR -->
+                      <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.25rem;">
+                        <span>Target Level: <strong style="color: var(--text-dark);">{{ node.target_level }}</strong></span>
+                        <span>&bull;</span>
+                        <span>Approx. Effort: <strong style="color: var(--text-dark);">{{ node.estimated_effort }}</strong></span>
+                        {% if node.prerequisites %}
+                          <span>&bull;</span>
+                          <span>Prerequisites:
+                            {% for p in node.prerequisites %}
+                              {% if p in (node.prerequisites_satisfied or []) %}
+                                <span style="color: #059669; font-weight: 700;" title="Prerequisite satisfied">&#10003; {{ p }}</span>
+                              {% else %}
+                                <span style="color: var(--primary); font-weight: 600;">{{ p }}</span>
+                              {% endif %}
+                              {% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                          </span>
+                        {% endif %}
+                      </div>
+
+                      {% if node.reason %}
+                        <div style="font-size: 0.82rem; color: #64748b; font-style: italic; margin-top: 0.25rem;">
+                          {{ node.reason }}
+                        </div>
+                      {% endif %}
+                    </div>
+
+                    <!-- INTERACTIVE STATUS BUTTONS -->
+                    <div style="display: flex; gap: 0.4rem; align-items: center;">
+                      {% if node.id %}
+                        <button
+                          type="button"
+                          class="btn btn-sm node-status-btn not-started-btn"
+                          data-node-id="{{ node.id }}"
+                          data-status="Not Started"
+                          data-url="{{ url_for('roadmap.update_node_status', node_id=node.id) }}"
+                          style="background: #e2e8f0; color: #334155; font-weight: 600; font-size: 0.78rem; {% if node.status == 'Not Started' %}opacity: 0.5; pointer-events: none;{% endif %}">
+                          Not Started
+                        </button>
+
+                        <button
+                          type="button"
+                          class="btn btn-sm node-status-btn in-progress-btn"
+                          data-node-id="{{ node.id }}"
+                          data-status="In Progress"
+                          data-url="{{ url_for('roadmap.update_node_status', node_id=node.id) }}"
+                          style="background: #fef3c7; color: #92400e; border: 1px solid #fde68a; font-weight: 700; font-size: 0.78rem; {% if node.status == 'In Progress' %}opacity: 0.5; pointer-events: none;{% endif %}">
+                          In Progress
+                        </button>
+
+                        <button
+                          type="button"
+                          class="btn btn-sm node-status-btn complete-btn"
+                          data-node-id="{{ node.id }}"
+                          data-status="Completed"
+                          data-url="{{ url_for('roadmap.update_node_status', node_id=node.id) }}"
+                          style="background: #10b981; color: white; font-weight: 700; font-size: 0.78rem; {% if node.status == 'Completed' %}opacity: 0.5; pointer-events: none;{% endif %}">
+                          &#10003; Mark Complete
+                        </button>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  <!-- SKILL DESCRIPTION -->
+                  {% if node.description and node.has_guidance != False %}
+                    <p style="font-size: 0.9rem; color: #334155; line-height: 1.5; margin-bottom: 0.85rem;">
+                      {{ node.description }}
+                    </p>
+                  {% endif %}
+
+                  <!-- LEARNING TOPICS SECTION -->
+                  {% if node.topics %}
+                    <div style="background: var(--surface); padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 0.85rem;">
+                      <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
+                        <span>&#128218;</span> Key Topics to Master
+                      </div>
+                      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.4rem 1rem;">
+                        {% for topic in node.topics %}
+                          <div style="font-size: 0.85rem; color: #1e293b; display: flex; align-items: flex-start; gap: 0.4rem;">
+                            <span style="color: var(--primary); font-weight: 700; font-size: 0.9rem;">&bull;</span>
+                            <span>{{ topic }}</span>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  <!-- PRACTICAL PROJECT / EXERCISE CHALLENGE -->
+                  {% if node.practice %}
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #6366f1; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm);">
+                      <div style="font-size: 0.75rem; font-weight: 700; color: #4338ca; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.4rem;">
+                        <span>&#128736;</span> Practical Hands-On Exercise
+                      </div>
+                      <div style="font-size: 0.88rem; color: #0f172a; line-height: 1.45;">
+                        {{ node.practice }}
+                      </div>
+                    </div>
+                  {% endif %}
+
+                  <!-- UNKNOWN SKILL GUIDANCE NOTICE -->
+                  {% if node.has_guidance == False or not node.topics %}
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-muted); font-style: italic;">
+                      Learning guidance for this skill is not yet available.
+                    </div>
+                  {% endif %}
+
+                </div>
+              {% endfor %}
+            </div>
+
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+  {% endif %}
+
+  <!-- FOOTER ACTION NAVIGATION -->
+  <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.25rem 1.75rem; border-radius: var(--radius-md);">
+    <div>
+      <a href="{{ url_for('skill_gap.analyze_career_skill_gap', career_id=current_career_id) }}" class="btn btn-secondary" style="font-weight: 600;">
+        &larr; Back to Skill Gap Analysis
+      </a>
+    </div>
+    <div style="display: flex; gap: 0.75rem;">
+      <a href="{{ url_for('career.career_detail', career_id=current_career_id) }}" class="btn btn-secondary" style="font-weight: 600;">
+        View Career Profile
+      </a>
+      <a href="{{ url_for('career.careers') }}" class="btn btn-primary" style="font-weight: 600;">
+        Explore All Careers &rarr;
+      </a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const statusColors = {
+    'Completed': '#10b981',
+    'In Progress': '#f59e0b',
+    'Not Started': '#94a3b8'
+  };
+
+  document.querySelectorAll('.node-status-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const nodeId = btn.dataset.nodeId;
+      const newStatus = btn.dataset.status;
+      const url = btn.dataset.url;
+      const card = btn.closest('.node-card');
+
+      // Visual saving state
+      btn.style.opacity = '0.5';
+      const origText = btn.textContent;
+      btn.textContent = 'Saving…';
+
+      fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify({ status: newStatus })
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Server returned ' + response.status);
+        }
+        return response.json();
+      })
+      .then(data => {
+        // Restore button text
+        btn.textContent = origText;
+
+        // Update card border color
+        if (card) {
+          card.style.borderLeftColor = statusColors[newStatus] || '#94a3b8';
+
+          // Update status badge
+          const badge = card.querySelector('.status-badge');
+          if (badge) {
+            badge.textContent = newStatus;
+            badge.className = 'status-badge badge ' + (
+              newStatus === 'Completed' ? 'badge-success' :
+              newStatus === 'In Progress' ? 'badge-warning' : 'badge-info'
+            );
+          }
+
+          // Update button states in this card
+          card.querySelectorAll('.node-status-btn').forEach(function (b) {
+            if (b.dataset.status === newStatus) {
+              b.style.opacity = '0.5';
+              b.style.pointerEvents = 'none';
+            } else {
+              b.style.opacity = '1';
+              b.style.pointerEvents = 'auto';
+            }
+          });
+        }
+
+        // Update overall progress bar & counters
+        if (data.completion_percentage !== undefined) {
+          const progBar = document.getElementById('roadmapProgressBar');
+          if (progBar) {
+            progBar.style.width = data.completion_percentage + '%';
+          }
+          const pctText = document.getElementById('progressPercentageText');
+          if (pctText) {
+            pctText.textContent = data.completion_percentage + '% Completed';
+          }
+          const countEl = document.getElementById('milestonesCounter');
+          if (countEl && data.completed_skills !== undefined && data.total_skills !== undefined) {
+            countEl.textContent = data.completed_skills + ' of ' + data.total_skills + ' Completed';
+          }
+        }
+      })
+      .catch(err => {
+        console.error('Error updating node status:', err);
+        btn.textContent = 'Error';
+        setTimeout(() => {
+          btn.textContent = origText;
+          btn.style.opacity = '1';
+        }, 1200);
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

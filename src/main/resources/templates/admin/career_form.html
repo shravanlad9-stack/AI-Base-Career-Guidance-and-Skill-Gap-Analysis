@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Career — Administrator Portal{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 950px;">
+  
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <div style="margin-bottom: 1.25rem;">
+    <a href="{{ url_for('admin.careers') }}" class="btn btn-secondary btn-sm">&larr; Back to Careers Management</a>
+  </div>
+
+  <div class="card">
+    <div style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <h1 class="card-title" style="font-size: 1.75rem;">{{ action }} Career Role</h1>
+      <p class="card-subtitle">Define benchmark career role specifications and requirements.</p>
+    </div>
+
+    <form action="{% if action == 'Add' %}{{ url_for('admin.add_career') }}{% else %}{{ url_for('admin.edit_career', career_id=career.id) }}{% endif %}" method="POST">
+      
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="career_name" class="form-label">Career Name *</label>
+          <input type="text" id="career_name" name="career_name" value="{{ career.career_name or '' }}" class="form-control" placeholder="e.g. Data Scientist" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category" class="form-label">Category *</label>
+          <select id="category" name="category" class="form-control" required>
+            <option value="Software Development" {% if career.category == 'Software Development' %}selected{% endif %}>Software Development</option>
+            <option value="Data Science" {% if career.category == 'Data Science' %}selected{% endif %}>Data Science</option>
+            <option value="Data Analytics" {% if career.category == 'Data Analytics' %}selected{% endif %}>Data Analytics</option>
+            <option value="Artificial Intelligence" {% if career.category == 'Artificial Intelligence' %}selected{% endif %}>Artificial Intelligence</option>
+            <option value="Machine Learning" {% if career.category == 'Machine Learning' %}selected{% endif %}>Machine Learning</option>
+            <option value="Web Development" {% if career.category == 'Web Development' %}selected{% endif %}>Web Development</option>
+            <option value="Mobile Development" {% if career.category == 'Mobile Development' %}selected{% endif %}>Mobile Development</option>
+            <option value="Cloud Computing" {% if career.category == 'Cloud Computing' %}selected{% endif %}>Cloud Computing</option>
+            <option value="DevOps" {% if career.category == 'DevOps' %}selected{% endif %}>DevOps</option>
+            <option value="Cybersecurity" {% if career.category == 'Cybersecurity' %}selected{% endif %}>Cybersecurity</option>
+            <option value="Database" {% if career.category == 'Database' %}selected{% endif %}>Database</option>
+            <option value="Testing and QA" {% if career.category == 'Testing and QA' %}selected{% endif %}>Testing and QA</option>
+            <option value="UI/UX" {% if career.category == 'UI/UX' %}selected{% endif %}>UI/UX</option>
+            <option value="Business Intelligence" {% if career.category == 'Business Intelligence' %}selected{% endif %}>Business Intelligence</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="short_description" class="form-label">Short Description *</label>
+        <input type="text" id="short_description" name="short_description" value="{{ career.short_description or '' }}" class="form-control" placeholder="Brief 1-sentence career summary" required>
+      </div>
+
+      <div class="form-group">
+        <label for="detailed_description" class="form-label">Detailed Description & Responsibilities</label>
+        <textarea id="detailed_description" name="detailed_description" class="form-control" rows="4" placeholder="Detailed career overview, key responsibilities, and industry impact...">{{ career.detailed_description or '' }}</textarea>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="education_requirement" class="form-label">Education Requirement</label>
+          <input type="text" id="education_requirement" name="education_requirement" value="{{ career.education_requirement or '' }}" class="form-control" placeholder="e.g. Bachelor in Computer Science / MCA">
+        </div>
+
+        <div class="form-group">
+          <label for="experience_requirement" class="form-label">Experience Requirement</label>
+          <input type="text" id="experience_requirement" name="experience_requirement" value="{{ career.experience_requirement or '' }}" class="form-control" placeholder="e.g. 1-3 Years">
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="min_salary" class="form-label">Minimum Salary ($ / yr)</label>
+          <input type="number" step="1000" id="min_salary" name="min_salary" value="{{ career.min_salary or 60000 }}" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="max_salary" class="form-label">Maximum Salary ($ / yr)</label>
+          <input type="number" step="1000" id="max_salary" name="max_salary" value="{{ career.max_salary or 120000 }}" class="form-control">
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="demand_level" class="form-label">Market Demand Level</label>
+          <select id="demand_level" name="demand_level" class="form-control">
+            <option value="Very High" {% if career.demand_level == 'Very High' %}selected{% endif %}>Very High</option>
+            <option value="High" {% if career.demand_level == 'High' or not career.demand_level %}selected{% endif %}>High</option>
+            <option value="Moderate" {% if career.demand_level == 'Moderate' %}selected{% endif %}>Moderate</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="growth_level" class="form-label">Growth Rate</label>
+          <select id="growth_level" name="growth_level" class="form-control">
+            <option value="Very Fast" {% if career.growth_level == 'Very Fast' %}selected{% endif %}>Very Fast</option>
+            <option value="Fast" {% if career.growth_level == 'Fast' or not career.growth_level %}selected{% endif %}>Fast</option>
+            <option value="Steady" {% if career.growth_level == 'Steady' %}selected{% endif %}>Steady</option>
+          </select>
+        </div>
+      </div>
+
+      {% if action == 'Edit' %}
+        <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+          <input type="checkbox" id="is_active" name="is_active" {% if career.is_active %}checked{% endif %} style="width: 18px; height: 18px;">
+          <label for="is_active" style="font-weight: 700; color: var(--secondary); cursor: pointer;">Career Active Status</label>
+        </div>
+      {% endif %}
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 2rem;">
+        <a href="{{ url_for('admin.careers') }}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Save Career Role</button>
+      </div>
+
+    </form>
+  </div>
+
+</div>
+{% endblock %}

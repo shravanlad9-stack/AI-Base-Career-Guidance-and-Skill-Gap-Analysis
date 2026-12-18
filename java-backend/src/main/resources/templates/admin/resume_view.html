@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Inspector: {{ resume.original_filename }} — Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1000px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <a href="{{ url_for('admin.resumes') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 0.5rem;">
+        &larr; Back to Resumes
+      </a>
+      <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin: 0;">
+        Resume Inspector: {{ resume.original_filename }}
+      </h1>
+      <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;">
+        Candidate: <strong>{{ profile.full_name or user.username }}</strong> ({{ user.email }}) | Uploaded: {{ resume.uploaded_at.strftime('%d %b %Y, %H:%M') if resume.uploaded_at else '—' }}
+      </div>
+    </div>
+
+    <div>
+      <span class="badge {% if resume.processing_status == 'completed' %}badge-success{% elif resume.processing_status == 'processing' %}badge-warning{% else %}badge-info{% endif %}" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+        STATUS: {{ resume.processing_status|upper }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Metadata Summary Card -->
+  <div class="card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+    <div class="grid grid-4">
+      <div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">File Type</div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--secondary);">{{ resume.file_type|upper }}</div>
+      </div>
+      <div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">File Size</div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--secondary);">{{ (resume.file_size / 1024)|round(1) }} KB</div>
+      </div>
+      <div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Extracted Skills</div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--primary);">{{ skills|length }} skills</div>
+      </div>
+      <div>
+        <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">User Profile</div>
+        <a href="{{ url_for('admin.user_detail', user_id=resume.user_id) }}" class="btn btn-secondary btn-sm" style="font-size: 0.78rem; margin-top: 0.2rem;">
+          View User #{ {resume.user_id }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Extracted Skills Badges -->
+  <div class="card" style="margin-bottom: 1.5rem;">
+    <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;">
+      NLP Extracted Skills from Resume
+    </h2>
+    {% if skills %}
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {% for s in skills %}
+          <div style="background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.35rem 0.65rem; font-size: 0.85rem;">
+            <strong>{{ s.skill_name }}</strong>
+            <span class="badge badge-info" style="font-size: 0.7rem; margin-left: 0.25rem;">{{ s.skill_category }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0;">No skills extracted from this document.</p>
+    {% endif %}
+  </div>
+
+  <!-- Parsed Text Content -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;">
+      Extracted Document Text
+    </h2>
+    {% if resume.extracted_text %}
+      <pre style="background: var(--surface-alt); padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border); font-family: monospace; font-size: 0.82rem; white-space: pre-wrap; word-break: break-word; max-height: 500px; overflow-y: auto; color: var(--text);">{{ resume.extracted_text }}</pre>
+    {% else %}
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 1rem 0;">No extracted text available for this document.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

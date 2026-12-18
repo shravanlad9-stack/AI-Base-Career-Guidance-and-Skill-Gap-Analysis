@@ -1,0 +1,40 @@
+\subsection{Experimental Results}
+We evaluated the four career matching algorithms on a research evaluation dataset comprising 60 candidate profiles, 20 benchmark career taxonomy roles, and 1,200 human-annotated relevance ground truth pairs. All experiments were conducted deterministically using a fixed random seed (\texttt{random\_state = 42}).
+
+\subsection{Model Comparison}
+Table~\ref{tab:model-comparison} summarizes the empirical performance across standard classification and ranking metrics: Precision, Recall, F1-Score, Precision@5 (P@5), Recall@5 (R@5), and Normalized Discounted Cumulative Gain (NDCG@5).\n
+\begin{table}[htbp]
+\caption{Performance comparison of career recommendation models.}
+\label{tab:model-comparison}
+\centering
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{P@5} & \textbf{R@5} & \textbf{NDCG@5} \\
+\hline
+TF-IDF & 0.6767 & 0.6324 & 0.6538 & 0.6767 & 0.6930 & 0.8596 \\
+\hline
+Word2Vec & 0.5833 & 0.5452 & 0.5636 & 0.5833 & 0.5657 & 0.7392 \\
+\hline
+SBERT & 0.5967 & 0.5576 & 0.5765 & 0.5967 & 0.6308 & 0.7861 \\
+\hline
+Hybrid & 0.8067 & 0.7539 & 0.7794 & 0.8067 & 0.8139 & 0.9613 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+As reported in Table~\ref{tab:model-comparison}, the Proposed Hybrid Model achieved the strongest overall performance across all evaluated metrics with an F1-Score of 0.7794 and NDCG@5 of 0.9613. Figure~\ref{fig:f1-comparison} and Figure~\ref{fig:ndcg-comparison} illustrate the metric trajectories across baselines.
+Specifically, the hybrid model demonstrated a relative F1-Score improvement over the TF-IDF baseline (F1 = 0.6538) and the SBERT dense embedding model (F1 = 0.5765). This confirms that combining Weighted Skill Coverage with semantic transformer embeddings effectively reduces keyword ambiguity while maintaining technical domain alignment.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{paper_results/f1_comparison.png}
+\caption{Comparative F1-Score performance across career matching models.}
+\label{fig:f1-comparison}
+\end{figure}\n
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{paper_results/ndcg_comparison.png}
+\caption{Comparative ranking quality (NDCG@5) across candidate profiles.}
+\label{fig:ndcg-comparison}
+\end{figure}

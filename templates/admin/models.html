@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}Model Management & Audit Log — Administrator Portal{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- HEADER BANNER -->
+  <div class="card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: white; margin-bottom: 2rem; padding: 2.25rem; border-radius: 12px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="badge" style="margin-bottom: 0.5rem; background: rgba(165, 180, 252, 0.2); color: #c7d2fe; border: 1px solid rgba(165, 180, 252, 0.3); font-size: 0.8rem; padding: 0.3rem 0.6rem;">
+          Production Model Registry & Lifecycle Management
+        </span>
+        <h1 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.4rem; color: white;">
+          Model Registry & Model Promotion
+        </h1>
+        <p style="color: #e0e7ff; font-size: 0.95rem; max-width: 700px; margin: 0;">
+          Manage production ML model deployment, promote benchmarked candidates, perform zero-downtime rollbacks, and review audit trail history.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem;">
+        <a href="{{ url_for('admin.experiments') }}" class="btn btn-secondary" style="background: rgba(255,255,255,0.15); color: white; border: none;">← Research Experiments</a>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary" style="background: rgba(255,255,255,0.15); color: white; border: none;">Admin Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVE PRODUCTION MODEL SUMMARY CARD -->
+  {% if active_model %}
+  <div class="card" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 2rem; margin-bottom: 2.5rem; border-left: 6px solid #10b981; border-radius: 12px;">
+    <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #34d399; margin-bottom: 0.5rem;">
+      CURRENT ACTIVE PRODUCTION MODEL
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.4rem;">
+          <h2 style="font-size: 2rem; font-weight: 900; color: white; margin: 0;">{{ active_model.model_name }}</h2>
+          <span class="badge badge-success" style="font-size: 0.85rem; padding: 0.35rem 0.7rem;">PRODUCTION</span>
+          <span class="badge badge-info" style="font-size: 0.85rem; padding: 0.35rem 0.7rem;">{{ active_model.validation_status }}</span>
+        </div>
+        <p style="color: #94a3b8; font-size: 0.92rem; margin: 0;">
+          Version: <code>{{ active_model.model_version }}</code> | Experiment: <code>{{ active_model.experiment_id }}</code> | Dataset: <code>v{{ active_model.dataset_version }}</code>
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 1.5rem;">
+        <div style="text-align: center; background: rgba(255,255,255,0.05); padding: 0.75rem 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Validated F1</div>
+          <div style="font-size: 1.6rem; font-weight: 800; color: #f59e0b;">{{ "%.4f"|format(active_model.f1_score) }}</div>
+        </div>
+        <div style="text-align: center; background: rgba(255,255,255,0.05); padding: 0.75rem 1.25rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Validated NDCG@5</div>
+          <div style="font-size: 1.6rem; font-weight: 800; color: #ec4899;">{{ "%.4f"|format(active_model.ndcg_at_5) }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- MODEL REGISTRY TABLE -->
+  <div class="card" style="margin-bottom: 2.5rem; padding: 1.75rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 0.2rem;">
+          Registered Model Instances
+        </h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+          Only one model may hold Production status at any given time.
+        </p>
+      </div>
+      <span class="badge badge-info">Lifecycle States: Production, Candidate, Archived</span>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+        <thead>
+          <tr style="background: var(--surface-alt); border-bottom: 2px solid var(--border);">
+            <th style="padding: 0.75rem;">Model Name</th>
+            <th style="padding: 0.75rem;">Version</th>
+            <th style="padding: 0.75rem;">Experiment ID</th>
+            <th style="padding: 0.75rem; text-align: center;">Status</th>
+            <th style="padding: 0.75rem; text-align: center;">F1 Score</th>
+            <th style="padding: 0.75rem; text-align: center;">NDCG@5</th>
+            <th style="padding: 0.75rem; text-align: center;">Validation</th>
+            <th style="padding: 0.75rem; text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in models %}
+            <tr style="border-bottom: 1px solid var(--border); {% if m.status == 'Production' %}background: rgba(16, 185, 129, 0.05);{% endif %}">
+              <td style="padding: 0.75rem; font-weight: 700; color: var(--secondary);">
+                {{ m.model_name }}
+              </td>
+              <td style="padding: 0.75rem;"><code>{{ m.model_version }}</code></td>
+              <td style="padding: 0.75rem;"><code>{{ m.experiment_id }}</code></td>
+              <td style="padding: 0.75rem; text-align: center;">
+                {% if m.status == 'Production' %}
+                  <span class="badge badge-success">Production</span>
+                {% elif m.status == 'Candidate' %}
+                  <span class="badge badge-info">Candidate</span>
+                {% else %}
+                  <span class="badge badge-secondary">Archived</span>
+                {% endif %}
+              </td>
+              <td style="padding: 0.75rem; text-align: center; font-family: monospace;">{{ "%.4f"|format(m.f1_score) }}</td>
+              <td style="padding: 0.75rem; text-align: center; font-family: monospace;">{{ "%.4f"|format(m.ndcg_at_5) }}</td>
+              <td style="padding: 0.75rem; text-align: center;">
+                <span class="badge {% if m.validation_status == 'VALIDATED' %}badge-success{% else %}badge-warning{% endif %}">
+                  {{ m.validation_status }}
+                </span>
+              </td>
+              <td style="padding: 0.75rem; text-align: right;">
+                {% if m.status == 'Production' %}
+                  <span style="font-size: 0.8rem; color: var(--success); font-weight: 700;">Active</span>
+                {% else %}
+                  <div style="display: flex; justify-content: flex-end; gap: 0.4rem;">
+                    <form action="{{ url_for('admin.promote_model_route', model_id=m.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to promote {{ m.model_name }} to PRODUCTION? This will archive the current production model.');">
+                      <button type="submit" class="btn btn-success btn-sm" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">
+                        Promote to Production
+                      </button>
+                    </form>
+                    {% if m.validation_status == 'VALIDATED' and m.status == 'Archived' %}
+                      <form action="{{ url_for('admin.rollback_model_route', model_id=m.id) }}" method="POST" onsubmit="return confirm('Roll back to validated model {{ m.model_name }}?');">
+                        <button type="submit" class="btn btn-warning btn-sm" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">
+                          Rollback
+                        </button>
+                      </form>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODEL AUDIT LOG TRAIL -->
+  <div class="card" style="padding: 1.75rem; margin-bottom: 2rem;">
+    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.8rem;">
+      Model Governance Audit Trail
+    </h3>
+    {% if audit_logs %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+          <thead>
+            <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+              <th style="padding: 0.6rem;">Log ID</th>
+              <th style="padding: 0.6rem;">Timestamp</th>
+              <th style="padding: 0.6rem;">Action</th>
+              <th style="padding: 0.6rem;">Model ID</th>
+              <th style="padding: 0.6rem;">Experiment ID</th>
+              <th style="padding: 0.6rem;">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in audit_logs %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 0.6rem; font-family: monospace;">#{{ log.id }}</td>
+                <td style="padding: 0.6rem;">{{ log.timestamp }}</td>
+                <td style="padding: 0.6rem;">
+                  <span class="badge {% if log.action == 'PROMOTED' %}badge-success{% elif log.action == 'ROLLED_BACK' %}badge-warning{% else %}badge-secondary{% endif %}">
+                    {{ log.action }}
+                  </span>
+                </td>
+                <td style="padding: 0.6rem; font-weight: 700;">Model #{{ log.model_id }}</td>
+                <td style="padding: 0.6rem;"><code>{{ log.experiment_id }}</code></td>
+                <td style="padding: 0.6rem; color: var(--text-muted);">{{ log.notes }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); font-size: 0.88rem; font-style: italic;">No audit log records recorded yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

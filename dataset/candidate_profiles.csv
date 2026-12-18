@@ -1,0 +1,61 @@
+candidate_id,skills,education,experience,projects,certifications,career_interest
+1,Python;Data Analysis;Pandas;NumPy;SQL;Machine Learning;Scikit-learn;Problem Solving,Master in Data Science,2 Years,Predictive Sales Modeling with Scikit-learn v1,IBM Data Science Professional,Data Scientist
+2,Python;Machine Learning;Natural Language Processing;PyTorch;TensorFlow;Docker;Git,Master in Computer Science,3 Years,NLP Transformer Summarizer v1,AWS Certified Machine Learning,Machine Learning Engineer
+3,Python;Machine Learning;Natural Language Processing;PyTorch;REST API;Docker;SQL,Bachelor in AI,2 Years,Conversational AI Agent v1,Deep Learning Specialization,AI Engineer
+4,Python;SQL;Data Analysis;Pandas;NumPy;Communication,Bachelor in Statistics,1 Year,Customer Churn Analysis Dashboard v1,Google Data Analytics,Data Analyst
+5,SQL;Data Analysis;Python;Communication,Bachelor in Information Systems,2 Years,Executive Revenue Dashboard v1,Power BI Certified,Business Intelligence Analyst
+6,Python;SQL;PostgreSQL;MongoDB;Docker,Bachelor in Computer Science,3 Years,ETL Data Pipeline v1,Databricks Data Engineer,Data Engineer
+7,Python;Flask;SQL;Git;REST API;Problem Solving,Bachelor in Computer Science,2 Years,RESTful Microservice API v1,Python Institute PCAP,Python Developer
+8,Java;SQL;Git;REST API;Problem Solving,Bachelor in IT,2 Years,Enterprise Order Management System v1,Oracle Certified Java SE,Java Developer
+9,HTML5/CSS3;JavaScript;TypeScript;React;Git,Bachelor in Software Engineering,1 Year,E-commerce Frontend in React v1,Meta Front-End Developer,Frontend Developer
+10,Python;Flask;SQL;PostgreSQL;REST API;Git,MCA,2 Years,Auth & Payment Gateway Backend v1,Backend Web Specialist,Backend Developer
+11,HTML5/CSS3;JavaScript;React;Node.js;Flask;SQL;REST API;Git,Bachelor in Computer Science,3 Years,Full Stack Social Network App v1,Full Stack Developer Certificate,Full Stack Developer
+12,HTML5/CSS3;JavaScript;Flask;SQL;Git,Bachelor in IT,1 Year,Responsive Corporate Website v1,Web Development Fundamentals,Web Developer
+13,Python;Java;C++;SQL;Git;Problem Solving;Communication,Bachelor in Computer Science,2 Years,Cross-Platform Desktop Tool v1,Software Engineering Foundations,Software Developer
+14,AWS;Linux;Docker;Python;Git,Bachelor in Computer Science,2 Years,AWS Serverless Deployment v1,AWS Certified Solutions Architect,Cloud Engineer
+15,Linux;Docker;Git;Python;AWS,Bachelor in IT,3 Years,Automated CI/CD Pipeline v1,Docker Certified Associate,DevOps Engineer
+16,Cybersecurity;Linux;Python;Communication,Bachelor in Cybersecurity,2 Years,Network Vulnerability Scanner v1,CompTIA Security+,Cybersecurity Analyst
+17,SQL;PostgreSQL;MongoDB;Linux,Bachelor in Computer Science,3 Years,Database Migration and Index Optimization v1,Oracle Database Administrator,Database Administrator
+18,Python;SQL;Git;Problem Solving,Bachelor in IT,1 Year,Automated Selenium Test Suite v1,ISTQB Foundation,QA Engineer
+19,JavaScript;TypeScript;React;REST API;Git,Bachelor in Computer Science,2 Years,Cross-Platform Mobile Shopping App v1,React Native Developer,Mobile App Developer
+20,HTML5/CSS3;Communication;Problem Solving,Bachelor in Design,1 Year,Mobile App Design System v1,Google UX Design Professional,UI/UX Designer
+21,Python;Data Analysis;Pandas;NumPy;SQL;Machine Learning;Scikit-learn;Problem Solving;Communication,Master in Data Science,2 Years,Predictive Sales Modeling with Scikit-learn v2,IBM Data Science Professional,Data Scientist
+22,Python;Machine Learning;Natural Language Processing;PyTorch;TensorFlow;Docker;Git,Master in Computer Science,3 Years,NLP Transformer Summarizer v2,AWS Certified Machine Learning,Machine Learning Engineer
+23,Python;Machine Learning;Natural Language Processing;PyTorch;REST API;Docker;SQL,Bachelor in AI,2 Years,Conversational AI Agent v2,Deep Learning Specialization,AI Engineer
+24,Python;SQL;Data Analysis;Pandas;NumPy;Communication,Bachelor in Statistics,1 Year,Customer Churn Analysis Dashboard v2,Google Data Analytics,Data Analyst
+25,SQL;Data Analysis;Python;Communication,Bachelor in Information Systems,2 Years,Executive Revenue Dashboard v2,Power BI Certified,Business Intelligence Analyst
+26,Python;SQL;PostgreSQL;MongoDB;Docker,Bachelor in Computer Science,3 Years,ETL Data Pipeline v2,Databricks Data Engineer,Data Engineer
+27,Python;Flask;SQL;Git;REST API;Problem Solving,Bachelor in Computer Science,2 Years,RESTful Microservice API v2,Python Institute PCAP,Python Developer
+28,Java;SQL;Git;REST API;Problem Solving,Bachelor in IT,2 Years,Enterprise Order Management System v2,Oracle Certified Java SE,Java Developer
+29,HTML5/CSS3;JavaScript;TypeScript;React;Git;Communication,Bachelor in Software Engineering,1 Year,E-commerce Frontend in React v2,Meta Front-End Developer,Frontend Developer
+30,Python;Flask;SQL;PostgreSQL;REST API;Git,MCA,2 Years,Auth & Payment Gateway Backend v2,Backend Web Specialist,Backend Developer
+31,HTML5/CSS3;JavaScript;React;Node.js;Flask;SQL;REST API;Git,Bachelor in Computer Science,3 Years,Full Stack Social Network App v2,Full Stack Developer Certificate,Full Stack Developer
+32,HTML5/CSS3;JavaScript;Flask;SQL;Git,Bachelor in IT,1 Year,Responsive Corporate Website v2,Web Development Fundamentals,Web Developer
+33,Python;Java;C++;SQL;Git;Problem Solving;Communication,Bachelor in Computer Science,2 Years,Cross-Platform Desktop Tool v2,Software Engineering Foundations,Software Developer
+34,AWS;Linux;Docker;Python;Git,Bachelor in Computer Science,2 Years,AWS Serverless Deployment v2,AWS Certified Solutions Architect,Cloud Engineer
+35,Linux;Docker;Git;Python;AWS;Problem Solving,Bachelor in IT,3 Years,Automated CI/CD Pipeline v2,Docker Certified Associate,DevOps Engineer
+36,Cybersecurity;Linux;Python;Communication,Bachelor in Cybersecurity,2 Years,Network Vulnerability Scanner v2,CompTIA Security+,Cybersecurity Analyst
+37,SQL;PostgreSQL;MongoDB;Linux,Bachelor in Computer Science,3 Years,Database Migration and Index Optimization v2,Oracle Database Administrator,Database Administrator
+38,Python;SQL;Git;Problem Solving;Communication,Bachelor in IT,1 Year,Automated Selenium Test Suite v2,ISTQB Foundation,QA Engineer
+39,JavaScript;TypeScript;React;REST API;Git,Bachelor in Computer Science,2 Years,Cross-Platform Mobile Shopping App v2,React Native Developer,Mobile App Developer
+40,HTML5/CSS3;Communication;Problem Solving,Bachelor in Design,1 Year,Mobile App Design System v2,Google UX Design Professional,UI/UX Designer
+41,Python;Data Analysis;Pandas;NumPy;SQL;Machine Learning;Scikit-learn;Problem Solving,Master in Data Science,2 Years,Predictive Sales Modeling with Scikit-learn v3,IBM Data Science Professional,Data Scientist
+42,Python;Machine Learning;Natural Language Processing;PyTorch;TensorFlow;Docker;Git,Master in Computer Science,3 Years,NLP Transformer Summarizer v3,AWS Certified Machine Learning,Machine Learning Engineer
+43,Python;Machine Learning;Natural Language Processing;PyTorch;REST API;Docker;SQL,Bachelor in AI,2 Years,Conversational AI Agent v3,Deep Learning Specialization,AI Engineer
+44,Python;SQL;Data Analysis;Pandas;NumPy;Communication,Bachelor in Statistics,1 Year,Customer Churn Analysis Dashboard v3,Google Data Analytics,Data Analyst
+45,SQL;Data Analysis;Python;Communication,Bachelor in Information Systems,2 Years,Executive Revenue Dashboard v3,Power BI Certified,Business Intelligence Analyst
+46,Python;SQL;PostgreSQL;MongoDB;Docker;Communication,Bachelor in Computer Science,3 Years,ETL Data Pipeline v3,Databricks Data Engineer,Data Engineer
+47,Python;Flask;SQL;Git;REST API;Problem Solving,Bachelor in Computer Science,2 Years,RESTful Microservice API v3,Python Institute PCAP,Python Developer
+48,Java;SQL;Git;REST API;Problem Solving,Bachelor in IT,2 Years,Enterprise Order Management System v3,Oracle Certified Java SE,Java Developer
+49,HTML5/CSS3;JavaScript;TypeScript;React;Git;Communication,Bachelor in Software Engineering,1 Year,E-commerce Frontend in React v3,Meta Front-End Developer,Frontend Developer
+50,Python;Flask;SQL;PostgreSQL;REST API;Git,MCA,2 Years,Auth & Payment Gateway Backend v3,Backend Web Specialist,Backend Developer
+51,HTML5/CSS3;JavaScript;React;Node.js;Flask;SQL;REST API;Git,Bachelor in Computer Science,3 Years,Full Stack Social Network App v3,Full Stack Developer Certificate,Full Stack Developer
+52,HTML5/CSS3;JavaScript;Flask;SQL;Git,Bachelor in IT,1 Year,Responsive Corporate Website v3,Web Development Fundamentals,Web Developer
+53,Python;Java;C++;SQL;Git;Problem Solving;Communication,Bachelor in Computer Science,2 Years,Cross-Platform Desktop Tool v3,Software Engineering Foundations,Software Developer
+54,AWS;Linux;Docker;Python;Git,Bachelor in Computer Science,2 Years,AWS Serverless Deployment v3,AWS Certified Solutions Architect,Cloud Engineer
+55,Linux;Docker;Git;Python;AWS,Bachelor in IT,3 Years,Automated CI/CD Pipeline v3,Docker Certified Associate,DevOps Engineer
+56,Cybersecurity;Linux;Python;Communication,Bachelor in Cybersecurity,2 Years,Network Vulnerability Scanner v3,CompTIA Security+,Cybersecurity Analyst
+57,SQL;PostgreSQL;MongoDB;Linux;Problem Solving,Bachelor in Computer Science,3 Years,Database Migration and Index Optimization v3,Oracle Database Administrator,Database Administrator
+58,Python;SQL;Git;Problem Solving,Bachelor in IT,1 Year,Automated Selenium Test Suite v3,ISTQB Foundation,QA Engineer
+59,JavaScript;TypeScript;React;REST API;Git,Bachelor in Computer Science,2 Years,Cross-Platform Mobile Shopping App v3,React Native Developer,Mobile App Developer
+60,HTML5/CSS3;Communication;Problem Solving,Bachelor in Design,1 Year,Mobile App Design System v3,Google UX Design Professional,UI/UX Designer

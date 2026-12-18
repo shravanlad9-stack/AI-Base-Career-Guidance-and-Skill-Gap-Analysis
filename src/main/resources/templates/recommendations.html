@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Career Recommendations — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1050px;">
+  
+  <!-- HERO RECOMMENDATION BANNER -->
+  <div class="card" style="background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); color: white; margin-bottom: 2rem; padding: 2.25rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <span class="badge badge-info" style="background: rgba(129, 140, 248, 0.2); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3);">
+            Analysis powered by AI • {{ model_name }} Engine
+          </span>
+          <span class="badge" style="background: rgba(255, 255, 255, 0.1); color: #e2e8f0; font-family: monospace;">
+            {{ model_version }}
+          </span>
+        </div>
+        <h1 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.4rem; color: white;">
+          AI Career Path Recommendations
+        </h1>
+        <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 650px; margin: 0;">
+          Evaluated from your verified candidate skills vector ({{ skills_count }} skills active).
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a href="{{ url_for('career.recommendation_history') }}" class="btn btn-secondary" style="background: rgba(255,255,255,0.15); color: white; border: none;">
+          History Log
+        </a>
+        <form action="{{ url_for('career.recalculate_recommendations') }}" method="POST">
+          <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.25rem;">
+            Recalculate AI Scores
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- STALE RECOMMENDATION NOTIFICATION ALERT -->
+  {% if is_stale %}
+  <div class="card" style="background: rgba(245, 158, 11, 0.1); border-left: 5px solid #f59e0b; padding: 1.25rem; margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong style="color: #b45309; font-size: 1rem;">Your career recommendations may be outdated.</strong>
+        <p style="font-size: 0.88rem; color: var(--text-main); margin: 0.2rem 0 0 0;">
+          Your candidate profile skills, resume status, or system AI models have recently updated.
+        </p>
+      </div>
+      <form action="{{ url_for('career.recalculate_recommendations') }}" method="POST">
+        <button type="submit" class="btn btn-warning btn-sm" style="font-weight: 700;">
+          Re-analyze Career Recommendations
+        </button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if not semantic_available %}
+  <div class="card" role="status" style="background: rgba(245, 158, 11, 0.1); border-left: 5px solid #f59e0b; padding: 1rem 1.25rem; margin-bottom: 2rem;">
+    <strong>Sentence-BERT is unavailable. These rankings use the rule-based skill score only.</strong>
+    <div style="font-size: 0.88rem; margin-top: 0.25rem;">{{ semantic_status }}. Add the pinned ONNX model and vocabulary to enable semantic scoring.</div>
+  </div>
+  {% endif %}
+
+  <!-- CANDIDATE SKILLS INVENTORY CHIPS -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.6rem;">
+      Active Candidate Skill Vector ({{ skills_count }})
+    </div>
+    {% if candidate_skills %}
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+        {% for sk in candidate_skills %}
+          <span class="skill-tag" style="background: var(--primary-light); color: var(--primary); border: 1px solid rgba(79, 70, 229, 0.2); font-weight: 600;">
+            ✓ {{ sk }}
+          </span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="font-size: 0.9rem; color: var(--text-muted); font-style: italic; margin: 0;">
+        No skills found in profile or resume. Complete your profile or upload a resume to run AI recommendations.
+      </p>
+    {% endif %}
+  </div>
+
+  <!-- BLOCKED / EMPTY PROFILE STATE -->
+  {% if not success and blocked_reason %}
+    <div class="card" style="text-align: center; padding: 3.5rem 1.5rem; margin-bottom: 2rem;">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+      <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">
+        {% if blocked_reason == 'RESUME_PROCESSING' %}
+          Resume Analysis Processing...
+        {% else %}
+          Complete Candidate Profile Required
+        {% endif %}
+      </h3>
+      <p style="color: var(--text-muted); max-width: 520px; margin: 0 auto 1.5rem auto;">
+        {{ message }}
+      </p>
+      <div style="display: flex; justify-content: center; gap: 0.75rem;">
+        <a href="{{ url_for('profile.profile') }}" class="btn btn-primary">Update Profile Skills</a>
+        <a href="{{ url_for('resume.upload_resume_page') }}" class="btn btn-secondary">Upload Resume (PDF/DOCX)</a>
+      </div>
+    </div>
+  {% elif recommendations %}
+    <!-- RANKED RECOMMENDATIONS LIST -->
+    <div style="display: flex; flex-direction: column; gap: 1.75rem; margin-bottom: 2.5rem;">
+      {% for rec in recommendations %}
+        <div class="card" style="border-left: 6px solid {% if rec.match_score >= 80 %}var(--success){% elif rec.match_score >= 65 %}var(--primary){% elif rec.match_score >= 50 %}var(--warning){% else %}var(--danger){% endif %}; transition: transform var(--transition-fast);">
+          
+          <!-- TOP ROW: TITLE, BADGES & OVERALL MATCH SCORE -->
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+                <span class="badge" style="background: var(--secondary); color: white; font-weight: 700;">Rank #{{ rec.rank if rec.rank else loop.index }}</span>
+                <span class="badge badge-info">{{ rec.category }}</span>
+                <span class="badge {% if rec.match_score >= 80 %}badge-success{% elif rec.match_score >= 65 %}badge-info{% elif rec.match_score >= 50 %}badge-warning{% else %}badge-danger{% endif %}">
+                  {{ rec.match_label if rec.match_label else 'Career Match' }}
+                </span>
+              </div>
+              <h2 class="card-title" style="font-size: 1.45rem; color: var(--secondary); margin-bottom: 0.25rem;">
+                {{ rec.career_name }}
+              </h2>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 0;">{{ rec.short_description }}</p>
+            </div>
+
+            <!-- OVERALL COMPATIBILITY SCORE PILL -->
+            <div style="text-align: right; background: var(--surface-alt); padding: 0.75rem 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border);">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Overall Compatibility</div>
+              <div style="font-size: 2rem; font-weight: 900; color: {% if rec.match_score >= 80 %}var(--success){% elif rec.match_score >= 65 %}var(--primary){% elif rec.match_score >= 50 %}var(--warning){% else %}var(--danger){% endif %};">
+                {{ rec.match_score }}%
+              </div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">Combined AI Index</div>
+            </div>
+          </div>
+
+          <!-- COMPATIBILITY SCORE TRIO BREAKDOWN -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="background: var(--surface-alt); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border); text-align: center;">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Overall Compatibility</div>
+              <div style="font-size: 1.4rem; font-weight: 800; color: var(--primary); margin: 0.2rem 0;">
+                {{ rec.combined_score if rec.combined_score is defined else rec.match_score }}%
+              </div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">70% Skill + 30% Semantic</div>
+            </div>
+
+            <div style="background: var(--surface-alt); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border); text-align: center;">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Skill Match</div>
+              <div style="font-size: 1.4rem; font-weight: 800; color: var(--secondary); margin: 0.2rem 0;">
+                {{ rec.rule_based_score if rec.rule_based_score is defined else rec.weighted_skill_score }}%
+              </div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">Deterministic Keyword Match</div>
+            </div>
+
+            <div style="background: var(--surface-alt); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border); text-align: center;">
+              <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Semantic Similarity</div>
+              <div style="font-size: 1.4rem; font-weight: 800; color: {% if (rec.semantic_score if rec.semantic_score is defined else 0) >= 70 %}var(--success){% elif (rec.semantic_score if rec.semantic_score is defined else 0) >= 50 %}var(--warning){% else %}var(--text-muted){% endif %}; margin: 0.2rem 0;">
+                {{ rec.semantic_score if rec.semantic_score is defined else ((rec.sbert_similarity * 100)|round(1) if rec.sbert_similarity is defined else 'N/A') }}%
+              </div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">SBERT (MiniLM-L6-v2)</div>
+            </div>
+          </div>
+
+          <!-- SEMANTIC SIMILARITY EXPLANATION ACCORDION/NOTE -->
+          <div style="background: rgba(59, 130, 246, 0.05); padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; border-left: 3px solid #3b82f6; font-size: 0.82rem; color: var(--secondary);">
+            <strong>Semantic Similarity Note:</strong> Semantic similarity measures how closely your resume/profile text relates to the career profile based on the language model representation. <em>(Semantic similarity does not prove skill proficiency; explicit required skills remain the primary qualification baseline.)</em>
+          </div>
+
+          <!-- QUALITATIVE RECOMMENDATION EXPLANATION BOX -->
+          {% if rec.explanation %}
+          <div style="background: rgba(99, 102, 241, 0.05); padding: 1.1rem; border-radius: 8px; margin-bottom: 1.25rem; border-left: 4px solid var(--primary);">
+            <div style="font-size: 0.78rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.3rem;">
+              💡 Why This Career Matches Your Profile
+            </div>
+            <p style="font-size: 0.92rem; color: var(--secondary); margin-bottom: 0.5rem; line-height: 1.4;">
+              {{ rec.explanation.why }}
+            </p>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">
+              🎯 <strong>Next Action:</strong> {{ rec.explanation.next_step }}
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- MIDDLE ROW: MATCH SCORE BREAKDOWN METERS (80% Required / 20% Preferred) -->
+          <div class="grid grid-2" style="background: var(--surface-alt); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.25rem; border: 1px solid var(--border);">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                <span style="color: var(--text-muted); font-weight: 600;">Required Skill Match (80% Weight)</span>
+                <strong>{{ rec.required_skill_match }}% ({{ rec.matched_required_count }}/{{ rec.total_required_count }})</strong>
+              </div>
+              <div style="width: 100%; background: var(--border); border-radius: var(--radius-full); height: 8px; overflow: hidden;">
+                <div style="width: {{ rec.required_skill_match }}%; background: var(--primary); height: 100%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                <span style="color: var(--text-muted); font-weight: 600;">Preferred Skill Match (20% Weight)</span>
+                <strong>{{ rec.preferred_skill_match }}% ({{ rec.matched_preferred_count }}/{{ rec.total_preferred_count }})</strong>
+              </div>
+              <div style="width: 100%; background: var(--border); border-radius: var(--radius-full); height: 8px; overflow: hidden;">
+                <div style="width: {{ rec.preferred_skill_match }}%; background: var(--success); height: 100%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: REQUIRED & PREFERRED SKILLS CHIPS -->
+          <div class="grid grid-2" style="margin-bottom: 1.25rem; gap: 1rem;">
+            <!-- Required Skills Breakdown -->
+            <div style="background: var(--surface); padding: 0.9rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                <span>Mandatory Required Skills</span>
+                <span class="badge {% if rec.required_skill_match == 100 %}badge-success{% else %}badge-info{% endif %}">{{ rec.matched_required_count }}/{{ rec.total_required_count }}</span>
+              </div>
+              
+              <div style="margin-bottom: 0.5rem;">
+                <div style="font-size: 0.75rem; font-weight: 600; color: var(--success); margin-bottom: 0.25rem;">✓ Matched Required:</div>
+                {% if rec.matched_required_skills %}
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+                    {% for s in rec.matched_required_skills %}
+                      <span class="badge badge-success" style="font-size: 0.75rem;">✓ {{ s }}</span>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <p style="font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 0;">None matched</p>
+                {% endif %}
+              </div>
+
+              <div>
+                <div style="font-size: 0.75rem; font-weight: 600; color: var(--danger); margin-bottom: 0.25rem;">○ Missing Required:</div>
+                {% if rec.missing_required_skills %}
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+                    {% for s in rec.missing_required_skills %}
+                      <span class="badge badge-danger" style="font-size: 0.75rem;">○ {{ s }}</span>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <p style="font-size: 0.8rem; color: var(--success); font-weight: 600; margin: 0;">All required skills satisfied!</p>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Preferred Skills Breakdown -->
+            <div style="background: var(--surface); padding: 0.9rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                <span>Preferred Bonus Skills</span>
+                <span class="badge badge-info">{{ rec.matched_preferred_count }}/{{ rec.total_preferred_count }}</span>
+              </div>
+              
+              <div style="margin-bottom: 0.5rem;">
+                <div style="font-size: 0.75rem; font-weight: 600; color: var(--success); margin-bottom: 0.25rem;">✓ Matched Preferred:</div>
+                {% if rec.matched_preferred_skills %}
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+                    {% for s in rec.matched_preferred_skills %}
+                      <span class="badge badge-success" style="font-size: 0.75rem;">✓ {{ s }}</span>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <p style="font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 0;">None matched</p>
+                {% endif %}
+              </div>
+
+              <div>
+                <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem;">○ Missing Preferred:</div>
+                {% if rec.missing_preferred_skills %}
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.3rem;">
+                    {% for s in rec.missing_preferred_skills %}
+                      <span class="badge" style="background: var(--surface-alt); border: 1px solid var(--border); color: var(--text-muted); font-size: 0.75rem;">○ {{ s }}</span>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <p style="font-size: 0.8rem; color: var(--success); font-weight: 600; margin: 0;">All preferred skills matched!</p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD FOOTER ACTIONS -->
+          <div style="display: flex; justify-content: flex-end; gap: 0.6rem; border-top: 1px solid var(--border); padding-top: 0.85rem; flex-wrap: wrap;">
+            <a href="{{ url_for('career.career_detail', career_id=rec.career_id) }}" class="btn btn-secondary btn-sm">
+              View Requirements
+            </a>
+            <a href="{{ url_for('skill_gap.analyze_career_skill_gap', career_id=rec.career_id) }}" class="btn btn-primary btn-sm">
+              Analyze Skill Gap &rarr;
+            </a>
+            <a href="{{ url_for('roadmap.view_career_roadmap', career_id=rec.career_id) }}" class="btn btn-success btn-sm">
+              Build Learning Roadmap &rarr;
+            </a>
+          </div>
+
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card" style="text-align: center; padding: 3rem 1.5rem;">
+      <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">No Recommendations Available</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Add skills to your candidate profile to calculate AI match scores.</p>
+      <a href="{{ url_for('profile.profile') }}" class="btn btn-primary">Update Profile Skills</a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const forms = document.querySelectorAll('form[action*="recalculate"]');
+  forms.forEach(function(form) {
+    form.addEventListener('submit', function() {
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner" style="display:inline-block; vertical-align:middle; width:16px; height:16px; margin-right:6px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.8s linear infinite;"></span> Calculating SBERT Matches...';
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

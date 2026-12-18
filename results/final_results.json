@@ -1,0 +1,43 @@
+{
+    "dataset": {
+        "version": "1.0",
+        "candidates": 60,
+        "careers": 20
+    },
+    "models": {
+        "TF-IDF": {
+            "precision": 0.6767,
+            "recall": 0.6324,
+            "f1": 0.6538,
+            "precision_at_5": 0.6767,
+            "recall_at_5": 0.693,
+            "ndcg_at_5": 0.8596
+        },
+        "Word2Vec": {
+            "precision": 0.5833,
+            "recall": 0.5452,
+            "f1": 0.5636,
+            "precision_at_5": 0.5833,
+            "recall_at_5": 0.5657,
+            "ndcg_at_5": 0.7392
+        },
+        "SBERT": {
+            "precision": 0.5967,
+            "recall": 0.5576,
+            "f1": 0.5765,
+            "precision_at_5": 0.5967,
+            "recall_at_5": 0.6308,
+            "ndcg_at_5": 0.7861
+        },
+        "Hybrid": {
+            "precision": 0.8067,
+            "recall": 0.7539,
+            "f1": 0.7794,
+            "precision_at_5": 0.8067,
+            "recall_at_5": 0.8139,
+            "ndcg_at_5": 0.9613
+        }
+    },
+    "best_model": "Hybrid",
+    "timestamp": "2026-08-14 23:09:31"
+}

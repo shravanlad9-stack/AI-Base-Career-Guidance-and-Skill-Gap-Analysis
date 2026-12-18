@@ -1,0 +1,81 @@
+career_id,career_name,model,number_of_candidates,precision,recall,f1
+1,Software Developer,Hybrid,60,0.65,1.0,0.7879
+1,Software Developer,SBERT,60,0.4194,1.0,0.591
+1,Software Developer,TF-IDF,60,0.9231,0.9231,0.9231
+1,Software Developer,Word2Vec,60,0.3333,0.3077,0.32
+2,Python Developer,Hybrid,60,0.9167,0.7857,0.8462
+2,Python Developer,SBERT,60,0.6429,0.3214,0.4286
+2,Python Developer,TF-IDF,60,0.4912,1.0,0.6588
+2,Python Developer,Word2Vec,60,0.4667,1.0,0.6364
+3,Java Developer,Hybrid,60,0.7143,0.8333,0.7692
+3,Java Developer,SBERT,60,0.8333,0.8333,0.8333
+3,Java Developer,TF-IDF,60,1.0,0.6667,0.8
+3,Java Developer,Word2Vec,60,0.7143,0.8333,0.7692
+4,Full Stack Developer,Hybrid,60,0.9375,0.8333,0.8823
+4,Full Stack Developer,SBERT,60,0.75,1.0,0.8571
+4,Full Stack Developer,TF-IDF,60,1.0,1.0,1.0
+4,Full Stack Developer,Word2Vec,60,0.7333,0.6111,0.6666
+5,Frontend Developer,Hybrid,60,0.8,1.0,0.8889
+5,Frontend Developer,SBERT,60,0.8,1.0,0.8889
+5,Frontend Developer,TF-IDF,60,0.8,1.0,0.8889
+5,Frontend Developer,Word2Vec,60,1.0,0.5,0.6667
+6,Backend Developer,Hybrid,60,0.8846,0.8519,0.8679
+6,Backend Developer,SBERT,60,0.7895,0.5556,0.6522
+6,Backend Developer,TF-IDF,60,0.7143,0.5556,0.625
+6,Backend Developer,Word2Vec,60,0.5714,0.8889,0.6956
+7,Web Developer,Hybrid,60,0.6667,0.8,0.7273
+7,Web Developer,SBERT,60,0.6,0.6,0.6
+7,Web Developer,TF-IDF,60,0.8,0.8,0.8
+7,Web Developer,Word2Vec,60,1.0,0.4,0.5714
+8,Data Analyst,Hybrid,60,1.0,0.7143,0.8333
+8,Data Analyst,SBERT,60,1.0,0.5714,0.7272
+8,Data Analyst,TF-IDF,60,0.6667,0.7143,0.6897
+8,Data Analyst,Word2Vec,60,0.9091,0.7143,0.8
+9,Data Scientist,Hybrid,60,0.6667,1.0,0.8
+9,Data Scientist,SBERT,60,0.2222,1.0,0.3636
+9,Data Scientist,TF-IDF,60,0.24,1.0,0.3871
+9,Data Scientist,Word2Vec,60,0.2857,1.0,0.4444
+10,Machine Learning Engineer,Hybrid,60,1.0,1.0,1.0
+10,Machine Learning Engineer,SBERT,60,0.3,1.0,0.4615
+10,Machine Learning Engineer,TF-IDF,60,0.8182,1.0,0.9
+10,Machine Learning Engineer,Word2Vec,60,0.7273,0.8889,0.8
+11,AI Engineer,Hybrid,60,1.0,1.0,1.0
+11,AI Engineer,SBERT,60,1.0,1.0,1.0
+11,AI Engineer,TF-IDF,60,0.6667,1.0,0.8
+11,AI Engineer,Word2Vec,60,0.2143,1.0,0.353
+12,Data Engineer,Hybrid,60,0.3913,0.75,0.5143
+12,Data Engineer,SBERT,60,0.25,0.75,0.375
+12,Data Engineer,TF-IDF,60,0.2857,0.5,0.3636
+12,Data Engineer,Word2Vec,60,0.3333,0.25,0.2857
+13,Business Intelligence Analyst,Hybrid,60,0.9048,0.6333,0.7451
+13,Business Intelligence Analyst,SBERT,60,1.0,0.3,0.4615
+13,Business Intelligence Analyst,TF-IDF,60,0.8182,0.3,0.439
+13,Business Intelligence Analyst,Word2Vec,60,1.0,0.3333,0.5
+14,Cloud Engineer,Hybrid,60,0.6429,1.0,0.7826
+14,Cloud Engineer,SBERT,60,1.0,0.6667,0.8
+14,Cloud Engineer,TF-IDF,60,1.0,0.6667,0.8
+14,Cloud Engineer,Word2Vec,60,1.0,0.3333,0.5
+15,DevOps Engineer,Hybrid,60,0.75,1.0,0.8571
+15,DevOps Engineer,SBERT,60,1.0,0.6667,0.8
+15,DevOps Engineer,TF-IDF,60,0.75,1.0,0.8571
+15,DevOps Engineer,Word2Vec,60,1.0,0.6667,0.8
+16,Cybersecurity Analyst,Hybrid,60,1.0,0.5714,0.7272
+16,Cybersecurity Analyst,SBERT,60,1.0,0.2857,0.4444
+16,Cybersecurity Analyst,TF-IDF,60,1.0,0.1429,0.2501
+16,Cybersecurity Analyst,Word2Vec,60,1.0,0.1429,0.2501
+17,Database Administrator,Hybrid,60,1.0,0.6667,0.8
+17,Database Administrator,SBERT,60,1.0,0.6667,0.8
+17,Database Administrator,TF-IDF,60,1.0,0.6667,0.8
+17,Database Administrator,Word2Vec,60,1.0,0.3333,0.5
+18,QA Engineer,Hybrid,60,1.0,0.4565,0.6268
+18,QA Engineer,SBERT,60,1.0,0.0652,0.1224
+18,QA Engineer,TF-IDF,60,1.0,0.2609,0.4138
+18,QA Engineer,Word2Vec,60,0.9444,0.3696,0.5313
+19,Mobile App Developer,Hybrid,60,0.8182,1.0,0.9
+19,Mobile App Developer,SBERT,60,0.6429,1.0,0.7826
+19,Mobile App Developer,TF-IDF,60,0.6,1.0,0.75
+19,Mobile App Developer,Word2Vec,60,0.4286,0.3333,0.375
+20,UI/UX Designer,Hybrid,60,0.8333,0.5,0.625
+20,UI/UX Designer,SBERT,60,0.7143,0.5,0.5882
+20,UI/UX Designer,TF-IDF,60,1.0,0.3,0.4615
+20,UI/UX Designer,Word2Vec,60,0.375,0.3,0.3333

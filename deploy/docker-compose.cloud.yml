@@ -1,0 +1,10 @@
+# Cloud production override for docker-compose.yml behind an HTTPS reverse proxy (Nginx/Caddy).
+# Usage: docker compose -f docker-compose.yml -f deploy/docker-compose.cloud.yml up -d --build
+
+services:
+  app:
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SESSION_COOKIE_SECURE: "true"
+      CAREERAI_DATASET_SEEDER_ENABLED: ${CAREERAI_DATASET_SEEDER_ENABLED:-false}
+      ALLOW_LEGACY_PLAINTEXT: "false"

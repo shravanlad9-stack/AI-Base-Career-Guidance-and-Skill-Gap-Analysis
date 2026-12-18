@@ -1,0 +1,13 @@
+\subsection{Production Model Deployment}
+Based on the empirical experimental benchmarks reported in Section~\ref{sec:experiments}, the Proposed Hybrid Model (\texttt{career-matcher-v1.0}) was selected and deployed into the production career guidance workflow.
+
+\begin{itemize}
+    \item \textbf{Production Model:} Hybrid Model (Weighted Skill Coverage + SBERT + TF-IDF)
+    \item \textbf{Model Version:} \texttt{career-matcher-v1.0}
+    \item \textbf{Experiment ID:} \texttt{EXP-2026-002}
+    \item \textbf{Dataset Version:} \texttt{v1.0} (60 candidate profiles, 20 benchmark career roles, 1,200 ground truth pairs)
+    \item \textbf{Career Taxonomy Knowledge Base:} \texttt{career-data-v1.0}
+    \item \textbf{Validation Status:} \texttt{VALIDATED} (F1-Score = 0.7794, NDCG@5 = 0.9613)
+\end{itemize}
+
+The production engine incorporates input profile hashing (\texttt{SHA-256}) to automatically detect stale recommendations upon candidate skill updates, ensuring real-time alignment between individual skill inventories and target career specifications.

@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block title %}Candidate Skill Analytics — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1050px;">
+
+  <!-- HERO BANNER -->
+  <div class="card" style="background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); color: white; margin-bottom: 2rem; padding: 2.25rem;">
+    <div>
+      <span class="badge badge-info" style="margin-bottom: 0.5rem; background: rgba(129, 140, 248, 0.2); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3);">
+        Candidate Skill Analytics & Market Alignment
+      </span>
+      <h1 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.4rem; color: white;">
+        Personal Skill & Career Analytics
+      </h1>
+      <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 650px;">
+        Visualizing candidate skill taxonomy, career suitability vector, gap breakdown, and learning progression.
+      </p>
+    </div>
+  </div>
+
+  <!-- ANALYTICS CHARTS GRID 1: SKILL CATEGORY & CAREER MATCHES -->
+  <div class="grid grid-2" style="margin-bottom: 2.5rem;">
+    
+    <!-- Skill Taxonomy Distribution -->
+    <div class="card">
+      <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        Skill Category Distribution
+      </h2>
+      <div style="height: 250px; position: relative;">
+        <canvas id="skillsDistChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Top Career Suitability -->
+    <div class="card">
+      <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        Career Recommendation Match Scores
+      </h2>
+      <div style="height: 250px; position: relative;">
+        <canvas id="careerMatchChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ANALYTICS CHARTS GRID 2: SKILL GAP & LEARNING ROADMAP PROGRESS -->
+  <div class="grid grid-2" style="margin-bottom: 2.5rem;">
+    
+    <!-- Target Skill Coverage Breakdown -->
+    <div class="card">
+      <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        Target Skill Gap Breakdown ({{ gap_summary.career_name }})
+      </h2>
+      <div style="height: 250px; position: relative;">
+        <canvas id="gapSummaryChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Roadmap Milestone Status -->
+    <div class="card">
+      <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        Learning Roadmap Milestones
+      </h2>
+      <div style="height: 250px; position: relative;">
+        <canvas id="learningProgressChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // 1. Skill Category Distribution Doughnut Chart
+    const skillsCtx = document.getElementById('skillsDistChart').getContext('2d');
+    const skillsData = {{ skills_dist|tojson }};
+    new Chart(skillsCtx, {
+      type: 'doughnut',
+      data: {
+        labels: skillsData.labels,
+        datasets: [{
+          data: skillsData.values,
+          backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#06b6d4', '#8b5cf6', '#ec4899']
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+    });
+
+    // 2. Career Match Scores Bar Chart
+    const matchesCtx = document.getElementById('careerMatchChart').getContext('2d');
+    const matchesData = {{ matches|tojson }};
+    new Chart(matchesCtx, {
+      type: 'bar',
+      data: {
+        labels: matchesData.labels,
+        datasets: [{
+          label: 'Match Score %',
+          data: matchesData.scores,
+          backgroundColor: 'rgba(79, 70, 229, 0.85)',
+          borderRadius: 4
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
+    });
+
+    // 3. Skill Gap Breakdown Pie Chart
+    const gapCtx = document.getElementById('gapSummaryChart').getContext('2d');
+    const gapData = {{ gap_summary|tojson }};
+    new Chart(gapCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Matched', 'Partial', 'Missing'],
+        datasets: [{
+          data: [gapData.matched_count, gapData.partial_count, gapData.missing_count],
+          backgroundColor: ['#10b981', '#f59e0b', '#ef4444']
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // 4. Learning Roadmap Milestones Doughnut Chart
+    const learningCtx = document.getElementById('learningProgressChart').getContext('2d');
+    const learningData = {{ learning|tojson }};
+    new Chart(learningCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Completed', 'In Progress', 'Not Started'],
+        datasets: [{
+          data: [learningData.completed, learningData.in_progress, learningData.not_started],
+          backgroundColor: ['#10b981', '#f59e0b', '#cbd5e1']
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
+  });
+</script>
+{% endblock %}

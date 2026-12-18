@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Roadmap Milestones: {{ roadmap.career_name }} — Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1000px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <a href="{{ url_for('admin.roadmaps') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 0.5rem;">
+        &larr; Back to Roadmaps
+      </a>
+      <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin: 0;">
+        {{ roadmap.title }}
+      </h1>
+      <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;">
+        Candidate: <strong>{{ roadmap.full_name or roadmap.username }}</strong> ({{ roadmap.email }}) | Target Career: <strong>{{ roadmap.career_name }}</strong>
+      </div>
+    </div>
+
+    <div>
+      <span class="badge {% if roadmap.completion_percentage == 100 %}badge-success{% else %}badge-info{% endif %}" style="font-size: 0.88rem; padding: 0.4rem 0.8rem;">
+        Completion: {{ roadmap.completion_percentage }}% ({{ roadmap.completed_skills }} / {{ roadmap.total_skills }} Skills)
+      </span>
+    </div>
+  </div>
+
+  <!-- Milestone Nodes List -->
+  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 2rem;">
+    <div style="padding: 1rem 1.25rem; background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+      <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin: 0;">
+        Milestone Step Sequences ({{ nodes|length }} Nodes)
+      </h2>
+    </div>
+
+    {% if nodes %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--border); background: var(--surface-alt);">
+              <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Step</th>
+              <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Milestone Skill</th>
+              <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Curriculum Phase</th>
+              <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Target Level</th>
+              <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Est. Hours</th>
+              <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Current Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for n in nodes %}
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--primary);">
+                Step {{ n.step_number }}
+              </td>
+              <td style="padding: 0.75rem 1rem;">
+                <strong>{{ n.skill_name }}</strong>
+                <span class="badge badge-info" style="font-size: 0.7rem; margin-left: 0.3rem;">{{ n.skill_category }}</span>
+              </td>
+              <td style="padding: 0.75rem 1rem; color: var(--text-muted);">
+                {{ n.phase_name }}
+              </td>
+              <td style="padding: 0.75rem 1rem; color: var(--text-muted);">
+                {{ n.target_level }}
+              </td>
+              <td style="padding: 0.75rem 1rem; color: var(--text-muted);">
+                {{ n.estimated_hours }} hrs
+              </td>
+              <td style="padding: 0.75rem 1rem;">
+                <span class="badge {% if n.status == 'Completed' %}badge-success{% elif n.status == 'In Progress' %}badge-info{% else %}badge-warning{% endif %}">
+                  {{ n.status }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted);">
+        No milestone nodes recorded in this roadmap.
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

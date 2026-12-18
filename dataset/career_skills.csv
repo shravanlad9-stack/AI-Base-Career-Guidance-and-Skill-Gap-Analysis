@@ -1,0 +1,186 @@
+career_name,skill_name,importance,minimum_level,recommended_years,skill_type,is_required
+Software Developer,Python,4,Intermediate,1,Technical,1
+Software Developer,Java,4,Intermediate,1,Technical,1
+Software Developer,OOP,4,Intermediate,1,Technical,1
+Software Developer,SQL,4,Intermediate,1,Technical,1
+Software Developer,Git,3,Intermediate,1,Tool,1
+Software Developer,Problem Solving,5,Advanced,2,Soft Skill,1
+Software Developer,C++,3,Intermediate,1,Technical,0
+Software Developer,REST API,3,Intermediate,1,Technical,0
+Software Developer,Docker,3,Intermediate,1,Tool,0
+Software Developer,Communication,3,Intermediate,1,Soft Skill,0
+Python Developer,Python,5,Advanced,2,Technical,1
+Python Developer,OOP,4,Intermediate,1,Technical,1
+Python Developer,SQL,4,Intermediate,1,Technical,1
+Python Developer,Git,3,Intermediate,1,Tool,1
+Python Developer,Problem Solving,4,Advanced,2,Soft Skill,1
+Python Developer,Django,4,Intermediate,1,Framework,0
+Python Developer,Flask,4,Intermediate,1,Framework,0
+Python Developer,REST API,4,Intermediate,1,Technical,0
+Python Developer,PostgreSQL,3,Intermediate,1,Technical,0
+Python Developer,Docker,3,Intermediate,1,Tool,0
+Java Developer,Java,5,Advanced,2,Technical,1
+Java Developer,OOP,4,Intermediate,1,Technical,1
+Java Developer,SQL,4,Intermediate,1,Technical,1
+Java Developer,Git,3,Intermediate,1,Tool,1
+Java Developer,Problem Solving,4,Advanced,2,Soft Skill,1
+Java Developer,Spring Boot,4,Intermediate,1,Framework,0
+Java Developer,REST API,4,Intermediate,1,Technical,0
+Java Developer,MySQL,3,Intermediate,1,Technical,0
+Java Developer,Docker,3,Intermediate,1,Tool,0
+Java Developer,Communication,3,Intermediate,1,Soft Skill,0
+Full Stack Developer,JavaScript,5,Advanced,2,Technical,1
+Full Stack Developer,HTML5/CSS3,4,Intermediate,1,Technical,1
+Full Stack Developer,React,4,Intermediate,1,Framework,1
+Full Stack Developer,Node.js,4,Intermediate,1,Framework,1
+Full Stack Developer,SQL,4,Intermediate,1,Technical,1
+Full Stack Developer,Git,3,Intermediate,1,Tool,1
+Full Stack Developer,TypeScript,4,Intermediate,1,Technical,0
+Full Stack Developer,REST API,4,Intermediate,1,Technical,0
+Full Stack Developer,Docker,3,Intermediate,1,Tool,0
+Full Stack Developer,MongoDB,3,Intermediate,1,Technical,0
+Full Stack Developer,Communication,3,Intermediate,1,Soft Skill,0
+Frontend Developer,HTML5/CSS3,5,Advanced,2,Technical,1
+Frontend Developer,JavaScript,5,Advanced,2,Technical,1
+Frontend Developer,React,5,Advanced,2,Framework,1
+Frontend Developer,Git,3,Intermediate,1,Tool,1
+Frontend Developer,TypeScript,4,Intermediate,1,Technical,0
+Frontend Developer,Bootstrap,3,Intermediate,1,Framework,0
+Frontend Developer,Tailwind CSS,3,Intermediate,1,Framework,0
+Frontend Developer,REST API,3,Intermediate,1,Technical,0
+Frontend Developer,Communication,3,Intermediate,1,Soft Skill,0
+Backend Developer,Python,4,Intermediate,1,Technical,1
+Backend Developer,SQL,5,Advanced,2,Technical,1
+Backend Developer,REST API,5,Advanced,2,Technical,1
+Backend Developer,Git,3,Intermediate,1,Tool,1
+Backend Developer,Problem Solving,4,Advanced,2,Soft Skill,1
+Backend Developer,Flask,4,Intermediate,1,Framework,0
+Backend Developer,Django,4,Intermediate,1,Framework,0
+Backend Developer,PostgreSQL,4,Intermediate,1,Technical,0
+Backend Developer,Docker,3,Intermediate,1,Tool,0
+Backend Developer,Microservices,3,Intermediate,1,Technical,0
+Backend Developer,Redis,3,Intermediate,1,Technical,0
+Web Developer,HTML5/CSS3,5,Intermediate,1,Technical,1
+Web Developer,JavaScript,4,Intermediate,1,Technical,1
+Web Developer,SQL,4,Intermediate,1,Technical,1
+Web Developer,Git,3,Intermediate,1,Tool,1
+Web Developer,Flask,3,Intermediate,1,Framework,0
+Web Developer,React,3,Intermediate,1,Framework,0
+Web Developer,Node.js,3,Intermediate,1,Framework,0
+Web Developer,Bootstrap,3,Intermediate,1,Framework,0
+Data Analyst,SQL,5,Advanced,2,Technical,1
+Data Analyst,Excel,4,Intermediate,1,Technical,1
+Data Analyst,Statistics,4,Intermediate,1,Technical,1
+Data Analyst,Data Visualization,4,Intermediate,1,Technical,1
+Data Analyst,Data Analysis,5,Advanced,2,Technical,1
+Data Analyst,Python,4,Intermediate,1,Technical,0
+Data Analyst,Pandas,4,Intermediate,1,Framework,0
+Data Analyst,Power BI,4,Intermediate,1,Technical,0
+Data Analyst,Tableau,3,Intermediate,1,Technical,0
+Data Analyst,Communication,4,Intermediate,1,Soft Skill,0
+Data Scientist,Python,5,Advanced,2,Technical,1
+Data Scientist,Machine Learning,5,Advanced,2,Technical,1
+Data Scientist,SQL,4,Intermediate,1,Technical,1
+Data Scientist,Statistics,4,Intermediate,1,Technical,1
+Data Scientist,Data Analysis,5,Advanced,2,Technical,1
+Data Scientist,Pandas,4,Intermediate,1,Framework,0
+Data Scientist,NumPy,4,Intermediate,1,Framework,0
+Data Scientist,Scikit-learn,4,Intermediate,1,Framework,0
+Data Scientist,PyTorch,3,Intermediate,1,Framework,0
+Data Scientist,Problem Solving,4,Advanced,2,Soft Skill,0
+Machine Learning Engineer,Python,5,Advanced,2,Technical,1
+Machine Learning Engineer,Machine Learning,5,Expert,3,Technical,1
+Machine Learning Engineer,Scikit-learn,4,Intermediate,1,Framework,1
+Machine Learning Engineer,PyTorch,4,Intermediate,1,Framework,1
+Machine Learning Engineer,Git,3,Intermediate,1,Tool,1
+Machine Learning Engineer,TensorFlow,4,Intermediate,1,Framework,0
+Machine Learning Engineer,Natural Language Processing,4,Intermediate,1,Technical,0
+Machine Learning Engineer,Docker,3,Intermediate,1,Tool,0
+Machine Learning Engineer,SQL,3,Intermediate,1,Technical,0
+Machine Learning Engineer,Problem Solving,4,Advanced,2,Soft Skill,0
+AI Engineer,Python,5,Advanced,2,Technical,1
+AI Engineer,Machine Learning,5,Expert,3,Technical,1
+AI Engineer,Deep Learning,4,Advanced,2,Technical,1
+AI Engineer,Natural Language Processing,5,Advanced,2,Technical,1
+AI Engineer,PyTorch,4,Intermediate,1,Framework,1
+AI Engineer,TensorFlow,4,Intermediate,1,Framework,0
+AI Engineer,Generative AI,4,Intermediate,1,Technical,0
+AI Engineer,REST API,3,Intermediate,1,Technical,0
+AI Engineer,Docker,3,Intermediate,1,Tool,0
+AI Engineer,Problem Solving,4,Advanced,2,Soft Skill,0
+Data Engineer,Python,4,Intermediate,1,Technical,1
+Data Engineer,SQL,5,Advanced,2,Technical,1
+Data Engineer,PostgreSQL,4,Intermediate,1,Technical,1
+Data Engineer,Docker,3,Intermediate,1,Tool,1
+Data Engineer,MongoDB,3,Intermediate,1,Technical,0
+Data Engineer,Big Data,3,Intermediate,1,Technical,0
+Data Engineer,Linux,3,Intermediate,1,Technical,0
+Data Engineer,REST API,3,Intermediate,1,Technical,0
+Data Engineer,Git,3,Intermediate,1,Tool,0
+Business Intelligence Analyst,SQL,5,Advanced,2,Technical,1
+Business Intelligence Analyst,Data Analysis,5,Advanced,2,Technical,1
+Business Intelligence Analyst,Excel,4,Intermediate,1,Technical,1
+Business Intelligence Analyst,Power BI,4,Intermediate,1,Technical,1
+Business Intelligence Analyst,Tableau,4,Intermediate,1,Technical,0
+Business Intelligence Analyst,Python,3,Intermediate,1,Technical,0
+Business Intelligence Analyst,Data Visualization,4,Intermediate,1,Technical,0
+Business Intelligence Analyst,Communication,4,Intermediate,1,Soft Skill,0
+Cloud Engineer,AWS,5,Advanced,2,Technical,1
+Cloud Engineer,Linux,4,Intermediate,1,Technical,1
+Cloud Engineer,Docker,4,Intermediate,1,Tool,1
+Cloud Engineer,Git,3,Intermediate,1,Tool,1
+Cloud Engineer,Kubernetes,3,Intermediate,1,Tool,0
+Cloud Engineer,Microsoft Azure,3,Intermediate,1,Technical,0
+Cloud Engineer,Python,3,Intermediate,1,Technical,0
+Cloud Engineer,Terraform,3,Intermediate,1,Tool,0
+Cloud Engineer,CI/CD,3,Intermediate,1,Technical,0
+DevOps Engineer,Linux,5,Advanced,2,Technical,1
+DevOps Engineer,Docker,5,Advanced,2,Tool,1
+DevOps Engineer,CI/CD,4,Intermediate,1,Technical,1
+DevOps Engineer,Git,4,Intermediate,1,Tool,1
+DevOps Engineer,Kubernetes,4,Intermediate,1,Tool,0
+DevOps Engineer,AWS,3,Intermediate,1,Technical,0
+DevOps Engineer,Terraform,3,Intermediate,1,Tool,0
+DevOps Engineer,Python,3,Intermediate,1,Technical,0
+DevOps Engineer,Ansible,3,Intermediate,1,Tool,0
+Cybersecurity Analyst,Cybersecurity,5,Advanced,2,Technical,1
+Cybersecurity Analyst,Linux,4,Intermediate,1,Technical,1
+Cybersecurity Analyst,Network Security,4,Intermediate,1,Technical,1
+Cybersecurity Analyst,Problem Solving,4,Intermediate,1,Soft Skill,1
+Cybersecurity Analyst,Python,3,Intermediate,1,Technical,0
+Cybersecurity Analyst,TCP/IP,3,Intermediate,1,Technical,0
+Cybersecurity Analyst,Git,3,Intermediate,1,Tool,0
+Cybersecurity Analyst,Communication,4,Intermediate,1,Soft Skill,0
+Database Administrator,SQL,5,Expert,3,Technical,1
+Database Administrator,MySQL,4,Advanced,2,Technical,1
+Database Administrator,PostgreSQL,4,Advanced,2,Technical,1
+Database Administrator,Linux,3,Intermediate,1,Technical,1
+Database Administrator,MongoDB,3,Intermediate,1,Technical,0
+Database Administrator,Redis,3,Intermediate,1,Technical,0
+Database Administrator,Microsoft SQL Server,3,Intermediate,1,Technical,0
+Database Administrator,Problem Solving,4,Intermediate,1,Soft Skill,0
+QA Engineer,Software Testing,5,Advanced,2,Technical,1
+QA Engineer,Unit Testing,4,Intermediate,1,Technical,1
+QA Engineer,Python,4,Intermediate,1,Technical,1
+QA Engineer,Git,3,Intermediate,1,Tool,1
+QA Engineer,Selenium,4,Intermediate,1,Technical,0
+QA Engineer,PyTest,4,Intermediate,1,Framework,0
+QA Engineer,SQL,3,Intermediate,1,Technical,0
+QA Engineer,Problem Solving,4,Intermediate,1,Soft Skill,0
+QA Engineer,Communication,3,Intermediate,1,Soft Skill,0
+Mobile App Developer,React Native,5,Advanced,2,Framework,1
+Mobile App Developer,JavaScript,4,Intermediate,1,Technical,1
+Mobile App Developer,TypeScript,4,Intermediate,1,Technical,1
+Mobile App Developer,Git,3,Intermediate,1,Tool,1
+Mobile App Developer,React,4,Intermediate,1,Framework,0
+Mobile App Developer,REST API,4,Intermediate,1,Technical,0
+Mobile App Developer,Swift,3,Intermediate,1,Technical,0
+Mobile App Developer,Kotlin,3,Intermediate,1,Technical,0
+Mobile App Developer,Node.js,3,Intermediate,1,Framework,0
+UI/UX Designer,HTML5/CSS3,4,Intermediate,1,Technical,1
+UI/UX Designer,Communication,5,Advanced,2,Soft Skill,1
+UI/UX Designer,Problem Solving,4,Intermediate,1,Soft Skill,1
+UI/UX Designer,JavaScript,3,Intermediate,1,Technical,0
+UI/UX Designer,Bootstrap,3,Intermediate,1,Framework,0
+UI/UX Designer,Tailwind CSS,3,Intermediate,1,Framework,0
+UI/UX Designer,Creativity,4,Advanced,2,Soft Skill,0

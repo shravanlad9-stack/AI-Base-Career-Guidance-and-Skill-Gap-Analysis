@@ -1,0 +1,11 @@
+id,name,category,description
+1,Python,Programming,High-level general purpose programming language for software development and AI.
+2,Machine Learning,AI/Data Science,Statistical algorithms enabling software to improve automatically through data experience.
+3,SQL,Database,Structured Query Language for querying and managing relational databases.
+4,Flask,Web Development,Micro web framework written in Python for building web applications and REST APIs.
+5,HTML5/CSS3,Web Development,Core markup and design standard for structuring and rendering web frontends.
+6,JavaScript,Web Development,Dynamic object-oriented web client programming language.
+7,Natural Language Processing,AI/Data Science,Field of AI focused on analyzing and processing natural human textual data.
+8,Data Analysis,Data Science,Inspecting and transforming data to discover useful trends and information.
+9,Docker,DevOps,Containerization framework for building and running application services.
+10,Git,Tools,Distributed version control system for tracking software codebase modifications.

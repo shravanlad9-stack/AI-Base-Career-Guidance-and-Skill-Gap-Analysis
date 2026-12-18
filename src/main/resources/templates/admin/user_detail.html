@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+
+{% block title %}User Detail: {{ data.user.username }} — Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Back to Users Bar & Action Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <a href="{{ url_for('admin.users') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 0.5rem;">
+        &larr; Back to Users List
+      </a>
+      <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin: 0;">
+        Candidate Profile: {{ data.profile.full_name or data.user.username }}
+      </h1>
+      <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;">
+        User ID: <strong>#{{ data.user.id }}</strong> | Account Role: <span class="badge {% if data.user.role == 'admin' %}badge-danger{% else %}badge-info{% endif %}">{{ data.user.role|upper }}</span> | Status: <span class="badge {% if data.user.is_active %}badge-success{% else %}badge-danger{% endif %}">{{ 'ACTIVE' if data.user.is_active else 'INACTIVE' }}</span>
+      </div>
+    </div>
+
+    <!-- Quick User Actions -->
+    <div style="display: flex; gap: 0.5rem; align-items: center;">
+      {% if data.user.id != session.user_id %}
+      <form method="POST" action="{{ url_for('admin.toggle_user_status', user_id=data.user.id) }}"
+            onsubmit="return confirm('Are you sure you want to {{ 'deactivate' if data.user.is_active else 'activate' }} this user account?');">
+        <button type="submit" class="btn btn-sm {% if data.user.is_active %}btn-secondary{% else %}btn-primary{% endif %}">
+          {{ 'Deactivate Account' if data.user.is_active else 'Activate Account' }}
+        </button>
+      </form>
+
+      <form method="POST" action="{{ url_for('admin.delete_user', user_id=data.user.id) }}"
+            onsubmit="return confirm('⚠️ DANGER: Permanently delete user #{{ data.user.id }}? All resumes, skills, and progress will be deleted.');">
+        <button type="submit" class="btn btn-sm btn-danger" style="background: #ef4444; color: white;">
+          🗑️ Delete User
+        </button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- SECTION 1: BASIC INFORMATION & PROFILE SUMMARY -->
+  <div class="grid grid-3" style="margin-bottom: 2rem;">
+    <!-- Basic Info Card -->
+    <div class="card">
+      <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;">
+        Account Credentials
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;">
+        <div><span style="color: var(--text-muted);">Username:</span> <strong>{{ data.user.username }}</strong></div>
+        <div><span style="color: var(--text-muted);">Email:</span> <strong>{{ data.user.email }}</strong></div>
+        <div><span style="color: var(--text-muted);">Joined:</span> {{ data.user.created_at.strftime('%d %b %Y, %H:%M') if data.user.created_at else '—' }}</div>
+        <div><span style="color: var(--text-muted);">Security Check:</span> <span class="badge badge-success">Password Encrypted</span></div>
+      </div>
+    </div>
+
+    <!-- Profile Details Card -->
+    <div class="card">
+      <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;">
+        Profile Demographics
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;">
+        <div><span style="color: var(--text-muted);">Full Name:</span> <strong>{{ data.profile.full_name or 'Not specified' }}</strong></div>
+        <div><span style="color: var(--text-muted);">Phone:</span> {{ data.profile.phone or 'N/A' }}</div>
+        <div><span style="color: var(--text-muted);">Location:</span> {{ data.profile.location or 'N/A' }}</div>
+        <div><span style="color: var(--text-muted);">Target Career Goal:</span> {{ data.profile.career_goal or 'Undecided' }}</div>
+      </div>
+    </div>
+
+    <!-- Education & Experience Card -->
+    <div class="card">
+      <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;">
+        Qualifications
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem;">
+        <div><span style="color: var(--text-muted);">Degree / Qualification:</span> <strong>{{ data.profile.degree or 'N/A' }}</strong></div>
+        <div><span style="color: var(--text-muted);">Years of Experience:</span> {{ data.profile.experience_years or 0 }} yrs</div>
+        <div><span style="color: var(--text-muted);">Total Education Records:</span> {{ data.education|length }}</div>
+        <div><span style="color: var(--text-muted);">Total Work Experience:</span> {{ data.experience|length }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: RESUMES & PARSING STATUS -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin: 0;">
+        Uploaded Candidate Resumes ({{ data.resumes|length }})
+      </h2>
+    </div>
+
+    {% if data.resumes %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+          <thead>
+            <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+              <th style="padding: 0.5rem;">ID</th>
+              <th style="padding: 0.5rem;">Original Filename</th>
+              <th style="padding: 0.5rem;">File Format</th>
+              <th style="padding: 0.5rem;">Size</th>
+              <th style="padding: 0.5rem;">Processing Status</th>
+              <th style="padding: 0.5rem;">Uploaded Timestamp</th>
+              <th style="padding: 0.5rem;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in data.resumes %}
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.5rem;">#{{ r.id }}</td>
+              <td style="padding: 0.5rem; font-weight: 600;">{{ r.original_filename }}</td>
+              <td style="padding: 0.5rem;"><span class="badge badge-info">{{ r.file_type|upper }}</span></td>
+              <td style="padding: 0.5rem; color: var(--text-muted);">{{ (r.file_size / 1024)|round(1) }} KB</td>
+              <td style="padding: 0.5rem;">
+                <span class="badge {% if r.processing_status == 'completed' %}badge-success{% elif r.processing_status == 'processing' %}badge-warning{% else %}badge-info{% endif %}">
+                  {{ r.processing_status|upper }}
+                </span>
+              </td>
+              <td style="padding: 0.5rem; color: var(--text-muted); font-size: 0.82rem;">
+                {{ r.uploaded_at.strftime('%d %b %Y, %H:%M') if r.uploaded_at else '—' }}
+              </td>
+              <td style="padding: 0.5rem;">
+                <a href="{{ url_for('admin.view_resume', resume_id=r.id) }}" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">
+                  Inspect Text
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No resume uploaded yet for this user.</p>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 3: EXTRACTED & REGISTERED SKILLS -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Candidate Skills Portfolio ({{ data.skills|length }})
+    </h2>
+
+    {% if data.skills %}
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        {% for s in data.skills %}
+          <div style="display: flex; align-items: center; gap: 0.35rem; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.35rem 0.65rem; font-size: 0.85rem;">
+            <strong>{{ s.skill_name }}</strong>
+            <span class="badge badge-info" style="font-size: 0.7rem;">{{ s.skill_level }}</span>
+            <span class="badge" style="background: rgba(0,0,0,0.05); font-size: 0.68rem; color: var(--text-muted);">{{ s.source }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No skills assigned or extracted yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 4: CAREER RECOMMENDATIONS / ML MATCHES -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Machine Learning Career Recommendations ({{ data.recommendations|length }})
+    </h2>
+
+    {% if data.recommendations %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+          <thead>
+            <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+              <th style="padding: 0.5rem;">Rank</th>
+              <th style="padding: 0.5rem;">Career Role</th>
+              <th style="padding: 0.5rem;">Category</th>
+              <th style="padding: 0.5rem; text-align: right;">Hybrid Score</th>
+              <th style="padding: 0.5rem; text-align: right;">SBERT Similarity</th>
+              <th style="padding: 0.5rem; text-align: right;">TF-IDF Similarity</th>
+              <th style="padding: 0.5rem; text-align: center;">Matched / Missing</th>
+              <th style="padding: 0.5rem;">Evaluated At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rec in data.recommendations %}
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.5rem; font-weight: 700; color: var(--primary);">#{{ rec.recommendation_rank }}</td>
+              <td style="padding: 0.5rem; font-weight: 600;">{{ rec.career_name }}</td>
+              <td style="padding: 0.5rem;"><span class="badge badge-info">{{ rec.career_category }}</span></td>
+              <td style="padding: 0.5rem; text-align: right; font-weight: 800; color: var(--primary);">
+                {{ rec.match_score }}%
+              </td>
+              <td style="padding: 0.5rem; text-align: right; color: var(--text-muted);">
+                {{ rec.sbert_similarity }}%
+              </td>
+              <td style="padding: 0.5rem; text-align: right; color: var(--text-muted);">
+                {{ rec.tfidf_similarity }}%
+              </td>
+              <td style="padding: 0.5rem; text-align: center;">
+                <span class="badge badge-success">{{ rec.matched_skills_count }} matched</span>
+                <span class="badge badge-warning">{{ rec.missing_skills_count }} missing</span>
+              </td>
+              <td style="padding: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">
+                {{ rec.created_at.strftime('%d %b %Y') if rec.created_at else '—' }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No career recommendation evaluations generated yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 5: ROADMAPS & LEARNING PROGRESS -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Personalized Learning Roadmaps ({{ data.roadmaps|length }})
+    </h2>
+
+    {% if data.roadmaps %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+          <thead>
+            <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+              <th style="padding: 0.5rem;">Roadmap Title</th>
+              <th style="padding: 0.5rem;">Target Career</th>
+              <th style="padding: 0.5rem;">Progress</th>
+              <th style="padding: 0.5rem;">Skills Completed</th>
+              <th style="padding: 0.5rem;">Estimated Duration</th>
+              <th style="padding: 0.5rem;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rm in data.roadmaps %}
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.5rem; font-weight: 600;">{{ rm.title }}</td>
+              <td style="padding: 0.5rem;">{{ rm.career_name }}</td>
+              <td style="padding: 0.5rem;">
+                <span class="badge {% if rm.completion_percentage == 100 %}badge-success{% else %}badge-info{% endif %}">
+                  {{ rm.completion_percentage }}%
+                </span>
+              </td>
+              <td style="padding: 0.5rem; color: var(--text-muted);">{{ rm.completed_skills }} / {{ rm.total_skills }}</td>
+              <td style="padding: 0.5rem; color: var(--text-muted);">{{ rm.estimated_duration_weeks }} weeks</td>
+              <td style="padding: 0.5rem;">
+                <a href="{{ url_for('admin.roadmap_detail', roadmap_id=rm.id) }}" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">
+                  Milestones
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No roadmaps generated yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- SECTION 6: USER AUDIT & ACTIVITY HISTORY -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Audit Trail & Activity History
+    </h2>
+
+    {% if data.activities %}
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        {% for a in data.activities %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.75rem; background: var(--surface-alt); border-radius: var(--radius-sm); border-left: 3px solid var(--primary); font-size: 0.88rem;">
+          <div>
+            <strong>{{ a.title }}</strong>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">{{ a.description }}</div>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); white-space: nowrap;">
+            {{ a.created_at.strftime('%d %b %Y, %H:%M') if a.created_at else '—' }}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No activities recorded for this candidate.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

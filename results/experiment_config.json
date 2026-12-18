@@ -1,0 +1,17 @@
+{
+    "dataset_version": "1.0",
+    "random_seed": 42,
+    "top_k": 5,
+    "sbert_model_name": "all-MiniLM-L6-v2",
+    "tfidf_ngram_range": [
+        1,
+        2
+    ],
+    "tfidf_min_df": 1,
+    "hybrid_weights": {
+        "tfidf": 0.2,
+        "sbert": 0.45,
+        "skill_match": 0.35
+    },
+    "timestamp": "2026-08-14 23:05:03"
+}

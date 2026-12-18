@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ career.title }} — Match Details{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="badge badge-info" style="margin-bottom: 0.5rem;">{{ career.category }}</span>
+        <h1 class="card-title" style="font-size: 2rem;">{{ career.title }}</h1>
+        <p class="card-subtitle" style="font-size: 1rem; margin-top: 0.25rem;">
+          Estimated Salary Range: <strong>${{ career.min_salary|round(0) }} - ${{ career.max_salary|round(0) }}</strong>
+        </p>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 2.2rem; font-weight: 800; color: var(--success);">{{ career.match_score }}%</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">CAREER FIT SCORE</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.5rem; color: var(--text-main); font-size: 1.05rem; line-height: 1.6;">
+      {{ career.description }}
+    </p>
+  </div>
+
+  <div class="grid grid-2">
+    <!-- Matching Skills -->
+    <div class="card">
+      <h2 class="card-title" style="font-size: 1.2rem; color: var(--success); margin-bottom: 1rem;">
+        Acquired & Matching Skills ({{ career.matching_skills|length }})
+      </h2>
+      <div>
+        {% for skill in career.matching_skills %}
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border);">
+            <span style="font-weight: 600;">{{ skill }}</span>
+            <span class="badge badge-success">Acquired</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Missing Skills & Gaps -->
+    <div class="card">
+      <h2 class="card-title" style="font-size: 1.2rem; color: var(--warning); margin-bottom: 1rem;">
+        Missing Skills & Gaps ({{ career.missing_skills|length }})
+      </h2>
+      <div>
+        {% for skill in career.missing_skills %}
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border);">
+            <span style="font-weight: 600;">{{ skill }}</span>
+            <span class="badge badge-warning">Gap Identified</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem; text-align: center;">
+    <a href="{{ url_for('career.roadmap') }}" class="btn btn-primary" style="padding: 0.85rem 2rem;">
+      Generate Learning Roadmap for {{ career.title }}
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}CareerAI — AI-Based Career Guidance & Skill Gap Analysis{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-badge">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    Powered by NLP Taxonomy, SBERT & Machine Learning
+  </div>
+  <h1 class="hero-title">Discover the Career That Fits Your Skills</h1>
+  <p class="hero-subtitle">
+    Our intelligent platform analyzes your resume text, extracts normalized skills, compares your profile against industry standards, quantifies skill gaps, and generates a personalized learning roadmap.
+  </p>
+  <div class="hero-cta">
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary" style="padding: 0.85rem 1.8rem; font-size: 1.05rem;">
+      Get Started
+    </a>
+    <a href="#how-it-works" class="btn btn-secondary" style="padding: 0.85rem 1.8rem; font-size: 1.05rem;">
+      Explore How It Works
+    </a>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="container">
+  <div style="text-align: center; margin-bottom: 3rem;">
+    <h2 style="font-size: 2.2rem; color: var(--secondary); margin-bottom: 0.5rem;">System Features</h2>
+    <p style="color: var(--text-muted); font-size: 1.05rem;">Integrated AI & Machine Learning Pipeline for Career Acceleration</p>
+  </div>
+
+  <div class="grid grid-4">
+    <!-- Feature 1 -->
+    <div class="card">
+      <div style="width: 48px; height: 48px; background: var(--primary-light); color: var(--primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <h3 class="card-title" style="margin-bottom: 0.5rem;">Resume Analysis</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        Automated text extraction from PDF and DOCX documents with boundary-aware NLP skill extraction and taxonomy normalization.
+      </p>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="card">
+      <div style="width: 48px; height: 48px; background: var(--primary-light); color: var(--primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      </div>
+      <h3 class="card-title" style="margin-bottom: 0.5rem;">AI Career Matching</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        Sentence-Transformers (SBERT) semantic similarity algorithms that match candidate capabilities with modern industry roles.
+      </p>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="card">
+      <div style="width: 48px; height: 48px; background: var(--primary-light); color: var(--primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      </div>
+      <h3 class="card-title" style="margin-bottom: 0.5rem;">Skill Gap Analysis</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        Quantitative evaluation comparing user skills to target career profiles, pinpointing acquired vs missing competency coverage.
+      </p>
+    </div>
+
+    <!-- Feature 4 -->
+    <div class="card">
+      <div style="width: 48px; height: 48px; background: var(--primary-light); color: var(--primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <h3 class="card-title" style="margin-bottom: 0.5rem;">Personalized Roadmap</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">
+        Actionable step-by-step learning pathways with curated documentation and course recommendations to close skill gaps.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" style="background-color: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4rem 1.5rem;">
+  <div class="container" style="padding-top: 0; padding-bottom: 0;">
+    <div style="text-align: center; margin-bottom: 3.5rem;">
+      <h2 style="font-size: 2.2rem; color: var(--secondary); margin-bottom: 0.5rem;">How It Works</h2>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">A simple 5-step intelligent guidance pipeline</p>
+    </div>
+
+    <div class="grid grid-3" style="row-gap: 2.5rem;">
+      <!-- Step 1 -->
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <div class="step-number">1</div>
+        <h3 class="card-title" style="margin-bottom: 0.5rem;">Create Profile</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Register your candidate account, enter academic background, experience, and career aspirations.
+        </p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <div class="step-number">2</div>
+        <h3 class="card-title" style="margin-bottom: 0.5rem;">Upload Resume</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Upload your existing resume in PDF or DOCX format for automated NLP text extraction.
+        </p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <div class="step-number">3</div>
+        <h3 class="card-title" style="margin-bottom: 0.5rem;">Analyze Skills</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          The system extracts raw skills, normalizes technical terminology, and maps competencies to standard taxonomies.
+        </p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <div class="step-number">4</div>
+        <h3 class="card-title" style="margin-bottom: 0.5rem;">Get Career Recommendations</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          View ranked career role matches computed with machine learning similarity scoring.
+        </p>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <div class="step-number">5</div>
+        <h3 class="card-title" style="margin-bottom: 0.5rem;">Build Your Learning Roadmap</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Follow your tailored milestone roadmap with curated learning resources to achieve your dream career goal.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call To Action -->
+<section class="container" style="text-align: center; padding: 4rem 1.5rem;">
+  <div class="card" style="background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); color: white; padding: 3.5rem 2rem;">
+    <h2 style="font-size: 2.2rem; margin-bottom: 1rem; color: white;">Ready to Accelerate Your Career?</h2>
+    <p style="max-width: 600px; margin: 0 auto 2rem auto; color: #cbd5e1; font-size: 1.1rem;">
+      Create your profile today and experience AI-driven career matching and skill gap evaluation.
+    </p>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary" style="padding: 0.85rem 2rem; font-size: 1.05rem;">
+      Get Started Now
+    </a>
+  </div>
+</section>
+{% endblock %}

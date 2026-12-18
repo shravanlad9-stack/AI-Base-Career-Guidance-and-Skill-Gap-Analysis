@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Aliases: {{ skill.name }} — Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <a href="{{ url_for('admin.skills') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 0.5rem;">
+        &larr; Back to Skills Taxonomy
+      </a>
+      <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin: 0;">
+        Skill Aliases & Normalization: {{ skill.name }}
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.2rem;">
+        Register variations, abbreviations, and spelling differences that map automatically to the canonical <strong>{{ skill.name }}</strong> skill during resume extraction.
+      </p>
+    </div>
+    <span class="badge badge-info" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+      Category: {{ skill.category }}
+    </span>
+  </div>
+
+  <!-- Add Alias Card -->
+  <div class="card" style="padding: 1.25rem; margin-bottom: 1.5rem;">
+    <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem;">
+      Register New Alias / Synonym
+    </h2>
+    <form method="POST" action="{{ url_for('admin.manage_skill_aliases', skill_id=skill.id) }}" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <input
+        type="text"
+        name="alias_name"
+        required
+        placeholder="e.g. JS, Java Script, ECMA..."
+        class="form-control"
+        style="flex: 1; min-width: 250px;"
+      />
+      <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">
+        ➕ Add Alias
+      </button>
+    </form>
+  </div>
+
+  <!-- Existing Aliases List -->
+  <div class="card">
+    <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Registered Aliases ({{ aliases|length }})
+    </h2>
+
+    {% if aliases %}
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        {% for a in aliases %}
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.85rem; background: var(--surface-alt); border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--primary); font-size: 0.9rem;">🏷️</span>
+            <strong style="color: var(--secondary); font-size: 0.92rem;">{{ a.alias_name }}</strong>
+            <span style="color: var(--text-muted); font-size: 0.78rem;">maps to canonical <strong>{{ skill.name }}</strong></span>
+          </div>
+
+          <form method="POST" action="{{ url_for('admin.delete_skill_alias', alias_id=a.id) }}" onsubmit="return confirm('Remove alias \'{{ a.alias_name }}\'?');">
+            <input type="hidden" name="skill_id" value="{{ skill.id }}" />
+            <button type="submit" class="btn btn-sm btn-danger" style="background: #ef4444; color: white; padding: 0.2rem 0.5rem; font-size: 0.75rem;">
+              Remove
+            </button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted);">
+        <p>No synonyms or aliases registered for this skill yet.</p>
+        <p style="font-size: 0.85rem;">Add common acronyms or alternative names above to enhance NLP normalization.</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

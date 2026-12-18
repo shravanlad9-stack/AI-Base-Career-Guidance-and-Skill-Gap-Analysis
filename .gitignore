@@ -1,0 +1,47 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+ENV/
+
+# Environment Variables & Secrets
+.env
+.env.local
+
+# Database & Local Storage
+*.sqlite3
+*.db
+local_db/
+
+# Logs & Temporary Files
+logs/*.log
+*.log
+scratch/
+tmp/
+temp/
+
+# File Uploads
+uploads/resumes/*
+!uploads/resumes/.gitkeep
+
+# IDEs & OS Specific
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ML Model Cache Checkpoints
+ml/cache/*
+!ml/cache/.gitkeep
+
+# Build Output & Backups
+target/
+backups/
+
+# Downloaded ONNX weights are large and fetched by the pinned model script.
+models/all-MiniLM-L6-v2/model.onnx

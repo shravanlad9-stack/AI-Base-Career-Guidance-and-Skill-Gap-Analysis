@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+
+{% block title %}Research Experimental Results — Administrator Portal{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- HEADER BANNER -->
+  <div class="card" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: white; margin-bottom: 2rem; padding: 2.25rem; border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(49, 46, 129, 0.3);">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="badge" style="margin-bottom: 0.5rem; background: rgba(165, 180, 252, 0.2); color: #c7d2fe; border: 1px solid rgba(165, 180, 252, 0.3); font-size: 0.8rem; padding: 0.3rem 0.6rem;">
+          Research Framework & Experimental Benchmarks
+        </span>
+        <h1 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.4rem; color: white;">
+          Machine Learning Model Evaluation Results
+        </h1>
+        <p style="color: #e0e7ff; font-size: 0.95rem; max-width: 700px; margin: 0;">
+          Quantitative performance evaluation comparing TF-IDF Baseline, Word2Vec Baseline, SBERT Transformers, and the Proposed Hybrid Model on research candidate datasets.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem;">
+        <a href="{{ url_for('admin.models') }}" class="btn btn-primary" style="background: #6366f1; border: none;">Model Management Registry →</a>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary" style="background: rgba(255,255,255,0.15); color: white; border: none;">← Admin Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+
+  {% if has_results %}
+
+  <!-- RESEARCH SUMMARY CARD (SECTION 18 REQUIREMENT) -->
+  <div class="card" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 2rem; margin-bottom: 2.5rem; border-left: 6px solid #10b981; border-radius: 12px;">
+    <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #34d399; margin-bottom: 0.5rem;">
+      RESEARCH EVALUATION HIGHLIGHT — BEST PERFORMING MODEL
+    </div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <h2 style="font-size: 2.2rem; font-weight: 900; color: white; margin: 0 0 0.3rem 0;">
+          {{ log_data.best_model if log_data else best_row.model }}
+        </h2>
+        <p style="color: #94a3b8; font-size: 0.92rem; margin: 0;">
+          Achieved top performance across 1,200 candidate-career ground-truth evaluation pairs.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 2rem;">
+        <div style="text-align: center; background: rgba(255,255,255,0.05); padding: 0.8rem 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">F1-Score</div>
+          <div style="font-size: 1.8rem; font-weight: 800; color: #f59e0b;">
+            {% if best_row %}{{ "%.2f"|format(best_row.f1 * 100) }}%{% else %}N/A{% endif %}
+          </div>
+        </div>
+
+        <div style="text-align: center; background: rgba(255,255,255,0.05); padding: 0.8rem 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">NDCG@5 Score</div>
+          <div style="font-size: 1.8rem; font-weight: 800; color: #ec4899;">
+            {% if best_row %}{{ "%.2f"|format(best_row.ndcg_at_5 * 100) }}%{% else %}N/A{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIMENT HIGHLIGHT METRICS GRID -->
+  <div class="grid grid-4" style="margin-bottom: 2.5rem; gap: 1.25rem;">
+    <div class="card" style="text-align: center; padding: 1.5rem; border-top: 4px solid #6366f1;">
+      <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Dataset Version</div>
+      <div style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin: 0.4rem 0;">v{{ log_data.dataset_version }}</div>
+      <span class="badge badge-info">{{ log_data.candidates_count }} Candidates</span>
+    </div>
+
+    <div class="card" style="text-align: center; padding: 1.5rem; border-top: 4px solid #10b981;">
+      <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Careers Evaluated</div>
+      <div style="font-size: 1.8rem; font-weight: 800; color: #10b981; margin: 0.4rem 0;">{{ log_data.careers_count }} Roles</div>
+      <span class="badge badge-success">Benchmark Taxonomy</span>
+    </div>
+
+    <div class="card" style="text-align: center; padding: 1.5rem; border-top: 4px solid #f59e0b;">
+      <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Evaluation Pairs</div>
+      <div style="font-size: 1.8rem; font-weight: 800; color: #f59e0b; margin: 0.4rem 0;">{{ log_data.ground_truth_records }}</div>
+      <span class="badge badge-warning">Ground Truth</span>
+    </div>
+
+    <div class="card" style="text-align: center; padding: 1.5rem; border-top: 4px solid #ec4899;">
+      <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Last Experiment</div>
+      <div style="font-size: 1.05rem; font-weight: 800; color: #ec4899; margin: 0.6rem 0;">{{ log_data.timestamp }}</div>
+      <span class="badge badge-danger">Reproducible Seed 42</span>
+    </div>
+  </div>
+
+  <!-- DETAILED MODEL METRICS COMPARISON TABLE -->
+  <div class="card" style="margin-bottom: 2.5rem; padding: 1.75rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+      <div>
+        <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 0.2rem;">
+          Empirical Model Performance Benchmark Table
+        </h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">
+          Quantitative evaluation across classification and ranking metrics (Top-5 Cutoff).
+        </p>
+      </div>
+      <span class="badge badge-info">Evaluation Metrics</span>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+        <thead>
+          <tr style="background: var(--surface-alt); border-bottom: 2px solid var(--border);">
+            <th style="padding: 0.75rem; font-weight: 700;">Matching Model</th>
+            <th style="padding: 0.75rem; font-weight: 700; text-align: center;">Precision</th>
+            <th style="padding: 0.75rem; font-weight: 700; text-align: center;">Recall</th>
+            <th style="padding: 0.75rem; font-weight: 700; text-align: center;">F1-Score</th>
+            <th style="padding: 0.75rem; font-weight: 700; text-align: center;">Precision@5</th>
+            <th style="padding: 0.75rem; font-weight: 700; text-align: center;">Recall@5</th>
+            <th style="padding: 0.75rem; font-weight: 700; text-align: center;">NDCG@5</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in comparison_rows %}
+            <tr style="border-bottom: 1px solid var(--border); {% if row.model == log_data.best_model %}background: rgba(16, 185, 129, 0.06);{% endif %}">
+              <td style="padding: 0.75rem; font-weight: 700; color: var(--secondary);">
+                {{ row.model }}
+                {% if row.model == log_data.best_model %}
+                  <span class="badge badge-success" style="margin-left: 0.4rem; font-size: 0.75rem;">Best</span>
+                {% endif %}
+              </td>
+              <td style="padding: 0.75rem; text-align: center; font-family: monospace;">{{ "%.4f"|format(row.precision) }}</td>
+              <td style="padding: 0.75rem; text-align: center; font-family: monospace;">{{ "%.4f"|format(row.recall) }}</td>
+              <td style="padding: 0.75rem; text-align: center; font-weight: 700; color: var(--primary); font-family: monospace;">{{ "%.4f"|format(row.f1) }}</td>
+              <td style="padding: 0.75rem; text-align: center; font-family: monospace;">{{ "%.4f"|format(row.precision_at_5) }}</td>
+              <td style="padding: 0.75rem; text-align: center; font-family: monospace;">{{ "%.4f"|format(row.recall_at_5) }}</td>
+              <td style="padding: 0.75rem; text-align: center; font-weight: 700; color: #ec4899; font-family: monospace;">{{ "%.4f"|format(row.ndcg_at_5) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RELATIVE MODEL IMPROVEMENTS -->
+  {% if improvements %}
+  <div class="card" style="padding: 1.75rem; margin-bottom: 2.5rem;">
+    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.8rem;">
+      Relative Model Performance Improvement (%)
+    </h3>
+    <div class="grid grid-2" style="gap: 1.25rem;">
+      <div style="background: rgba(99, 102, 241, 0.06); padding: 1.25rem; border-radius: 8px; border-left: 4px solid #6366f1;">
+        <strong style="font-size: 1rem; color: var(--secondary);">Proposed Hybrid vs. TF-IDF Baseline</strong>
+        <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+          <div>• F1-Score Improvement: <span style="font-weight: 700; color: #10b981;">+{{ improvements.vs_tfidf_f1 }}%</span></div>
+          <div>• NDCG@5 Ranking Improvement: <span style="font-weight: 700; color: #10b981;">+{{ improvements.vs_tfidf_ndcg }}%</span></div>
+        </div>
+      </div>
+
+      <div style="background: rgba(16, 185, 129, 0.06); padding: 1.25rem; border-radius: 8px; border-left: 4px solid #10b981;">
+        <strong style="font-size: 1rem; color: var(--secondary);">Proposed Hybrid vs. SBERT Baseline</strong>
+        <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+          <div>• F1-Score Improvement: <span style="font-weight: 700; color: #10b981;">+{{ improvements.vs_sbert_f1 }}%</span></div>
+          <div>• NDCG@5 Ranking Improvement: <span style="font-weight: 700; color: #10b981;">+{{ improvements.vs_sbert_ndcg }}%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- EXPERIMENT HISTORY TABLE -->
+  {% if history_records %}
+  <div class="card" style="padding: 1.75rem; margin-bottom: 2.5rem;">
+    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.8rem;">
+      Experiment Execution History
+    </h3>
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+        <thead>
+          <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+            <th style="padding: 0.5rem;">Experiment ID</th>
+            <th style="padding: 0.5rem;">Timestamp</th>
+            <th style="padding: 0.5rem;">Dataset Version</th>
+            <th style="padding: 0.5rem;">Best Model</th>
+            <th style="padding: 0.5rem;">Best F1</th>
+            <th style="padding: 0.5rem;">Best NDCG@5</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in history_records %}
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.55rem; font-weight: 700; color: var(--primary);"><code>{{ h.experiment_id }}</code></td>
+              <td style="padding: 0.55rem;">{{ h.timestamp }}</td>
+              <td style="padding: 0.55rem;"><span class="badge badge-info">v{{ h.dataset_version }}</span></td>
+              <td style="padding: 0.55rem; font-weight: 700; color: #10b981;">{{ h.best_model }}</td>
+              <td style="padding: 0.55rem; font-family: monospace;">{{ "%.4f"|format(h.best_f1) }}</td>
+              <td style="padding: 0.55rem; font-family: monospace;">{{ "%.4f"|format(h.best_ndcg_at_5) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- EXPERIMENTAL CONFIGURATION SUMMARY -->
+  <div class="card" style="padding: 1.75rem; margin-bottom: 2rem;">
+    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.8rem;">
+      Reproducibility & Hyperparameter Configuration
+    </h3>
+    <div class="grid grid-3" style="font-size: 0.88rem; gap: 1rem; color: var(--text-main);">
+      <div style="background: var(--surface-alt); padding: 1rem; border-radius: 8px;">
+        <strong style="display: block; color: var(--secondary); margin-bottom: 0.3rem;">SBERT Transformer Model</strong>
+        <code>{{ config_data.sbert_model_name if config_data else 'all-MiniLM-L6-v2' }}</code>
+      </div>
+      <div style="background: var(--surface-alt); padding: 1rem; border-radius: 8px;">
+        <strong style="display: block; color: var(--secondary); margin-bottom: 0.3rem;">Hybrid Model Composition</strong>
+        20% TF-IDF + 45% SBERT + 35% Skill Match
+      </div>
+      <div style="background: var(--surface-alt); padding: 1rem; border-radius: 8px;">
+        <strong style="display: block; color: var(--secondary); margin-bottom: 0.3rem;">Random Seed & Top K</strong>
+        Random Seed: <code>42</code> | Top-K: <code>5</code>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+
+  <!-- NO EXPERIMENT RESULTS STATE -->
+  <div class="card" style="text-align: center; padding: 4rem 2rem; margin-bottom: 2rem;">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">🔬</div>
+    <h2 style="font-size: 1.5rem; color: var(--secondary); margin-bottom: 0.5rem;">No experiment results available.</h2>
+    <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 1.5rem auto;">
+      The machine learning experimental evaluation pipeline has not been executed yet. Run <code>python experiments/run_experiments.py</code> to benchmark models and generate performance metrics.
+    </p>
+  </div>
+
+  {% endif %}
+
+</div>
+{% endblock %}

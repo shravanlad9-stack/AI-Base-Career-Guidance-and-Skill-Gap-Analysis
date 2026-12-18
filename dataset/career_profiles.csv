@@ -1,0 +1,21 @@
+career_id,career_name,category,description,required_skills,education_requirement,experience_requirement
+1,Software Developer,Software Development,Designs and builds reliable software applications.,Python;Java;C++;SQL;Git;Problem Solving;Communication,Bachelor in Computer Science or MCA,0-2 Years
+2,Python Developer,Software Development,Specializes in building backend APIs and data pipelines.,Python;Flask;SQL;Git;REST API;Problem Solving,Bachelor in Computer Science / MCA,1-3 Years
+3,Java Developer,Software Development,Develops enterprise-grade Java applications.,Java;SQL;Git;REST API;Problem Solving,Bachelor in Computer Science / Information Technology,1-3 Years
+4,Full Stack Developer,Web Development,Builds end-to-end web applications combining frontend and backend.,HTML5/CSS3;JavaScript;React;Node.js;Flask;SQL;REST API;Git,Bachelor Degree in Computer Science or equivalent,1-3 Years
+5,Frontend Developer,Web Development,Creates interactive client-side user interfaces.,HTML5/CSS3;JavaScript;TypeScript;React;Git,Bachelor Degree or UI Bootcamp,0-2 Years
+6,Backend Developer,Web Development,Architects server-side logic and database APIs.,Python;Flask;SQL;PostgreSQL;REST API;Git,Bachelor in Computer Science / MCA,1-3 Years
+7,Web Developer,Web Development,Designs and constructs responsive websites.,HTML5/CSS3;JavaScript;Flask;SQL;Git,Bachelor in Computer Science or Information Technology,0-2 Years
+8,Data Analyst,Data Analytics,Transforms raw data into actionable visual dashboards.,Python;SQL;Data Analysis;Pandas;NumPy;Communication,Bachelor in Statistics,Mathematics
+9,Data Scientist,Data Science,Analyzes complex datasets using statistical models and machine learning.,Python;SQL;Data Analysis;Pandas;NumPy;Machine Learning;Scikit-learn;Problem Solving,Master or Bachelor in Data Science,Computer Science
+10,Machine Learning Engineer,Machine Learning,Designs and deploys predictive machine learning models.,Python;Machine Learning;Natural Language Processing;Scikit-learn;TensorFlow;PyTorch;Pandas;NumPy;SQL;Docker;Git,Master or Bachelor in Computer Science / AI / Data Science,2-4 Years
+11,AI Engineer,Artificial Intelligence,Architects AI components and NLP pipelines.,Python;Machine Learning;Natural Language Processing;PyTorch;TensorFlow;REST API;Docker,Master or Bachelor in Computer Science / Artificial Intelligence,2-4 Years
+12,Data Engineer,Data Science,Engineers large-scale data pipelines and warehouses.,Python;SQL;PostgreSQL;MongoDB;Docker,Bachelor in Computer Science or Software Engineering,2-4 Years
+13,Business Intelligence Analyst,Business Intelligence,Builds executive dashboards and data analytics.,SQL;Data Analysis;Python;Communication,Bachelor in Business Information Systems,Math
+14,Cloud Engineer,Cloud Computing,Architects and manages cloud infrastructure on AWS.,AWS;Linux;Docker;Python;Git,Bachelor in Computer Science / IT or AWS Certification,1-3 Years
+15,DevOps Engineer,DevOps,Automates software deployment and CI/CD containerization.,Linux;Docker;Git;Python;AWS,Bachelor in Computer Science or Information Technology,2-4 Years
+16,Cybersecurity Analyst,Cybersecurity,Monitors networks and responds to cybersecurity threats.,Cybersecurity;Linux;Python;Communication,Bachelor in Cybersecurity,IT
+17,Database Administrator,Database,Manages relational database engines and performance.,SQL;PostgreSQL;MongoDB;Linux,Bachelor in Computer Science or IT,2-4 Years
+18,QA Engineer,Testing and QA,Ensures software quality through automated test scripts.,Python;SQL;Git;Problem Solving,Bachelor in Computer Science or Information Technology,0-2 Years
+19,Mobile App Developer,Mobile Development,Develops mobile applications for Android and iOS.,JavaScript;TypeScript;React;REST API;Git,Bachelor in Computer Science or Software Engineering,1-3 Years
+20,UI/UX Designer,UI/UX,Designs intuitive user experiences and interaction flows.,HTML5/CSS3;Communication;Problem Solving,Bachelor in Design,Computer Science

@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Management — Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.25rem;">Resume Pipeline & File Oversight</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">
+        Monitor candidate uploads, verify OCR/PDF text extraction status, and inspect NLP skill extraction yields.
+      </p>
+    </div>
+    <div style="font-size: 0.88rem; color: var(--text-muted); background: var(--surface-alt); padding: 0.4rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+      Total Processed Resumes: <strong>{{ total_items }}</strong>
+    </div>
+  </div>
+
+  <!-- Search & Filter Form -->
+  <div class="card" style="padding: 1.25rem; margin-bottom: 1.5rem;">
+    <form method="GET" action="{{ url_for('admin.resumes') }}" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <input
+        type="text"
+        name="search"
+        value="{{ search }}"
+        placeholder="Search by filename, candidate name, or email..."
+        class="form-control"
+        style="flex: 2; min-width: 250px;"
+      />
+
+      <select name="status" class="form-control" style="flex: 1; min-width: 140px;">
+        <option value="" {% if not status_filter %}selected{% endif %}>All Statuses</option>
+        <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+        <option value="processing" {% if status_filter == 'processing' %}selected{% endif %}>Processing</option>
+        <option value="uploaded" {% if status_filter == 'uploaded' %}selected{% endif %}>Uploaded</option>
+        <option value="failed" {% if status_filter == 'failed' %}selected{% endif %}>Failed</option>
+      </select>
+
+      <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Search</button>
+      {% if search or status_filter %}
+        <a href="{{ url_for('admin.resumes') }}" class="btn btn-secondary">Reset</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Resumes Table -->
+  {% if resumes %}
+  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 1.5rem;">
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+        <thead>
+          <tr style="background-color: var(--surface-alt); border-bottom: 2px solid var(--border);">
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">ID</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Candidate</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Original Filename</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Format</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Size</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Processing Status</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Skills Extracted</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Uploaded Date</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; text-align: center;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in resumes %}
+          <tr style="border-bottom: 1px solid var(--border); transition: background 0.15s ease;"
+              onmouseover="this.style.backgroundColor='var(--surface-alt)'"
+              onmouseout="this.style.backgroundColor=''">
+            
+            <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--text-muted);">
+              #{{ r.id }}
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <a href="{{ url_for('admin.user_detail', user_id=r.user_id) }}" style="text-decoration: none; color: var(--secondary); font-weight: 600;">
+                {{ r.full_name or r.username }}
+              </a>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">{{ r.email }}</div>
+            </td>
+
+            <td style="padding: 0.75rem 1rem; font-family: monospace; font-size: 0.82rem; color: var(--secondary);">
+              {{ r.original_filename }}
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <span class="badge badge-info">{{ r.file_type|upper }}</span>
+            </td>
+
+            <td style="padding: 0.75rem 1rem; color: var(--text-muted);">
+              {{ (r.file_size / 1024)|round(1) }} KB
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <span class="badge {% if r.processing_status == 'completed' %}badge-success{% elif r.processing_status == 'processing' %}badge-warning{% else %}badge-info{% endif %}">
+                {{ r.processing_status|upper }}
+              </span>
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <span class="badge badge-primary">{{ r.skill_count }} skills</span>
+            </td>
+
+            <td style="padding: 0.75rem 1rem; color: var(--text-muted); font-size: 0.82rem;">
+              {{ r.uploaded_at.strftime('%d %b %Y, %H:%M') if r.uploaded_at else '—' }}
+            </td>
+
+            <td style="padding: 0.75rem 1rem; text-align: center;">
+              <a href="{{ url_for('admin.view_resume', resume_id=r.id) }}" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.55rem;">
+                👁️ Inspect
+              </a>
+            </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  {% if total_pages > 1 %}
+  <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+    {% if page > 1 %}
+      <a href="{{ url_for('admin.resumes', page=page-1, search=search, status=status_filter) }}" class="btn btn-secondary btn-sm">
+        &larr; Previous
+      </a>
+    {% endif %}
+
+    <span style="font-size: 0.88rem; color: var(--text-muted); padding: 0 0.5rem;">
+      Page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong>
+    </span>
+
+    {% if page < total_pages %}
+      <a href="{{ url_for('admin.resumes', page=page+1, search=search, status=status_filter) }}" class="btn btn-secondary btn-sm">
+        Next &rarr;
+      </a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <div class="card" style="text-align: center; padding: 4rem 2rem; margin-bottom: 2rem;">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">📄</div>
+    <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">No resumes found</h3>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">No resume records match the search or filter query.</p>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

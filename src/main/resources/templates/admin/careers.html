@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Careers — Administrator Portal{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- ADMIN TITLE BAR -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 class="card-title" style="font-size: 1.85rem;">Career Knowledge Management</h1>
+        <p class="card-subtitle">Manage benchmark career roles, categories, market demand, and skill requirements.</p>
+      </div>
+      <div>
+        <a href="{{ url_for('admin.add_career') }}" class="btn btn-primary">+ Add New Career</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH & FILTER -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <form action="{{ url_for('admin.careers') }}" method="GET" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
+      <div style="flex: 2; min-width: 250px;">
+        <label for="search" class="form-label">Search Career</label>
+        <input type="text" id="search" name="search" value="{{ search }}" class="form-control" placeholder="Search by name, category, description...">
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search %}
+          <a href="{{ url_for('admin.careers') }}" class="btn btn-secondary">Reset</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <!-- CAREERS TABLE CARD -->
+  <div class="card">
+    {% if careers %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="background-color: var(--surface-alt); border-bottom: 1px solid var(--border);">
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Career Name</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Category</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Demand</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Growth</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Req Skills</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Status</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in careers %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem; font-weight: 700; color: var(--secondary);">{{ c.career_name }}</td>
+                <td style="padding: 1rem;"><span class="badge badge-info">{{ c.category }}</span></td>
+                <td style="padding: 1rem;"><span class="badge badge-success">{{ c.demand_level }}</span></td>
+                <td style="padding: 1rem; font-size: 0.85rem; color: var(--text-muted);">{{ c.growth_level }}</td>
+                <td style="padding: 1rem; font-weight: 700; color: var(--primary);">{{ c.required_skill_count }}</td>
+                <td style="padding: 1rem;">
+                  {% if c.is_active %}
+                    <span class="badge badge-success">Active</span>
+                  {% else %}
+                    <span class="badge badge-danger">Inactive</span>
+                  {% endif %}
+                </td>
+                <td style="padding: 1rem; text-align: right;">
+                  <div style="display: flex; gap: 0.4rem; justify-content: flex-end; flex-wrap: wrap;">
+                    <a href="{{ url_for('career.career_detail', career_id=c.id) }}" class="btn btn-secondary btn-sm" target="_blank">View</a>
+                    <a href="{{ url_for('admin.edit_career', career_id=c.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+                    <a href="{{ url_for('admin.manage_career_skills', career_id=c.id) }}" class="btn btn-secondary btn-sm" style="color: var(--primary); border-color: var(--primary-light);">Skills</a>
+                    
+                    {% if c.is_active %}
+                      <form action="{{ url_for('admin.delete_career', career_id=c.id) }}" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--danger); border-color: #fecaca;" onclick="return confirm('Deactivate this career role?');">Deactivate</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+        <p>No careers matching criteria.</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

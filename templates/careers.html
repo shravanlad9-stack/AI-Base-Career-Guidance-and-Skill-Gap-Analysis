@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Career Knowledge Directory — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container">
+  
+  <!-- HERO DIRECTORY BANNER -->
+  <div class="card" style="background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); color: white; margin-bottom: 2rem; padding: 2.25rem;">
+    <h1 style="font-size: 1.85rem; font-weight: 700; margin-bottom: 0.5rem; color: white;">
+      Explore IT & Engineering Career Paths
+    </h1>
+    <p style="color: #cbd5e1; font-size: 1rem; max-width: 650px;">
+      Discover industry requirements, technical skill weights, education qualifications, and market growth indicators.
+    </p>
+  </div>
+
+  <!-- SEARCH & FILTER CONTROLS CARD -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <form action="{{ url_for('career.careers') }}" method="GET" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end;">
+      
+      <div style="flex: 2; min-width: 240px;">
+        <label for="q" class="form-label">Search Career Roles</label>
+        <input type="text" id="q" name="q" value="{{ search }}" class="form-control" placeholder="e.g. Data Scientist, Python, Cloud...">
+      </div>
+
+      <div style="flex: 1; min-width: 180px;">
+        <label for="category" class="form-label">Category</label>
+        <select id="category" name="category" class="form-control">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="flex: 1; min-width: 150px;">
+        <label for="demand" class="form-label">Market Demand</label>
+        <select id="demand" name="demand" class="form-control">
+          <option value="">All Demands</option>
+          <option value="Very High" {% if selected_demand == 'Very High' %}selected{% endif %}>Very High</option>
+          <option value="High" {% if selected_demand == 'High' %}selected{% endif %}>High</option>
+          <option value="Moderate" {% if selected_demand == 'Moderate' %}selected{% endif %}>Moderate</option>
+        </select>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="submit" class="btn btn-primary" style="padding: 0.7rem 1.5rem;">Filter</button>
+        {% if search or selected_category or selected_demand %}
+          <a href="{{ url_for('career.careers') }}" class="btn btn-secondary">Reset</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <!-- CAREER CARDS GRID -->
+  {% if careers %}
+    <div class="grid grid-3" style="margin-bottom: 2.5rem;">
+      {% for c in careers %}
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; transition: transform var(--transition-fast);">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <span class="badge badge-info" style="font-size: 0.75rem;">{{ c.category }}</span>
+              <span class="badge {% if c.demand_level == 'Very High' %}badge-success{% else %}badge-warning{% endif %}" style="font-size: 0.75rem;">
+                {{ c.demand_level }} Demand
+              </span>
+            </div>
+
+            <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 0.4rem;">
+              {{ c.career_name }}
+            </h2>
+
+            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.25rem;">
+              {{ c.short_description }}
+            </p>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 0.75rem; margin-bottom: 1rem;">
+              <span>Required: <strong style="color: var(--primary);">{{ c.required_skill_count }}</strong> | Preferred: <strong>{{ c.preferred_skill_count }}</strong></span>
+              <span>Growth: <strong style="color: var(--success);">{{ c.growth_level }}</strong></span>
+            </div>
+
+            <a href="{{ url_for('career.career_detail', career_id=c.id) }}" class="btn btn-secondary" style="width: 100%; text-align: center;">
+              View Career Profile &rarr;
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card" style="text-align: center; padding: 3rem 1.5rem;">
+      <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">No Career Roles Found</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Try adjusting your search keywords or category filters.</p>
+      <a href="{{ url_for('career.careers') }}" class="btn btn-primary">View All Careers</a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

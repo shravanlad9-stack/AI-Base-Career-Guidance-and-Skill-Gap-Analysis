@@ -1,0 +1,241 @@
+candidate_id,model,top_1,top_2,top_3,top_4,top_5,relevant_count
+1,Hybrid,Data Scientist,Data Analyst,Machine Learning Engineer,Business Intelligence Analyst,QA Engineer,6
+1,SBERT,Data Scientist,Machine Learning Engineer,Data Engineer,Software Developer,Data Analyst,6
+1,TF-IDF,Data Scientist,Machine Learning Engineer,Data Analyst,Data Engineer,Python Developer,6
+1,Word2Vec,Data Scientist,Data Engineer,Data Analyst,Python Developer,Machine Learning Engineer,6
+2,Hybrid,AI Engineer,Machine Learning Engineer,DevOps Engineer,Cloud Engineer,Data Engineer,5
+2,SBERT,Machine Learning Engineer,AI Engineer,Data Scientist,Software Developer,Data Engineer,5
+2,TF-IDF,Machine Learning Engineer,AI Engineer,Data Scientist,Data Engineer,DevOps Engineer,5
+2,Word2Vec,Machine Learning Engineer,AI Engineer,Data Scientist,Python Developer,QA Engineer,5
+3,Hybrid,AI Engineer,Machine Learning Engineer,Data Engineer,Python Developer,Backend Developer,7
+3,SBERT,AI Engineer,Machine Learning Engineer,Software Developer,Data Scientist,Data Engineer,7
+3,TF-IDF,AI Engineer,Machine Learning Engineer,Data Scientist,Python Developer,Backend Developer,7
+3,Word2Vec,AI Engineer,Machine Learning Engineer,Python Developer,Backend Developer,UI/UX Designer,7
+4,Hybrid,Data Analyst,Business Intelligence Analyst,Data Scientist,Data Engineer,Cybersecurity Analyst,5
+4,SBERT,Data Analyst,Data Scientist,Business Intelligence Analyst,Data Engineer,Machine Learning Engineer,5
+4,TF-IDF,Data Analyst,Data Scientist,Business Intelligence Analyst,Data Engineer,Python Developer,5
+4,Word2Vec,Data Analyst,Data Scientist,Business Intelligence Analyst,Python Developer,Data Engineer,5
+5,Hybrid,Business Intelligence Analyst,Data Analyst,Cybersecurity Analyst,Data Scientist,Data Engineer,4
+5,SBERT,Business Intelligence Analyst,Data Analyst,Data Scientist,Data Engineer,Cybersecurity Analyst,4
+5,TF-IDF,Business Intelligence Analyst,Data Analyst,Data Scientist,Python Developer,Data Engineer,4
+5,Word2Vec,Business Intelligence Analyst,Python Developer,Data Scientist,Data Analyst,Backend Developer,4
+6,Hybrid,Data Engineer,Database Administrator,Backend Developer,Business Intelligence Analyst,Cloud Engineer,5
+6,SBERT,Data Engineer,Data Scientist,Database Administrator,Machine Learning Engineer,Python Developer,5
+6,TF-IDF,Data Engineer,Data Analyst,Data Scientist,Database Administrator,Python Developer,5
+6,Word2Vec,Data Engineer,Data Scientist,Python Developer,Business Intelligence Analyst,AI Engineer,5
+7,Hybrid,Python Developer,Backend Developer,Java Developer,QA Engineer,Software Developer,8
+7,SBERT,Python Developer,Backend Developer,Software Developer,Java Developer,Full Stack Developer,8
+7,TF-IDF,Python Developer,Java Developer,Backend Developer,Software Developer,Full Stack Developer,8
+7,Word2Vec,Python Developer,Backend Developer,AI Engineer,QA Engineer,Java Developer,8
+8,Hybrid,Java Developer,Python Developer,Software Developer,QA Engineer,Backend Developer,5
+8,SBERT,Java Developer,Software Developer,Backend Developer,Full Stack Developer,Data Engineer,5
+8,TF-IDF,Java Developer,Python Developer,Software Developer,Backend Developer,QA Engineer,5
+8,Word2Vec,Java Developer,Python Developer,Backend Developer,QA Engineer,Full Stack Developer,5
+9,Hybrid,Frontend Developer,Mobile App Developer,Full Stack Developer,Web Developer,UI/UX Designer,4
+9,SBERT,Frontend Developer,Full Stack Developer,Mobile App Developer,Web Developer,UI/UX Designer,4
+9,TF-IDF,Frontend Developer,Full Stack Developer,Web Developer,Mobile App Developer,Python Developer,4
+9,Word2Vec,Frontend Developer,Software Developer,Python Developer,Full Stack Developer,Java Developer,4
+10,Hybrid,Backend Developer,Python Developer,Full Stack Developer,Java Developer,Web Developer,9
+10,SBERT,Backend Developer,Python Developer,Full Stack Developer,Software Developer,Java Developer,9
+10,TF-IDF,Backend Developer,Python Developer,Full Stack Developer,Mobile App Developer,Web Developer,9
+10,Word2Vec,Backend Developer,Python Developer,Java Developer,Mobile App Developer,AI Engineer,9
+11,Hybrid,Full Stack Developer,Web Developer,Frontend Developer,Mobile App Developer,Backend Developer,8
+11,SBERT,Full Stack Developer,Web Developer,Frontend Developer,Backend Developer,Mobile App Developer,8
+11,TF-IDF,Full Stack Developer,Web Developer,Frontend Developer,Python Developer,Mobile App Developer,8
+11,Word2Vec,Full Stack Developer,Python Developer,Backend Developer,Web Developer,Java Developer,8
+12,Hybrid,Web Developer,Full Stack Developer,Frontend Developer,Backend Developer,Python Developer,6
+12,SBERT,Web Developer,Full Stack Developer,Backend Developer,Frontend Developer,Mobile App Developer,6
+12,TF-IDF,Web Developer,Full Stack Developer,Frontend Developer,Python Developer,Backend Developer,6
+12,Word2Vec,Web Developer,Full Stack Developer,Python Developer,Frontend Developer,Backend Developer,6
+13,Hybrid,Software Developer,QA Engineer,Java Developer,Python Developer,Business Intelligence Analyst,9
+13,SBERT,Software Developer,Machine Learning Engineer,Data Scientist,Java Developer,Data Engineer,9
+13,TF-IDF,Software Developer,Java Developer,Python Developer,QA Engineer,Data Scientist,9
+13,Word2Vec,Software Developer,Python Developer,Java Developer,QA Engineer,Backend Developer,9
+14,Hybrid,Cloud Engineer,DevOps Engineer,Data Engineer,Cybersecurity Analyst,QA Engineer,4
+14,SBERT,Cloud Engineer,DevOps Engineer,Data Engineer,Machine Learning Engineer,Backend Developer,4
+14,TF-IDF,Cloud Engineer,DevOps Engineer,Data Engineer,Python Developer,AI Engineer,4
+14,Word2Vec,Cloud Engineer,DevOps Engineer,AI Engineer,Python Developer,Backend Developer,4
+15,Hybrid,DevOps Engineer,Cloud Engineer,Data Engineer,QA Engineer,Python Developer,4
+15,SBERT,DevOps Engineer,Cloud Engineer,Data Engineer,Machine Learning Engineer,Software Developer,4
+15,TF-IDF,DevOps Engineer,Cloud Engineer,QA Engineer,Python Developer,Machine Learning Engineer,4
+15,Word2Vec,DevOps Engineer,AI Engineer,Python Developer,Backend Developer,Machine Learning Engineer,4
+16,Hybrid,Cybersecurity Analyst,Business Intelligence Analyst,Cloud Engineer,Software Developer,DevOps Engineer,2
+16,SBERT,Cybersecurity Analyst,Data Scientist,Software Developer,Machine Learning Engineer,Business Intelligence Analyst,2
+16,TF-IDF,Cybersecurity Analyst,Business Intelligence Analyst,Python Developer,Data Analyst,DevOps Engineer,2
+16,Word2Vec,Cybersecurity Analyst,Python Developer,UI/UX Designer,AI Engineer,Software Developer,2
+17,Hybrid,Database Administrator,Data Engineer,Backend Developer,Business Intelligence Analyst,Java Developer,2
+17,SBERT,Database Administrator,Data Engineer,Backend Developer,Data Scientist,Machine Learning Engineer,2
+17,TF-IDF,Database Administrator,Data Engineer,Backend Developer,Python Developer,Business Intelligence Analyst,2
+17,Word2Vec,Database Administrator,Python Developer,Backend Developer,UI/UX Designer,AI Engineer,2
+18,Hybrid,QA Engineer,Python Developer,Software Developer,Java Developer,Backend Developer,6
+18,SBERT,QA Engineer,Software Developer,Data Engineer,Python Developer,Java Developer,6
+18,TF-IDF,QA Engineer,Python Developer,Software Developer,Java Developer,Data Scientist,6
+18,Word2Vec,Python Developer,QA Engineer,Backend Developer,AI Engineer,Machine Learning Engineer,6
+19,Hybrid,Mobile App Developer,Frontend Developer,Full Stack Developer,Web Developer,Java Developer,3
+19,SBERT,Mobile App Developer,Full Stack Developer,Frontend Developer,Web Developer,Java Developer,3
+19,TF-IDF,Mobile App Developer,Frontend Developer,Full Stack Developer,Python Developer,Backend Developer,3
+19,Word2Vec,Mobile App Developer,Python Developer,Backend Developer,Java Developer,Full Stack Developer,3
+20,Hybrid,UI/UX Designer,Web Developer,Frontend Developer,Software Developer,Mobile App Developer,1
+20,SBERT,UI/UX Designer,Mobile App Developer,Web Developer,Frontend Developer,Full Stack Developer,1
+20,TF-IDF,UI/UX Designer,Mobile App Developer,Web Developer,Frontend Developer,Python Developer,1
+20,Word2Vec,UI/UX Designer,Python Developer,Backend Developer,Software Developer,Full Stack Developer,1
+21,Hybrid,Data Scientist,Data Analyst,Business Intelligence Analyst,Machine Learning Engineer,Software Developer,9
+21,SBERT,Data Scientist,Machine Learning Engineer,Data Engineer,Software Developer,Python Developer,9
+21,TF-IDF,Data Scientist,Machine Learning Engineer,Data Analyst,Data Engineer,Python Developer,9
+21,Word2Vec,Data Scientist,Data Engineer,Data Analyst,Business Intelligence Analyst,Python Developer,9
+22,Hybrid,AI Engineer,Machine Learning Engineer,Cloud Engineer,DevOps Engineer,Data Engineer,5
+22,SBERT,Machine Learning Engineer,AI Engineer,Data Scientist,Software Developer,Data Engineer,5
+22,TF-IDF,Machine Learning Engineer,AI Engineer,Data Scientist,Data Engineer,DevOps Engineer,5
+22,Word2Vec,Machine Learning Engineer,AI Engineer,Data Scientist,Python Developer,QA Engineer,5
+23,Hybrid,AI Engineer,Machine Learning Engineer,Data Engineer,Python Developer,Backend Developer,7
+23,SBERT,AI Engineer,Machine Learning Engineer,Software Developer,Data Engineer,Data Scientist,7
+23,TF-IDF,AI Engineer,Machine Learning Engineer,Data Scientist,Python Developer,Backend Developer,7
+23,Word2Vec,AI Engineer,Machine Learning Engineer,Python Developer,Backend Developer,Data Scientist,7
+24,Hybrid,Data Analyst,Business Intelligence Analyst,Data Scientist,Data Engineer,Cybersecurity Analyst,5
+24,SBERT,Data Analyst,Data Scientist,Business Intelligence Analyst,Data Engineer,Machine Learning Engineer,5
+24,TF-IDF,Data Analyst,Data Scientist,Business Intelligence Analyst,Data Engineer,Python Developer,5
+24,Word2Vec,Data Analyst,Data Scientist,Business Intelligence Analyst,Data Engineer,Python Developer,5
+25,Hybrid,Business Intelligence Analyst,Data Analyst,Cybersecurity Analyst,Data Scientist,Data Engineer,4
+25,SBERT,Business Intelligence Analyst,Data Analyst,Data Scientist,Data Engineer,Cybersecurity Analyst,4
+25,TF-IDF,Business Intelligence Analyst,Data Analyst,Data Scientist,Python Developer,Data Engineer,4
+25,Word2Vec,Business Intelligence Analyst,Python Developer,Data Scientist,Data Analyst,Backend Developer,4
+26,Hybrid,Data Engineer,Database Administrator,Backend Developer,Cloud Engineer,Business Intelligence Analyst,5
+26,SBERT,Data Engineer,Data Scientist,Machine Learning Engineer,Database Administrator,Python Developer,5
+26,TF-IDF,Data Engineer,Data Analyst,Data Scientist,Database Administrator,Python Developer,5
+26,Word2Vec,Data Engineer,Data Scientist,Python Developer,Business Intelligence Analyst,Data Analyst,5
+27,Hybrid,Python Developer,Backend Developer,Java Developer,QA Engineer,Software Developer,8
+27,SBERT,Python Developer,Backend Developer,Software Developer,Java Developer,Full Stack Developer,8
+27,TF-IDF,Python Developer,Java Developer,Backend Developer,Software Developer,Full Stack Developer,8
+27,Word2Vec,Python Developer,Backend Developer,AI Engineer,QA Engineer,Java Developer,8
+28,Hybrid,Java Developer,Python Developer,Software Developer,QA Engineer,Backend Developer,5
+28,SBERT,Java Developer,Software Developer,Backend Developer,Full Stack Developer,Data Engineer,5
+28,TF-IDF,Java Developer,Python Developer,Software Developer,Backend Developer,QA Engineer,5
+28,Word2Vec,Java Developer,Python Developer,Backend Developer,QA Engineer,Full Stack Developer,5
+29,Hybrid,Frontend Developer,Mobile App Developer,Full Stack Developer,UI/UX Designer,Web Developer,5
+29,SBERT,Frontend Developer,Full Stack Developer,Mobile App Developer,Web Developer,UI/UX Designer,5
+29,TF-IDF,Frontend Developer,Full Stack Developer,Web Developer,Mobile App Developer,Python Developer,5
+29,Word2Vec,Frontend Developer,Software Developer,Python Developer,Full Stack Developer,Java Developer,5
+30,Hybrid,Backend Developer,Python Developer,Full Stack Developer,Java Developer,Web Developer,9
+30,SBERT,Backend Developer,Python Developer,Full Stack Developer,Software Developer,Java Developer,9
+30,TF-IDF,Backend Developer,Python Developer,Full Stack Developer,Mobile App Developer,Web Developer,9
+30,Word2Vec,Backend Developer,Python Developer,Mobile App Developer,AI Engineer,Java Developer,9
+31,Hybrid,Full Stack Developer,Web Developer,Frontend Developer,Mobile App Developer,Backend Developer,8
+31,SBERT,Full Stack Developer,Web Developer,Frontend Developer,Mobile App Developer,Backend Developer,8
+31,TF-IDF,Full Stack Developer,Web Developer,Frontend Developer,Python Developer,Mobile App Developer,8
+31,Word2Vec,Full Stack Developer,Python Developer,Backend Developer,Web Developer,Java Developer,8
+32,Hybrid,Web Developer,Full Stack Developer,Frontend Developer,Backend Developer,Python Developer,6
+32,SBERT,Web Developer,Full Stack Developer,Backend Developer,Frontend Developer,Mobile App Developer,6
+32,TF-IDF,Web Developer,Full Stack Developer,Frontend Developer,Python Developer,Backend Developer,6
+32,Word2Vec,Web Developer,Full Stack Developer,Python Developer,Frontend Developer,Backend Developer,6
+33,Hybrid,Software Developer,QA Engineer,Java Developer,Python Developer,Business Intelligence Analyst,9
+33,SBERT,Software Developer,Machine Learning Engineer,Java Developer,Data Scientist,Data Engineer,9
+33,TF-IDF,Software Developer,Java Developer,Python Developer,QA Engineer,Data Scientist,9
+33,Word2Vec,Software Developer,Python Developer,Java Developer,QA Engineer,Backend Developer,9
+34,Hybrid,Cloud Engineer,DevOps Engineer,Data Engineer,Cybersecurity Analyst,QA Engineer,4
+34,SBERT,Cloud Engineer,DevOps Engineer,Data Engineer,Machine Learning Engineer,Python Developer,4
+34,TF-IDF,Cloud Engineer,DevOps Engineer,Data Engineer,Python Developer,AI Engineer,4
+34,Word2Vec,Cloud Engineer,AI Engineer,DevOps Engineer,Python Developer,Backend Developer,4
+35,Hybrid,DevOps Engineer,Cloud Engineer,QA Engineer,Python Developer,Software Developer,5
+35,SBERT,DevOps Engineer,Cloud Engineer,Data Engineer,Machine Learning Engineer,Software Developer,5
+35,TF-IDF,DevOps Engineer,Cloud Engineer,QA Engineer,Python Developer,Software Developer,5
+35,Word2Vec,DevOps Engineer,Python Developer,AI Engineer,Backend Developer,QA Engineer,5
+36,Hybrid,Cybersecurity Analyst,Business Intelligence Analyst,Cloud Engineer,Software Developer,DevOps Engineer,2
+36,SBERT,Cybersecurity Analyst,Data Scientist,Software Developer,Machine Learning Engineer,Business Intelligence Analyst,2
+36,TF-IDF,Cybersecurity Analyst,Business Intelligence Analyst,Python Developer,Data Analyst,DevOps Engineer,2
+36,Word2Vec,Cybersecurity Analyst,Python Developer,AI Engineer,UI/UX Designer,Software Developer,2
+37,Hybrid,Database Administrator,Data Engineer,Backend Developer,Business Intelligence Analyst,Java Developer,2
+37,SBERT,Database Administrator,Data Engineer,Backend Developer,Data Scientist,Machine Learning Engineer,2
+37,TF-IDF,Database Administrator,Data Engineer,Backend Developer,Python Developer,Business Intelligence Analyst,2
+37,Word2Vec,Database Administrator,Python Developer,Backend Developer,AI Engineer,QA Engineer,2
+38,Hybrid,QA Engineer,Software Developer,Python Developer,Business Intelligence Analyst,Java Developer,9
+38,SBERT,QA Engineer,Software Developer,Data Engineer,Machine Learning Engineer,Java Developer,9
+38,TF-IDF,QA Engineer,Software Developer,Python Developer,Java Developer,Data Scientist,9
+38,Word2Vec,Python Developer,QA Engineer,Backend Developer,Software Developer,AI Engineer,9
+39,Hybrid,Mobile App Developer,Frontend Developer,Full Stack Developer,Java Developer,Web Developer,3
+39,SBERT,Mobile App Developer,Full Stack Developer,Frontend Developer,Web Developer,Java Developer,3
+39,TF-IDF,Mobile App Developer,Frontend Developer,Full Stack Developer,Python Developer,Backend Developer,3
+39,Word2Vec,Mobile App Developer,Python Developer,Backend Developer,Java Developer,Full Stack Developer,3
+40,Hybrid,UI/UX Designer,Web Developer,Frontend Developer,Software Developer,Mobile App Developer,1
+40,SBERT,UI/UX Designer,Mobile App Developer,Web Developer,Frontend Developer,Full Stack Developer,1
+40,TF-IDF,UI/UX Designer,Mobile App Developer,Web Developer,Frontend Developer,Python Developer,1
+40,Word2Vec,UI/UX Designer,Python Developer,Backend Developer,Software Developer,Full Stack Developer,1
+41,Hybrid,Data Scientist,Data Analyst,Machine Learning Engineer,Business Intelligence Analyst,QA Engineer,6
+41,SBERT,Data Scientist,Machine Learning Engineer,Data Engineer,Software Developer,Data Analyst,6
+41,TF-IDF,Data Scientist,Machine Learning Engineer,Data Analyst,Data Engineer,Python Developer,6
+41,Word2Vec,Data Scientist,Data Engineer,Data Analyst,Machine Learning Engineer,Python Developer,6
+42,Hybrid,AI Engineer,Machine Learning Engineer,Cloud Engineer,DevOps Engineer,Data Engineer,5
+42,SBERT,Machine Learning Engineer,AI Engineer,Data Scientist,Software Developer,Data Engineer,5
+42,TF-IDF,Machine Learning Engineer,AI Engineer,Data Scientist,Data Engineer,DevOps Engineer,5
+42,Word2Vec,Machine Learning Engineer,AI Engineer,Data Scientist,Python Developer,QA Engineer,5
+43,Hybrid,AI Engineer,Machine Learning Engineer,Data Engineer,Python Developer,Backend Developer,7
+43,SBERT,AI Engineer,Machine Learning Engineer,Software Developer,Data Engineer,Data Scientist,7
+43,TF-IDF,AI Engineer,Machine Learning Engineer,Data Scientist,Python Developer,Backend Developer,7
+43,Word2Vec,AI Engineer,Machine Learning Engineer,Python Developer,Backend Developer,Data Scientist,7
+44,Hybrid,Data Analyst,Business Intelligence Analyst,Data Scientist,Data Engineer,Cybersecurity Analyst,5
+44,SBERT,Data Analyst,Data Scientist,Business Intelligence Analyst,Data Engineer,Machine Learning Engineer,5
+44,TF-IDF,Data Analyst,Data Scientist,Business Intelligence Analyst,Data Engineer,Python Developer,5
+44,Word2Vec,Data Analyst,Data Scientist,Business Intelligence Analyst,Data Engineer,Python Developer,5
+45,Hybrid,Business Intelligence Analyst,Data Analyst,Cybersecurity Analyst,Data Scientist,Data Engineer,4
+45,SBERT,Business Intelligence Analyst,Data Analyst,Data Scientist,Data Engineer,Cybersecurity Analyst,4
+45,TF-IDF,Business Intelligence Analyst,Data Analyst,Data Scientist,Python Developer,Data Engineer,4
+45,Word2Vec,Business Intelligence Analyst,Data Scientist,Python Developer,Data Analyst,Backend Developer,4
+46,Hybrid,Data Engineer,Database Administrator,Business Intelligence Analyst,Backend Developer,Data Analyst,7
+46,SBERT,Data Engineer,Data Scientist,Machine Learning Engineer,Database Administrator,Python Developer,7
+46,TF-IDF,Data Engineer,Data Analyst,Data Scientist,Database Administrator,Python Developer,7
+46,Word2Vec,Data Engineer,Data Scientist,Business Intelligence Analyst,Python Developer,Data Analyst,7
+47,Hybrid,Python Developer,Backend Developer,Java Developer,QA Engineer,Software Developer,8
+47,SBERT,Python Developer,Backend Developer,Software Developer,Java Developer,Full Stack Developer,8
+47,TF-IDF,Python Developer,Java Developer,Backend Developer,Software Developer,Full Stack Developer,8
+47,Word2Vec,Python Developer,Backend Developer,AI Engineer,QA Engineer,Java Developer,8
+48,Hybrid,Java Developer,Python Developer,Software Developer,QA Engineer,Backend Developer,5
+48,SBERT,Java Developer,Software Developer,Backend Developer,Full Stack Developer,Data Engineer,5
+48,TF-IDF,Java Developer,Python Developer,Software Developer,Backend Developer,QA Engineer,5
+48,Word2Vec,Java Developer,Python Developer,Backend Developer,QA Engineer,Mobile App Developer,5
+49,Hybrid,Frontend Developer,Mobile App Developer,Full Stack Developer,UI/UX Designer,Web Developer,5
+49,SBERT,Frontend Developer,Full Stack Developer,Mobile App Developer,Web Developer,UI/UX Designer,5
+49,TF-IDF,Frontend Developer,Full Stack Developer,Web Developer,Mobile App Developer,Python Developer,5
+49,Word2Vec,Frontend Developer,Software Developer,Python Developer,Full Stack Developer,Java Developer,5
+50,Hybrid,Backend Developer,Python Developer,Full Stack Developer,Web Developer,Java Developer,9
+50,SBERT,Backend Developer,Python Developer,Full Stack Developer,Software Developer,Java Developer,9
+50,TF-IDF,Backend Developer,Python Developer,Full Stack Developer,Mobile App Developer,Web Developer,9
+50,Word2Vec,Backend Developer,Python Developer,Java Developer,Mobile App Developer,AI Engineer,9
+51,Hybrid,Full Stack Developer,Web Developer,Frontend Developer,Mobile App Developer,Backend Developer,8
+51,SBERT,Full Stack Developer,Web Developer,Frontend Developer,Backend Developer,Mobile App Developer,8
+51,TF-IDF,Full Stack Developer,Web Developer,Frontend Developer,Python Developer,Mobile App Developer,8
+51,Word2Vec,Full Stack Developer,Python Developer,Backend Developer,Web Developer,Java Developer,8
+52,Hybrid,Web Developer,Full Stack Developer,Frontend Developer,Backend Developer,Python Developer,6
+52,SBERT,Web Developer,Full Stack Developer,Backend Developer,Frontend Developer,UI/UX Designer,6
+52,TF-IDF,Web Developer,Full Stack Developer,Frontend Developer,Python Developer,Backend Developer,6
+52,Word2Vec,Web Developer,Full Stack Developer,Python Developer,Frontend Developer,Backend Developer,6
+53,Hybrid,Software Developer,QA Engineer,Java Developer,Python Developer,Business Intelligence Analyst,9
+53,SBERT,Software Developer,Machine Learning Engineer,Data Scientist,Java Developer,Data Engineer,9
+53,TF-IDF,Software Developer,Java Developer,Python Developer,QA Engineer,Data Scientist,9
+53,Word2Vec,Software Developer,Python Developer,Java Developer,QA Engineer,Backend Developer,9
+54,Hybrid,Cloud Engineer,DevOps Engineer,Data Engineer,Cybersecurity Analyst,QA Engineer,4
+54,SBERT,Cloud Engineer,DevOps Engineer,Data Engineer,Machine Learning Engineer,Python Developer,4
+54,TF-IDF,Cloud Engineer,DevOps Engineer,Data Engineer,Python Developer,AI Engineer,4
+54,Word2Vec,Cloud Engineer,DevOps Engineer,AI Engineer,Python Developer,Backend Developer,4
+55,Hybrid,DevOps Engineer,Cloud Engineer,Data Engineer,QA Engineer,Python Developer,4
+55,SBERT,DevOps Engineer,Cloud Engineer,Data Engineer,Machine Learning Engineer,Software Developer,4
+55,TF-IDF,DevOps Engineer,Cloud Engineer,QA Engineer,Python Developer,Machine Learning Engineer,4
+55,Word2Vec,DevOps Engineer,AI Engineer,Python Developer,Backend Developer,Machine Learning Engineer,4
+56,Hybrid,Cybersecurity Analyst,Business Intelligence Analyst,Cloud Engineer,Software Developer,DevOps Engineer,2
+56,SBERT,Cybersecurity Analyst,Data Scientist,Software Developer,Machine Learning Engineer,Business Intelligence Analyst,2
+56,TF-IDF,Cybersecurity Analyst,Business Intelligence Analyst,Python Developer,Data Analyst,DevOps Engineer,2
+56,Word2Vec,Cybersecurity Analyst,Python Developer,AI Engineer,UI/UX Designer,Data Scientist,2
+57,Hybrid,Database Administrator,Data Engineer,Backend Developer,Java Developer,QA Engineer,3
+57,SBERT,Database Administrator,Data Engineer,Backend Developer,Data Scientist,Software Developer,3
+57,TF-IDF,Database Administrator,Data Engineer,Backend Developer,Python Developer,Data Scientist,3
+57,Word2Vec,Database Administrator,Python Developer,Backend Developer,Data Scientist,QA Engineer,3
+58,Hybrid,QA Engineer,Python Developer,Software Developer,Java Developer,Backend Developer,6
+58,SBERT,QA Engineer,Software Developer,Data Engineer,Python Developer,Java Developer,6
+58,TF-IDF,QA Engineer,Python Developer,Software Developer,Java Developer,Data Scientist,6
+58,Word2Vec,Python Developer,QA Engineer,Backend Developer,Data Scientist,AI Engineer,6
+59,Hybrid,Mobile App Developer,Frontend Developer,Full Stack Developer,Web Developer,Java Developer,3
+59,SBERT,Mobile App Developer,Full Stack Developer,Frontend Developer,Web Developer,Java Developer,3
+59,TF-IDF,Mobile App Developer,Frontend Developer,Full Stack Developer,Python Developer,Backend Developer,3
+59,Word2Vec,Mobile App Developer,Python Developer,Backend Developer,Java Developer,AI Engineer,3
+60,Hybrid,UI/UX Designer,Web Developer,Frontend Developer,Software Developer,Full Stack Developer,1
+60,SBERT,UI/UX Designer,Mobile App Developer,Web Developer,Frontend Developer,Full Stack Developer,1
+60,TF-IDF,UI/UX Designer,Mobile App Developer,Web Developer,Frontend Developer,Python Developer,1
+60,Word2Vec,UI/UX Designer,Python Developer,Backend Developer,Software Developer,Data Scientist,1

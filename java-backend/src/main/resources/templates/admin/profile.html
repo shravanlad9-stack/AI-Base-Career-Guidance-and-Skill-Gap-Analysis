@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Administrator Profile & Credentials — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.25rem;">
+        Administrator Profile & Security
+      </h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">
+        Account authority, role-based access control tier, and session security status.
+      </p>
+    </div>
+    <span class="badge badge-danger" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">
+      SUPER ADMIN ROLE
+    </span>
+  </div>
+
+  <!-- Profile Card -->
+  <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+    <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; flex-wrap: wrap;">
+      <div style="width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: 800;">
+        🛡️
+      </div>
+      <div>
+        <h2 style="font-size: 1.4rem; font-weight: 700; color: var(--secondary); margin: 0 0 0.25rem 0;">
+          {{ profile.full_name or user.username }}
+        </h2>
+        <div style="color: var(--text-muted); font-size: 0.9rem;">
+          {{ user.email }} | Administrator User #{{ user.id }}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="gap: 1.5rem;">
+      <div>
+        <h3 style="font-size: 1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem;">Account Specifications</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
+          <div><span style="color: var(--text-muted);">Assigned Role:</span> <strong style="color: var(--primary);">{{ user.role|upper }}</strong></div>
+          <div><span style="color: var(--text-muted);">Account Status:</span> <span class="badge badge-success">{{ 'ACTIVE' if user.is_active else 'INACTIVE' }}</span></div>
+          <div><span style="color: var(--text-muted);">Account Created:</span> {{ user.created_at.strftime('%d %B %Y, %H:%M') if user.created_at else 'System Initialization' }}</div>
+          <div><span style="color: var(--text-muted);">Session Access:</span> Backend Authorized via <code>@admin_required</code></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.75rem;">Security Compliance</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem;">
+          <div><span style="color: var(--text-muted);">Password Storage:</span> Scrypt Cryptographic Hash</div>
+          <div><span style="color: var(--text-muted);">Credentials Exposure:</span> Masked / Zero Secret Leakage</div>
+          <div><span style="color: var(--text-muted);">Audit Logging:</span> Enabled (All admin actions logged)</div>
+          <div><span style="color: var(--text-muted);">Direct Object Isolation:</span> Enforced on all candidate endpoints</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Admin Navigation Shortcuts -->
+  <div class="card" style="padding: 1.5rem;">
+    <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--secondary); margin-bottom: 1rem;">
+      Administrative Management Shortcuts
+    </h3>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="{{ url_for('admin.users') }}" class="btn btn-secondary btn-sm">👥 User Management</a>
+      <a href="{{ url_for('admin.careers') }}" class="btn btn-secondary btn-sm">💼 Career Knowledge Base</a>
+      <a href="{{ url_for('admin.skills') }}" class="btn btn-secondary btn-sm">🧠 Canonical Skills</a>
+      <a href="{{ url_for('admin.matches') }}" class="btn btn-secondary btn-sm">🎯 Matches Telemetry</a>
+      <a href="{{ url_for('admin.activity') }}" class="btn btn-secondary btn-sm">📜 Activity Audit Trail</a>
+      <form action="{{ url_for('auth.logout') }}" method="POST" style="display: inline-flex; margin: 0;">
+        <button type="submit" class="btn btn-secondary btn-sm" style="color: #ef4444;">🚪 Sign Out</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

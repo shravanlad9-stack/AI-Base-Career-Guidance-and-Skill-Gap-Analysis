@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommendation History — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 950px;">
+
+  <div class="card" style="background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); color: white; margin-bottom: 2rem; padding: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 1.75rem; font-weight: 700; color: white; margin-bottom: 0.3rem;">
+          Career Recommendation History Log
+        </h1>
+        <p style="color: #cbd5e1; font-size: 0.9rem; margin: 0;">
+          Trace past career match evaluation records and AI model versions.
+        </p>
+      </div>
+
+      <a href="{{ url_for('career.recommendations') }}" class="btn btn-primary">
+        Current Recommendations →
+      </a>
+    </div>
+  </div>
+
+  <div class="card" style="padding: 1.5rem;">
+    {% if history %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+          <thead>
+            <tr style="background: var(--surface-alt); border-bottom: 2px solid var(--border);">
+              <th style="padding: 0.75rem;">Date</th>
+              <th style="padding: 0.75rem;">Top Career Target</th>
+              <th style="padding: 0.75rem; text-align: center;">Match Score</th>
+              <th style="padding: 0.75rem; text-align: center;">Model Version</th>
+              <th style="padding: 0.75rem; text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in history %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 0.75rem; color: var(--text-muted);">{{ item.date }}</td>
+                <td style="padding: 0.75rem; font-weight: 700; color: var(--secondary);">{{ item.career_name }}</td>
+                <td style="padding: 0.75rem; text-align: center; font-weight: 800; color: var(--primary);">{{ item.match_score }}%</td>
+                <td style="padding: 0.75rem; text-align: center;"><code>{{ item.model_version }}</code></td>
+                <td style="padding: 0.75rem; text-align: right;">
+                  <a href="{{ url_for('skill_gap.analyze_career_skill_gap', career_id=item.career_id) }}" class="btn btn-secondary btn-sm">
+                    View Analysis
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); text-align: center; margin: 2rem 0;">No recommendation history records available.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

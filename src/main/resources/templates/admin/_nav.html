@@ -1,0 +1,79 @@
+<!-- Reusable Professional Admin Sub-Navigation Header -->
+<div class="card" style="padding: 0.75rem 1.25rem; margin-bottom: 1.5rem; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); border-radius: var(--radius-card);">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+    
+    <!-- Navigation Tabs -->
+    <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
+      <a href="{{ url_for('admin.dashboard') }}" 
+         class="btn btn-sm {% if request.endpoint == 'admin.dashboard' %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        📊 Dashboard
+      </a>
+
+      <a href="{{ url_for('admin.users') }}" 
+         class="btn btn-sm {% if 'admin.user' in request.endpoint %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        👥 Users
+      </a>
+
+      <a href="{{ url_for('admin.resumes') }}" 
+         class="btn btn-sm {% if 'admin.resume' in request.endpoint %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        📄 Resumes
+      </a>
+
+      <a href="{{ url_for('admin.skills') }}" 
+         class="btn btn-sm {% if 'admin.skill' in request.endpoint and 'skill_gap' not in request.endpoint %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        🧠 Skills Taxonomy
+      </a>
+
+      <a href="{{ url_for('admin.careers') }}" 
+         class="btn btn-sm {% if 'admin.career' in request.endpoint or 'admin.manage_career_skills' in request.endpoint %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        💼 Careers
+      </a>
+
+      <a href="{{ url_for('admin.matches') }}" 
+         class="btn btn-sm {% if request.endpoint == 'admin.matches' %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        🎯 Matches
+      </a>
+
+      <a href="{{ url_for('admin.skill_gaps') }}" 
+         class="btn btn-sm {% if request.endpoint == 'admin.skill_gaps' %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        🔍 Skill Gaps
+      </a>
+
+      <a href="{{ url_for('admin.roadmaps') }}" 
+         class="btn btn-sm {% if request.endpoint == 'admin.roadmaps' or request.endpoint == 'admin.roadmap_detail' %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        🗺️ Roadmaps
+      </a>
+
+      <a href="{{ url_for('admin.activity') }}" 
+         class="btn btn-sm {% if request.endpoint == 'admin.activity' %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        📜 Activity Logs
+      </a>
+
+      <a href="{{ url_for('admin.models') }}" 
+         class="btn btn-sm {% if request.endpoint in ['admin.models', 'admin.experiments'] %}btn-primary{% else %}btn-secondary{% endif %}"
+         style="font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem;">
+        🤖 ML Models
+      </a>
+    </div>
+
+    <!-- Quick User State & Profile Link -->
+    <div style="display: flex; align-items: center; gap: 0.5rem;">
+      <span class="badge badge-success" style="font-size: 0.75rem;">
+        ● Admin Online
+      </span>
+      <a href="{{ url_for('admin.profile') }}" class="btn btn-secondary btn-sm" style="font-size: 0.8rem; padding: 0.35rem 0.65rem;" title="Administrator Profile">
+        🛡️ {{ session.user_name or 'Admin' }}
+      </a>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Required Skills — {{ career.career_name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1100px;">
+  
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <div style="margin-bottom: 1.25rem;">
+    <a href="{{ url_for('admin.careers') }}" class="btn btn-secondary btn-sm">&larr; Back to Careers Management</a>
+  </div>
+
+  <!-- CAREER HEADER CARD -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="badge badge-info" style="margin-bottom: 0.5rem;">{{ career.category }}</span>
+        <h1 class="card-title" style="font-size: 1.85rem;">Skill Requirements: {{ career.career_name }}</h1>
+        <p class="card-subtitle">Configure weighted skill criteria for ML career matching.</p>
+      </div>
+      <div>
+        <a href="{{ url_for('career.career_detail', career_id=career.id) }}" class="btn btn-secondary" target="_blank">View Career Page</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD REQUIRED SKILL FORM CARD -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Assign Required Skill
+    </h2>
+
+    <form action="{{ url_for('admin.add_career_skill', career_id=career.id) }}" method="POST">
+      <div class="grid grid-2">
+        <div class="form-group">
+          <label for="skill_id" class="form-label">Skill from Taxonomy *</label>
+          <select id="skill_id" name="skill_id" class="form-control" required>
+            <option value="">-- Select Skill --</option>
+            {% for sk in all_skills %}
+              <option value="{{ sk.id }}">{{ sk.name }} ({{ sk.category }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="importance" class="form-label">Importance Weight (1 to 5) *</label>
+          <select id="importance" name="importance" class="form-control">
+            <option value="5">5 — Critical Requirement</option>
+            <option value="4">4 — Very Important</option>
+            <option value="3" selected>3 — Important</option>
+            <option value="2">2 — Useful</option>
+            <option value="1">1 — Optional</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="form-group">
+          <label for="minimum_level" class="form-label">Minimum Level</label>
+          <select id="minimum_level" name="minimum_level" class="form-control">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate" selected>Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Expert">Expert</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="recommended_years" class="form-label">Recommended Years</label>
+          <input type="number" id="recommended_years" name="recommended_years" value="1" min="0" max="10" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="skill_type" class="form-label">Skill Classification</label>
+          <select id="skill_type" name="skill_type" class="form-control">
+            <option value="Technical" selected>Technical</option>
+            <option value="Soft Skill">Soft Skill</option>
+            <option value="Tool">Tool</option>
+            <option value="Framework">Framework</option>
+            <option value="Domain">Domain</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+        <button type="submit" class="btn btn-primary">+ Assign Skill to {{ career.career_name }}</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- CURRENT ASSIGNED SKILLS TABLE -->
+  <div class="card">
+    <h2 class="card-title" style="font-size: 1.25rem; color: var(--secondary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+      Configured Skill Requirements ({{ req_skills|length }})
+    </h2>
+
+    {% if req_skills %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="background-color: var(--surface-alt); border-bottom: 1px solid var(--border);">
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Skill Name</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Classification</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Importance</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Min Level</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Years</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in req_skills %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem; font-weight: 700; color: var(--secondary);">{{ s.skill_name }}</td>
+                <td style="padding: 1rem;"><span class="badge badge-info">{{ s.skill_type }}</span></td>
+                <td style="padding: 1rem; font-weight: 700; color: var(--primary);">
+                  {% for i in range(s.importance) %}●{% endfor %}
+                  <span style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">({{ s.importance }}/5)</span>
+                </td>
+                <td style="padding: 1rem;"><span class="badge badge-warning">{{ s.minimum_level }}</span></td>
+                <td style="padding: 1rem; font-size: 0.9rem; color: var(--text-muted);">{{ s.recommended_years }} Year(s)</td>
+                <td style="padding: 1rem; text-align: right;">
+                  <form action="{{ url_for('admin.delete_career_skill', career_id=career.id, skill_id=s.skill_id) }}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--danger); border-color: #fecaca;" onclick="return confirm('Remove skill assignment?');">Remove</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
+        <p>No skill requirements configured for this career yet.</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

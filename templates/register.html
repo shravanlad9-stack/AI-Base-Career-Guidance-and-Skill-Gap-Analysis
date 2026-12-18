@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1050px; padding-top: 3rem; padding-bottom: 4rem;">
+  <div class="card" style="padding: 0; overflow: hidden; display: flex; flex-wrap: wrap;">
+    
+    <!-- LEFT SIDE: Branding & Key Platform Benefits -->
+    <div style="flex: 1; min-width: 320px; background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); color: white; padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.5">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span style="font-size: 1.5rem; font-weight: 800; color: white;">CareerAI</span>
+        </div>
+
+        <h2 style="font-size: 1.8rem; font-weight: 700; color: white; line-height: 1.3; margin-bottom: 1.5rem;">
+          Accelerate Your Tech Career Path
+        </h2>
+
+        <!-- Key Benefits List -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(129, 140, 248, 0.2); color: #818cf8; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;">✓</div>
+            <div>
+              <div style="font-weight: 600; color: white; font-size: 0.95rem;">AI Career Matching</div>
+              <div style="font-size: 0.85rem; color: #cbd5e1;">Sentence-Transformers similarity scoring matching your profile to top roles.</div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(129, 140, 248, 0.2); color: #818cf8; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;">✓</div>
+            <div>
+              <div style="font-weight: 600; color: white; font-size: 0.95rem;">Skill Gap Analysis</div>
+              <div style="font-size: 0.85rem; color: #cbd5e1;">Quantitative comparison pinpointing acquired vs missing competency coverage.</div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.85rem; align-items: flex-start;">
+            <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(129, 140, 248, 0.2); color: #818cf8; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; margin-top: 2px;">✓</div>
+            <div>
+              <div style="font-weight: 600; color: white; font-size: 0.95rem;">Personalized Roadmap</div>
+              <div style="font-size: 0.85rem; color: #cbd5e1;">Step-by-step milestone pathways with curated learning resources.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 2rem;">
+        MCA Research Project System &copy; 2026 CareerAI
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Registration Form -->
+    <div style="flex: 1.3; min-width: 320px; padding: 3rem 2.5rem; background-color: var(--surface);">
+      <div style="margin-bottom: 1.75rem;">
+        <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.3rem;">Create Candidate Account</h1>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Fill out your details to get started with career analysis.</p>
+      </div>
+
+      <form action="{{ url_for('auth.register') }}" method="POST">
+        <div class="form-group">
+          <label for="full_name" class="form-label">Full Name *</label>
+          <input type="text" id="full_name" name="full_name" class="form-control" placeholder="Alex Johnson" value="{{ full_name or '' }}" required autofocus>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address *</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="alex@example.com" value="{{ email or '' }}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone" class="form-label">Phone Number (Optional)</label>
+            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 (555) 000-0000" value="{{ phone or '' }}">
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label for="password" class="form-label">Password * (Min 8 chars)</label>
+            <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm_password" class="form-label">Confirm Password *</label>
+            <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="••••••••" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-size: 1rem; margin-top: 0.5rem;">
+          Register Candidate Account
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 1.75rem; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 1.25rem;">
+        Already have an account? <a href="{{ url_for('auth.login') }}" style="font-weight: 600; color: var(--primary);">Sign in here</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

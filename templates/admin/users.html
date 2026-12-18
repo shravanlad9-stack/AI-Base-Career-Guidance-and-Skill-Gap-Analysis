@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block title %}User Management — Admin Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <h1 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 0.25rem;">User Lifecycle Management</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">
+        Monitor candidate accounts, control activation status, inspect profile progress, and maintain security compliance.
+      </p>
+    </div>
+    <div style="font-size: 0.88rem; color: var(--text-muted); background: var(--surface-alt); padding: 0.4rem 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+      Total Registered Users: <strong>{{ total_items }}</strong>
+    </div>
+  </div>
+
+  <!-- Search & Filter Form (Server-Side Database Filtering) -->
+  <div class="card" style="padding: 1.25rem; margin-bottom: 1.5rem;">
+    <form method="GET" action="{{ url_for('admin.users') }}" style="display: flex; flex-direction: column; gap: 1rem;">
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <!-- Search Query -->
+        <input
+          type="text"
+          name="search"
+          value="{{ search }}"
+          placeholder="Search by name, email, username, location..."
+          class="form-control"
+          style="flex: 2; min-width: 250px;"
+        />
+
+        <!-- Role Filter -->
+        <select name="role" class="form-control" style="flex: 1; min-width: 130px;">
+          <option value="" {% if not role_filter %}selected{% endif %}>All Roles</option>
+          <option value="student" {% if role_filter == 'student' %}selected{% endif %}>Student</option>
+          <option value="admin" {% if role_filter == 'admin' %}selected{% endif %}>Admin</option>
+        </select>
+
+        <!-- Status Filter -->
+        <select name="status" class="form-control" style="flex: 1; min-width: 130px;">
+          <option value="" {% if not status_filter %}selected{% endif %}>All Statuses</option>
+          <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+          <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+
+        <!-- Resume Filter -->
+        <select name="resume" class="form-control" style="flex: 1; min-width: 140px;">
+          <option value="" {% if not resume_filter %}selected{% endif %}>All Resumes</option>
+          <option value="with" {% if resume_filter == 'with' %}selected{% endif %}>With Resume</option>
+          <option value="without" {% if resume_filter == 'without' %}selected{% endif %}>Without Resume</option>
+        </select>
+
+        <!-- Profile Completion Filter -->
+        <select name="profile" class="form-control" style="flex: 1; min-width: 150px;">
+          <option value="" {% if not profile_filter %}selected{% endif %}>Profile Status</option>
+          <option value="complete" {% if profile_filter == 'complete' %}selected{% endif %}>Complete</option>
+          <option value="incomplete" {% if profile_filter == 'incomplete' %}selected{% endif %}>Incomplete</option>
+        </select>
+
+        <!-- Submit & Clear Buttons -->
+        <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Apply Filters</button>
+        {% if search or role_filter or status_filter or resume_filter or profile_filter %}
+          <a href="{{ url_for('admin.users') }}" class="btn btn-secondary">Reset</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  <!-- Summary Info -->
+  <div style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+    <div>
+      Showing page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong> ({{ total_items }} total matched)
+    </div>
+  </div>
+
+  <!-- Users Table -->
+  {% if users %}
+  <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 1.5rem;">
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem;">
+        <thead>
+          <tr style="background-color: var(--surface-alt); border-bottom: 2px solid var(--border);">
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">ID</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">User Profile</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Role</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Status</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Location / Degree</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Resumes</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Skills</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Registered</th>
+            <th style="padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; text-align: center;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr style="border-bottom: 1px solid var(--border); transition: background 0.15s ease;"
+              onmouseover="this.style.backgroundColor='var(--surface-alt)'"
+              onmouseout="this.style.backgroundColor=''">
+            
+            <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--text-muted);">
+              #{{ u.id }}
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <strong style="color: var(--secondary);">{{ u.full_name or u.username }}</strong>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">{{ u.email }}</div>
+              {% if u.username != u.full_name %}
+                <div style="font-size: 0.72rem; color: #94a3b8;">@{{ u.username }}</div>
+              {% endif %}
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <span class="badge {% if u.role == 'admin' %}badge-danger{% else %}badge-info{% endif %}">
+                {{ u.role|upper }}
+              </span>
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <span class="badge {% if u.is_active %}badge-success{% else %}badge-danger{% endif %}">
+                {{ 'ACTIVE' if u.is_active else 'INACTIVE' }}
+              </span>
+            </td>
+
+            <td style="padding: 0.75rem 1rem; color: var(--text-muted); font-size: 0.82rem;">
+              <div>{{ u.location or 'Location: N/A' }}</div>
+              <div style="color: #64748b;">{{ u.degree or 'Degree: N/A' }}</div>
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              {% if u.resume_count > 0 %}
+                <span class="badge badge-success">{{ u.resume_count }} uploaded</span>
+              {% else %}
+                <span class="badge badge-warning">None</span>
+              {% endif %}
+            </td>
+
+            <td style="padding: 0.75rem 1rem;">
+              <span class="badge badge-info">{{ u.skill_count }} skills</span>
+            </td>
+
+            <td style="padding: 0.75rem 1rem; color: var(--text-muted); font-size: 0.82rem;">
+              {{ u.created_at.strftime('%d %b %Y') if u.created_at else '—' }}
+            </td>
+
+            <td style="padding: 0.75rem 1rem; text-align: center;">
+              <div style="display: flex; gap: 0.35rem; justify-content: center; flex-wrap: wrap;">
+                
+                <!-- View Details Button -->
+                <a href="{{ url_for('admin.user_detail', user_id=u.id) }}" 
+                   class="btn btn-secondary btn-sm" 
+                   style="font-size: 0.75rem; padding: 0.25rem 0.5rem;"
+                   title="View Full User Details">
+                  👁️ View
+                </a>
+
+                <!-- Activate/Deactivate Toggle -->
+                {% if u.id != session.user_id %}
+                <form method="POST" action="{{ url_for('admin.toggle_user_status', user_id=u.id) }}" style="display: inline;"
+                      onsubmit="return confirm('Are you sure you want to {{ 'deactivate' if u.is_active else 'activate' }} this user account?');">
+                  <button type="submit" 
+                          class="btn btn-sm {% if u.is_active %}btn-secondary{% else %}btn-primary{% endif %}"
+                          style="font-size: 0.75rem; padding: 0.25rem 0.5rem;"
+                          title="{{ 'Deactivate Account' if u.is_active else 'Activate Account' }}">
+                    {{ 'Deactivate' if u.is_active else 'Activate' }}
+                  </button>
+                </form>
+
+                <!-- Safe Delete Button -->
+                <form method="POST" action="{{ url_for('admin.delete_user', user_id=u.id) }}" style="display: inline;"
+                      onsubmit="return confirm('⚠️ DANGER: Are you sure you want to permanently delete user #{{ u.id }} ({{ u.username }})? This will safely remove all associated resumes, skills, recommendations, and roadmaps.');">
+                  <button type="submit" 
+                          class="btn btn-sm btn-danger"
+                          style="font-size: 0.75rem; padding: 0.25rem 0.5rem; background: #ef4444; color: white;"
+                          title="Safely Delete User">
+                    🗑️
+                  </button>
+                </form>
+                {% else %}
+                <span class="badge badge-info" style="font-size: 0.7rem;">Current Admin</span>
+                {% endif %}
+
+              </div>
+            </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination Controls -->
+  {% if total_pages > 1 %}
+  <div style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-bottom: 2rem;">
+    {% if page > 1 %}
+      <a href="{{ url_for('admin.users', page=page-1, search=search, role=role_filter, status=status_filter, resume=resume_filter, profile=profile_filter) }}" 
+         class="btn btn-secondary btn-sm">
+        &larr; Previous
+      </a>
+    {% endif %}
+
+    <span style="font-size: 0.88rem; color: var(--text-muted); padding: 0 0.5rem;">
+      Page <strong>{{ page }}</strong> of <strong>{{ total_pages }}</strong>
+    </span>
+
+    {% if page < total_pages %}
+      <a href="{{ url_for('admin.users', page=page+1, search=search, role=role_filter, status=status_filter, resume=resume_filter, profile=profile_filter) }}" 
+         class="btn btn-secondary btn-sm">
+        Next &rarr;
+      </a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% else %}
+  <!-- Empty State -->
+  <div class="card" style="text-align: center; padding: 4rem 2rem; margin-bottom: 2rem;">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">👥</div>
+    <h3 style="color: var(--secondary); margin-bottom: 0.5rem;">No users match your criteria</h3>
+    <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 500px; margin: 0 auto 1.5rem auto;">
+      Try adjusting your search query, status filters, or clear all filters to inspect the live candidate population.
+    </p>
+    <a href="{{ url_for('admin.users') }}" class="btn btn-secondary">Clear Filters</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

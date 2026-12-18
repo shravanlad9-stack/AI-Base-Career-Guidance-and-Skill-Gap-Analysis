@@ -1,0 +1,304 @@
+{% extends 'base.html' %}
+
+{% block title %}Administrator Control Center — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+
+  <!-- Admin Sub Navigation -->
+  {% include 'admin/_nav.html' %}
+
+  <!-- Hero Header -->
+  <div class="card" style="background: linear-gradient(135deg, var(--secondary) 0%, #0f172a 100%); color: white; margin-bottom: 2rem; padding: 2.25rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <span class="badge" style="background: rgba(129, 140, 248, 0.2); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.3);">
+            Administrator Control Panel
+          </span>
+          <span class="badge badge-success">Production Mode</span>
+        </div>
+        <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.4rem; color: white;">
+          System Overview & Management
+        </h1>
+        <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 700px; margin: 0;">
+          Real-time metrics, user lifecycle control, resumes analysis pipeline, canonical skills taxonomy, and machine learning career matching telemetry.
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="{{ url_for('admin.users') }}" class="btn btn-primary">Manage Users</a>
+        <a href="{{ url_for('admin.careers') }}" class="btn btn-secondary">Career Taxonomy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REAL DATABASE METRICS GRID -->
+  <div class="grid grid-4" style="margin-bottom: 2rem;">
+    <!-- Total & Active Users -->
+    <div class="card" style="padding: 1.25rem; text-align: center;">
+      <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Total Users</div>
+      <div style="font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 0.2rem 0;">{{ stats.total_users }}</div>
+      <div style="display: flex; justify-content: center; gap: 0.4rem;">
+        <span class="badge badge-success" style="font-size: 0.72rem;">{{ stats.active_users }} Active</span>
+        {% if stats.inactive_users > 0 %}
+          <span class="badge badge-danger" style="font-size: 0.72rem;">{{ stats.inactive_users }} Inactive</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Active Careers -->
+    <div class="card" style="padding: 1.25rem; text-align: center;">
+      <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Benchmark Careers</div>
+      <div style="font-size: 2.2rem; font-weight: 800; color: var(--secondary); margin: 0.2rem 0;">{{ stats.total_careers }}</div>
+      <span class="badge badge-info" style="font-size: 0.72rem;">Taxonomy Roles</span>
+    </div>
+
+    <!-- Resumes Processed -->
+    <div class="card" style="padding: 1.25rem; text-align: center;">
+      <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Resumes Processed</div>
+      <div style="font-size: 2.2rem; font-weight: 800; color: var(--success); margin: 0.2rem 0;">{{ stats.total_resumes }}</div>
+      <span class="badge badge-success" style="font-size: 0.72rem;">NLP Parsed</span>
+    </div>
+
+    <!-- Total Skills -->
+    <div class="card" style="padding: 1.25rem; text-align: center;">
+      <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Canonical Skills</div>
+      <div style="font-size: 2.2rem; font-weight: 800; color: var(--warning); margin: 0.2rem 0;">{{ stats.total_skills }}</div>
+      <span class="badge badge-warning" style="font-size: 0.72rem;">{{ stats.total_requirements }} Requirements</span>
+    </div>
+  </div>
+
+  <!-- SECONDARY REAL METRICS ROW -->
+  <div class="grid grid-3" style="margin-bottom: 2rem;">
+    <div class="card" style="padding: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">ML Matches Computed</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: var(--secondary);">{{ stats.total_recommendations }}</div>
+      </div>
+      <a href="{{ url_for('admin.matches') }}" class="btn btn-secondary btn-sm">Inspect →</a>
+    </div>
+
+    <div class="card" style="padding: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Skill Gap Analyses</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: var(--secondary);">{{ stats.total_gap_analyses }}</div>
+      </div>
+      <a href="{{ url_for('admin.skill_gaps') }}" class="btn btn-secondary btn-sm">Inspect →</a>
+    </div>
+
+    <div class="card" style="padding: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Learning Roadmaps</div>
+        <div style="font-size: 1.8rem; font-weight: 800; color: var(--secondary);">{{ stats.total_roadmaps }}</div>
+      </div>
+      <a href="{{ url_for('admin.roadmaps') }}" class="btn btn-secondary btn-sm">Inspect →</a>
+    </div>
+  </div>
+
+  <!-- RECENT REGISTRATIONS & RECENT RESUMES -->
+  <div class="grid grid-2" style="margin-bottom: 2rem;">
+    
+    <!-- Recent User Registrations -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin: 0;">Recent Registrations</h2>
+        <a href="{{ url_for('admin.users') }}" class="btn btn-secondary btn-sm">View All Users</a>
+      </div>
+
+      {% if recent_users %}
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+            <thead>
+              <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+                <th style="padding: 0.5rem;">User</th>
+                <th style="padding: 0.5rem;">Role</th>
+                <th style="padding: 0.5rem;">Status</th>
+                <th style="padding: 0.5rem;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in recent_users %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 0.6rem 0.5rem;">
+                  <strong>{{ u.full_name or u.username }}</strong>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">{{ u.email }}</div>
+                </td>
+                <td style="padding: 0.6rem 0.5rem;">
+                  <span class="badge {% if u.role == 'admin' %}badge-danger{% else %}badge-info{% endif %}">
+                    {{ u.role|upper }}
+                  </span>
+                </td>
+                <td style="padding: 0.6rem 0.5rem;">
+                  <span class="badge {% if u.is_active %}badge-success{% else %}badge-danger{% endif %}">
+                    {{ 'ACTIVE' if u.is_active else 'INACTIVE' }}
+                  </span>
+                </td>
+                <td style="padding: 0.6rem 0.5rem;">
+                  <a href="{{ url_for('admin.user_detail', user_id=u.id) }}" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">
+                    Details
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No registered users found.</p>
+      {% endif %}
+    </div>
+
+    <!-- Recent Resume Uploads -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin: 0;">Recent Resume Uploads</h2>
+        <a href="{{ url_for('admin.resumes') }}" class="btn btn-secondary btn-sm">View All Resumes</a>
+      </div>
+
+      {% if recent_resumes %}
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+            <thead>
+              <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+                <th style="padding: 0.5rem;">Candidate</th>
+                <th style="padding: 0.5rem;">Filename</th>
+                <th style="padding: 0.5rem;">Status</th>
+                <th style="padding: 0.5rem;">Uploaded</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in recent_resumes %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 0.6rem 0.5rem;">
+                  <strong>{{ r.full_name or r.username }}</strong>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">{{ r.email }}</div>
+                </td>
+                <td style="padding: 0.6rem 0.5rem; font-family: monospace; font-size: 0.82rem;">
+                  {{ r.original_filename }}
+                </td>
+                <td style="padding: 0.6rem 0.5rem;">
+                  <span class="badge {% if r.processing_status == 'completed' %}badge-success{% elif r.processing_status == 'processing' %}badge-warning{% else %}badge-info{% endif %}">
+                    {{ r.processing_status|upper }}
+                  </span>
+                </td>
+                <td style="padding: 0.6rem 0.5rem; font-size: 0.8rem; color: var(--text-muted);">
+                  {{ r.uploaded_at.strftime('%d %b %Y') if r.uploaded_at else '—' }}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No resumes uploaded yet.</p>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- POPULAR SKILLS & RECENT SYSTEM ACTIVITY -->
+  <div class="grid grid-2" style="margin-bottom: 2rem;">
+    
+    <!-- Popular Skills -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin: 0;">Most Extracted Candidate Skills</h2>
+        <a href="{{ url_for('admin.skills') }}" class="btn btn-secondary btn-sm">Taxonomy</a>
+      </div>
+
+      {% if popular_skills %}
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+            <thead>
+              <tr style="background: var(--surface-alt); border-bottom: 1px solid var(--border);">
+                <th style="padding: 0.5rem;">Skill Name</th>
+                <th style="padding: 0.5rem;">Category</th>
+                <th style="padding: 0.5rem; text-align: right;">User Profiles</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in popular_skills %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 0.5rem; font-weight: 600;">{{ s.skill_name }}</td>
+                <td style="padding: 0.5rem;"><span class="badge badge-info">{{ s.category }}</span></td>
+                <td style="padding: 0.5rem; text-align: right; font-weight: 700; color: var(--primary);">{{ s.user_count }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No skill data recorded yet.</p>
+      {% endif %}
+    </div>
+
+    <!-- Recent Activity Audit Logs -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+        <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--secondary); margin: 0;">System Activity & Audit Trail</h2>
+        <a href="{{ url_for('admin.activity') }}" class="btn btn-secondary btn-sm">Full Audit</a>
+      </div>
+
+      {% if recent_activities %}
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          {% for a in recent_activities %}
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 0.6rem; background: var(--surface-alt); border-radius: var(--radius-sm); border-left: 3px solid var(--primary);">
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 700; color: var(--secondary);">
+                {{ a.title }}
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem;">
+                {{ a.description or '' }}
+              </div>
+              <div style="font-size: 0.72rem; color: var(--primary); margin-top: 0.25rem;">
+                Actor: {{ a.full_name or a.username }}
+              </div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); white-space: nowrap;">
+              {{ a.created_at.strftime('%d %b %H:%M') if a.created_at else '—' }}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 1.5rem 0;">No system activities recorded.</p>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- RESEARCH & ML EVALUATION BENCHMARKS -->
+  <div class="card" style="margin-bottom: 2rem; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 1.75rem; border-left: 5px solid #6366f1; border-radius: 12px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem;">
+      <div>
+        <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #a5b4fc; margin-bottom: 0.3rem;">
+          Machine Learning Research & Model Registry
+        </div>
+        <h2 style="font-size: 1.35rem; font-weight: 800; color: white; margin: 0 0 0.3rem 0;">
+          Comparative Performance & Validation Benchmarks
+        </h2>
+        {% if exp_summary and exp_summary.has_results %}
+          <p style="color: #cbd5e1; font-size: 0.88rem; margin: 0;">
+            Benchmark Record: <strong>{{ exp_summary.last_experiment }}</strong> | Top Model: <span class="badge badge-success">{{ exp_summary.best_model }}</span> | F1-Score: <strong>{{ exp_summary.best_f1 }}%</strong> | NDCG@5: <strong>{{ exp_summary.best_ndcg }}%</strong>
+          </p>
+        {% else %}
+          <p style="color: #94a3b8; font-size: 0.88rem; margin: 0;">
+            Comparative evaluation matrix benchmarking TF-IDF, Word2Vec, SBERT, and Hybrid matching models.
+          </p>
+        {% endif %}
+      </div>
+
+      <div style="display: flex; gap: 0.5rem;">
+        <a href="{{ url_for('admin.experiments') }}" class="btn btn-primary" style="background: #6366f1; border: none; font-weight: 700;">
+          View Research Results →
+        </a>
+        <a href="{{ url_for('admin.models') }}" class="btn btn-secondary" style="border-color: rgba(255,255,255,0.2); color: white;">
+          Model Registry
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+name: Production Deployment (Manual Approval Required)
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: 'Target environment label (staging or production)'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: read
+
+jobs:
+  validate-deployment-config:
+    name: Validate Secrets & Prepare Deployment Bundle
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.deploy_target }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Required Deployment Secrets (Values Never Printed)
+        env:
+          HAS_DB_URL: ${{ secrets.DB_URL != '' }}
+          HAS_DB_USER: ${{ secrets.DB_USERNAME != '' }}
+          HAS_DB_PASS: ${{ secrets.DB_PASSWORD != '' }}
+          HAS_APP_SECRET: ${{ secrets.APP_SECRET != '' }}
+          HAS_DEPLOY_HOST: ${{ secrets.DEPLOY_HOST != '' }}
+        run: |
+          missing=0
+          for var in HAS_DB_URL HAS_DB_USER HAS_DB_PASS HAS_APP_SECRET HAS_DEPLOY_HOST; do
+            if [ "${!var}" != "true" ]; then
+              echo "ERROR: Missing required GitHub secret corresponding to ${var#HAS_}"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Configure required Environment Secrets in GitHub Settings -> Environments -> ${{ inputs.deploy_target }}."
+            exit 1
+          fi
+          echo "All required deployment secrets are configured for ${{ inputs.deploy_target }}."
+
+      - name: Setup JDK 25 and Build Production JAR
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - name: Run Tests and Package Production Artifact
+        run: |
+          mvn -B verify
+          test -s target/career-guidance-system-1.0.0.jar
+
+      - name: Upload Production Release Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: career-guidance-release-${{ inputs.deploy_target }}
+          path: |
+            target/career-guidance-system-1.0.0.jar
+            Dockerfile
+            docker-compose.yml
+            database/schema.sql
+            database/migrations/
+            scripts/backup_mysql.ps1
+            scripts/backup_resumes.ps1
+          retention-days: 30

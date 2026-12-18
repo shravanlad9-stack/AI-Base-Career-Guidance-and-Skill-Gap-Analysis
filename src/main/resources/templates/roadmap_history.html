@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Learning Roadmaps History — CareerAI{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1000px;">
+
+  <div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 class="card-title" style="font-size: 1.85rem;">My Learning Roadmaps</h1>
+        <p class="card-subtitle">Personalized learning roadmaps generated for target career paths.</p>
+      </div>
+      <div>
+        <a href="{{ url_for('roadmap.roadmap_default') }}" class="btn btn-primary">+ View Current Roadmap</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    {% if history %}
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead>
+            <tr style="background-color: var(--surface-alt); border-bottom: 1px solid var(--border);">
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Roadmap Title</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Category</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Milestones Progress</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Est. Duration</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted);">Last Updated</th>
+              <th style="padding: 0.85rem 1rem; font-size: 0.85rem; color: var(--text-muted); text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in history %}
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 1rem; font-weight: 700; color: var(--secondary);">{{ r.title }}</td>
+                <td style="padding: 1rem;"><span class="badge badge-info">{{ r.category }}</span></td>
+                <td style="padding: 1rem;">
+                  <div style="font-weight: 800; color: var(--success); font-size: 0.9rem;">{{ r.completion_percentage }}%</div>
+                  <div style="font-size: 0.75rem; color: var(--text-muted);">{{ r.completed_skills }} / {{ r.total_skills }} Completed</div>
+                </td>
+                <td style="padding: 1rem; color: var(--text-muted); font-size: 0.85rem;">~{{ r.estimated_duration_weeks }} Weeks</td>
+                <td style="padding: 1rem; color: var(--text-muted); font-size: 0.85rem;">{{ r.updated_at }}</td>
+                <td style="padding: 1rem; text-align: right;">
+                  <a href="{{ url_for('roadmap.view_career_roadmap', career_id=r.career_id) }}" class="btn btn-secondary btn-sm">View Roadmap</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 3rem 1.5rem; color: var(--text-muted);">
+        <p>No learning roadmaps generated yet.</p>
+        <a href="{{ url_for('roadmap.roadmap_default') }}" class="btn btn-primary" style="margin-top: 1rem;">Generate Learning Roadmap</a>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
